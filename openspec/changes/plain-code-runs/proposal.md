@@ -35,7 +35,7 @@ Read first: [the settled decisions, facts and traps for the design](assets/desig
 
 ## Open points
 
-- **The owner may overrule:** a run with packages sees no sources and no project folder unless the settings allow the mix, because a package name can carry data out.
+- **Agreed by the owner on 2026-12-16:** a run with packages sees no sources and no project folder unless the settings allow the mix, because a package name can carry data out.
 
 Settled in the design notes: a read-only mirror instead of a tunnel, so nothing can be published; official language images, fetched at first use; the pool stays for SDK scripts only.
 
