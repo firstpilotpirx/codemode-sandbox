@@ -3,4 +3,6 @@ depends_on:
     why: builds on its images and VM pool
   - change: call-control
     why: records downloads in its call log and checks addresses by its rules
+  - change: project-folder-access
+    why: runs with packages must hide the project folders it adds
 priority: normal
