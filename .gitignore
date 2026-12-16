@@ -1,0 +1,15 @@
+# Rust build output
+target/
+
+# Release builds
+/dist
+
+# Agent worktrees
+/.worktrees
+/.claude/worktrees
+
+# Local secrets
+.env
+
+# macOS
+.DS_Store

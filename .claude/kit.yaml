@@ -1,0 +1,7 @@
+# kit config (agent-kit README § Project config). Guessed by kit init; correct what is wrong.
+checks:
+  build_inputs: []
+  # after_edit: <command>
+  # after_group: <command>
+  # before_merge: <command>
+manual_run: {}
