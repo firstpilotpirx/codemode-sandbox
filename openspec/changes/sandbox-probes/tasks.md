@@ -5,12 +5,12 @@
 Files: spikes/sandbox-probes/, .gitignore
 Needs: none
 
-- [ ] 1.1 Create the Cargo project `spikes/sandbox-probes/` outside every workspace, with the `library` feature, the subcommands, `--way` and `--control` (D1); verify: it builds with and without `library`
-- [ ] 1.2 Red: `setup --control` with a wrong SHA-256 must stop before unpacking; verify: it prints `FAIL` and the runtime folder stays empty
-- [ ] 1.3 Green: `setup` fetches the v0.8.5 runtime with `curl`, checks its SHA-256 and unpacks it into its own `MSB_HOME` (D1); verify: `msb --version` from that folder prints 0.8.5
-- [ ] 1.4 Build the VM of D2 behind the interface of D3 for both ways; verify: a Python hello runs both ways
-- [ ] 1.5 Probe 7, control first: with no `msb` in the folder it prints `FAIL`; then from an empty folder and beside a v0.8.4 runtime; verify: `PASS` for both ways and `~/.microsandbox` is untouched
-- [ ] 1.6 Commit the group with `kit ship`
+- [x] 1.1 Create the Cargo project `spikes/sandbox-probes/` outside every workspace, with the `library` feature, the subcommands, `--way` and `--control` (D1); verify: it builds with and without `library`
+- [x] 1.2 Red: `setup --control` with a wrong SHA-256 must stop before unpacking; verify: it prints `FAIL` and the runtime folder stays empty
+- [x] 1.3 Green: `setup` fetches the v0.8.5 runtime with `curl`, checks its SHA-256 and unpacks it into its own `MSB_HOME` (D1); verify: `msb --version` from that folder prints 0.8.5
+- [x] 1.4 Build the VM of D2 behind the interface of D3 for both ways; verify: a Python hello runs both ways
+- [x] 1.5 Probe 7, control first: with no `msb` in the folder it prints `FAIL`; then from an empty folder and beside a v0.8.4 runtime; verify: `PASS` for both ways and `~/.microsandbox` is untouched
+- [x] 1.6 Commit the group with `kit ship`
 
 ## 2. Network and channel
 
