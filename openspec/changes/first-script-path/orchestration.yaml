@@ -1,0 +1,6 @@
+depends_on:
+  - change: project-foundation
+    why: builds in its workspace and runs its checks and release command
+  - change: sandbox-probes
+    why: uses the host channel and the pinned microsandbox version the probes choose
+priority: normal
