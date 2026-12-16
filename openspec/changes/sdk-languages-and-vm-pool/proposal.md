@@ -8,13 +8,15 @@ Python alone does not fit every script: models write TypeScript well against typ
 - **Bash**: a console command, `tool jira.search '{"jql":"..."}'`, whose output goes straight into `jq` and `grep`. A failed call gives a non-zero exit code, so a pipeline does not hide it.
 - The agent names the script's language when it runs one; the function descriptions are shown in that language's form.
 - All three languages behave the same: the same functions, the same errors, the same limits, and a failed script is never reported as successful.
-- **VM pool**: 1–2 clean VMs wait ready. After a script its VM is deleted and a new one starts in the background; a VM is never used twice. The settings set the number, zero included.
+- **VM pool**: 1–2 clean VMs wait ready. After a script its VM is deleted and a new one starts in the background; a VM is never used twice. The settings set the number, zero included. No VM starts before the agent uses the program, and waiting ones go away after a pause.
 
 Current stage: Prototype. Target stage: MVP.
 Scope: two more SDK languages and the pool.
 Acceptance bar: the same task written in Python, TypeScript and Bash gives the same result and the same error for a refused or failed call; a file left by one script is not there for the next; start time with and without a waiting VM and the memory of a waiting VM are measured and recorded; after the program ends, normally or by a crash, no VM is left; 200 scripts in a row, some at the same time, show no growth in memory or VM count.
 Out of scope: Go, Java and Rust, and installing packages (`plain-code-runs`); sharing one VM between scripts.
 Interface: CLI/TUI (the pool setting); the MCP run action the agent sees.
+
+Read first: [the settled decisions, facts and traps for the design](assets/design-notes.md). The specs are written; the `design` stage starts from these notes.
 
 ## Capabilities
 
@@ -33,9 +35,12 @@ Interface: CLI/TUI (the pool setting); the MCP run action the agent sees.
 
 ## Open points
 
-- The TypeScript runtime in the VM (Node, Deno or Bun). Proposed: decide in design by image size, start time and running TypeScript with no build step.
-- One image with all languages or one per language. Proposed: one image for the three, since the pool does not know the next script's language.
-- Snapshots or plain waiting VMs. Proposed: whichever `sandbox-probes` measured as faster and stable on macOS.
+None that blocks. Settled in the design notes:
+
+- Node LTS runs TypeScript by itself, without a build step and without a type check.
+- No image of our own: the official Python image plus the official Node and `jq` files, mounted read-only.
+- Plain waiting VMs, no snapshots. One waits by default.
+- New to the kit's tech matrix, for the owner's yes: Node LTS and `jq` inside the sandbox.
 
 ## Kept apart
 
@@ -46,4 +51,4 @@ Interface: CLI/TUI (the pool setting); the MCP run action the agent sees.
 ## Release
 
 SemVer: MINOR — new capabilities.
-Target version: 0.4.0.
+Target version: 0.4.0. Changes may land in another order: if `main` already has this version or a later one when the run starts, take the next MINOR and correct this line first.
