@@ -29,10 +29,10 @@ Needs: 1
 Files: spikes/sandbox-probes/
 Needs: 2
 
-- [ ] 3.1 Red: probe 3 with `--control` (no exclusions, writable mount) finds the secret file and can write; verify: it prints `FAIL`
-- [ ] 3.2 Green: probe 3 with `clonefile` per file for 10,000 and 100,000 files into a mounted folder, and the read-only write test as root; verify: result and time for each size
-- [ ] 3.3 Probe 4: read a covered `.env` as `.ENV` and through a hard link, with an uncovered run as control; verify: the result is printed for each path
-- [ ] 3.4 Commit the group with `kit ship`
+- [x] 3.1 Red: probe 3 with `--control` (no exclusions, writable mount) finds the secret file and can write; verify: it prints `FAIL`
+- [x] 3.2 Green: probe 3 with `clonefile` per file for 10,000 and 100,000 files into a mounted folder, and the read-only write test as root; verify: result and time for each size
+- [x] 3.3 Probe 4: read a covered `.env` as `.ENV` and through a hard link, with an uncovered run as control; verify: the result is printed for each path
+- [x] 3.4 Commit the group with `kit ship`
 
 ## 4. Time, memory and clean-up
 

@@ -2,6 +2,7 @@
 //!
 //! Each probe prints one line per check and exits non-zero when a line says FAIL.
 
+mod clone;
 mod hello;
 mod home;
 #[cfg(feature = "library")]
@@ -9,9 +10,12 @@ mod library;
 mod listeners;
 mod probe1;
 mod probe2;
+mod probe3;
+mod probe4;
 mod probe7;
 mod process;
 mod program;
+mod project;
 mod report;
 mod runtime;
 mod setup;
@@ -56,6 +60,10 @@ enum Command {
     Network,
     /// Probe 2: the one channel to the Mac.
     Channel,
+    /// Probe 3: a project copy without its secrets (library way only).
+    Folder,
+    /// Probe 4: covering a secret inside the VM leaks it (library way only).
+    Cover,
 }
 
 impl WayChoice {
@@ -78,6 +86,8 @@ fn main() -> ExitCode {
         Command::Download => probe7::run(&mut report, &ways, cli.control),
         Command::Network => probe1::run(&mut report, &ways, cli.control),
         Command::Channel => probe2::run(&mut report, &ways, cli.control),
+        Command::Folder => probe3::run(&mut report, &ways, cli.control),
+        Command::Cover => probe4::run(&mut report, &ways, cli.control),
     };
     if let Err(error) = outcome {
         report.fail("run", None, "unexpected error", &format!("{error:#}"));
