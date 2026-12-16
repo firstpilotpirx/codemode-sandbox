@@ -4,9 +4,9 @@
 
 The program SHALL be installed by one command, without administrator rights and without a dialog of macOS, and the first script SHALL run right after.
 
-#### Scenario: A fresh Mac account
+#### Scenario: A first installation
 
-- **GIVEN** a Mac with Apple Silicon and an account that never had the program
+- **GIVEN** a Mac with Apple Silicon and none of the program's files
 - **WHEN** the user runs the install command
 - **THEN** the program is installed and has run a test script in a sandbox
 - **AND** the output names the next step: connecting an agent

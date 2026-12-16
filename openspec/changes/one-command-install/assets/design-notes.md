@@ -28,6 +28,7 @@ Settled on 2026-12-16 from the owner's notes and the sources named here. The `de
 - Test the installer against a local web server with a made release, by an address from an environment variable; never against the real release in an automated test.
 - `sh` on macOS is an old Bash in POSIX mode: no arrays, no `[[ ]]`; check with `shellcheck -s sh`.
 - E2E tests with keys use the temporary keychain of `call-control` D4, never the login keychain. macOS may ask once for the key after an update: check the key part of "An update" in the manual run on the installed program.
+- "A first installation" is tested with a new empty home folder (`HOME` set for the test) in the owner's own account. No extra macOS account is made, for tests or for the manual run (owner's decision of 2026-12-16).
 - Tests use their own home folder, never the owner's real `~/.codemode-sandbox`, `~/.cursor` or `~/.codex`.
 
 ## Test levels
@@ -36,7 +37,7 @@ Unit tests of the classes under `core/` come on top of these.
 
 | Capability | Scenario | Level |
 | --- | --- | --- |
-| `installation` | A fresh Mac account | E2E and manual run |
+| `installation` | A first installation | E2E and manual run |
 | `installation` | The place is not on the search path | E2E |
 | `installation` | An unsupported computer | E2E |
 | `installation` | A changed file | E2E |

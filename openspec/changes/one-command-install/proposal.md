@@ -17,7 +17,7 @@ Success criterion 1 is "installed by one command, first script within 5 minutes"
 
 Current stage: Prototype. Target stage: MVP.
 Scope: install, update, remove and connect, on macOS with Apple Silicon.
-Acceptance bar: on a Mac account that never had the program, one command installs it and the first script runs within 5 minutes; a changed archive is refused; an Intel Mac and Linux get a clear message and no change; update and removal work as described.
+Acceptance bar: on a Mac without the program's files, one command installs it and the first script runs within 5 minutes; a changed archive is refused; an Intel Mac and Linux get a clear message and no change; update and removal work as described.
 Out of scope: Homebrew, a paid certificate and notarization, Linux, Windows, updates without asking.
 Interface: CLI/TUI (the install script's output and the connect command).
 
