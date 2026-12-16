@@ -3,12 +3,12 @@
 Files: rust-toolchain.toml, rustfmt.toml, app/app/, app/e2e/
 Needs: none
 
-- [ ] 1.1 Create both workspaces (design D1): toolchain pin, `app/app/Cargo.toml` with version 0.0.0, lints, license and `publish = false`, an empty `codemode-sandbox` binary, and the `app/e2e` cucumber harness that takes the program's path and the expected version from the environment
-- [ ] 1.2 Red: E2E scenario "The user asks for the version", and a unit test of the command definition
-- [ ] 1.3 Red: E2E scenario "The user types an unknown command" (message on the error stream, points to the list, non-zero exit code), and an integration test that runs the binary
-- [ ] 1.4 Green: `cli.rs` and `main.rs` with clap make "The user asks for the version" pass, for `--version` and `version`
-- [ ] 1.5 Green: "The user types an unknown command" passes; help, version and error texts match `mock/cli.page.yaml`
-- [ ] 1.6 Commit the group
+- [x] 1.1 Create both workspaces (design D1): toolchain pin, `app/app/Cargo.toml` with version 0.0.0, lints, license and `publish = false`, an empty `codemode-sandbox` binary, and the `app/e2e` cucumber harness that takes the program's path and the expected version from the environment
+- [x] 1.2 Red: E2E scenario "The user asks for the version", and a unit test of the command definition
+- [x] 1.3 Red: E2E scenario "The user types an unknown command" (message on the error stream, points to the list, non-zero exit code), and an integration test that runs the binary
+- [x] 1.4 Green: `cli.rs` and `main.rs` with clap make "The user asks for the version" pass, for `--version` and `version`
+- [x] 1.5 Green: "The user types an unknown command" passes; help, version and error texts match `mock/cli.page.yaml`
+- [x] 1.6 Commit the group
 
 ## 2. The gate
 
