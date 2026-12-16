@@ -1,2 +1,2 @@
-# Layout check of every TOML file but the throwaway probes
-exclude = ["spikes/**", "**/target/**"]
+# Layout check of every TOML file but the throwaway probes and other working copies
+exclude = ["spikes/**", "**/target/**", ".claude/**", ".worktrees/**"]

@@ -151,5 +151,6 @@ The version file is `app/app/Cargo.toml`, `version` in `[workspace.package]` (Se
 - Every change with behavior change states its bump and target version in the proposal and bumps the version in its last
   task group; `kit version-check <name>` checks both.
 - A change without behavior change states "no release" and leaves the version alone.
+- Version 0.0.0 means nothing to release yet: `just release` refuses it, and the first release is 0.1.0.
 - After `kit land`, when `kit release-needed` names a version, run `just release` on `main`: it runs the gate, builds
   for Apple Silicon, packs, tags and uploads, all on this Mac. `just release --dry-run` stops before the tag.
