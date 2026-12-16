@@ -11,15 +11,17 @@ The idea is worth something only if one full circle works: the agent sends a scr
 - A script runs in a fresh microVM with no network, which is deleted afterwards. The only way out is the channel to the host that `sandbox-probes` chose.
 - A Python SDK inside the VM: `sdk.github.search_issues(...)`. Its functions and types are generated from the source's tool descriptions (JSON Schema). Each call goes to the host, which makes the real MCP call.
 - One source: a GitHub MCP server over stdio, named in a settings file. The key is given to the source by the host and never enters the VM.
-- Success returns one result: what the script returned. A failure returns the error text with the script line, so the model can fix the script and send it again. A failed script is never reported as successful.
+- Success returns one result: what the script printed to standard output. A failure returns the error text with the script line, so the model can fix the script and send it again. A failed script is never reported as successful.
 - A script timeout that the settings can change; no hard 10-second limit. A script that hangs is stopped and its VM deleted.
-- The build signs the program with the hypervisor entitlement, so it can start a VM.
+- A `setup` command downloads the pinned VM runtime (`msb` and `libkrunfw` of microsandbox), checks its hash and fetches the Python image. The program itself needs no special signature: `msb` starts the VM and is already signed.
 
 Current stage: PoC. Target stage: Prototype.
 Scope: one agent connection, one VM per script, Python, one stdio source, errors and timeout.
 Acceptance bar: from Claude Code, one Python script calls a GitHub tool in a loop, filters the answers and returns one short result; a script with an error comes back as a failure with a usable message; a script that tries the network fails; a search of the VM's files, environment and process list finds no key; after 50 runs, failures and timeouts included, no VM is left running.
 Out of scope: access rules, safe key storage and the call log (`call-control`); project files (`project-folder-access`); TypeScript, Bash and waiting VMs (`sdk-languages-and-vm-pool`); HTTP sources (`remote-sources`).
-Interface: CLI/TUI (the command that starts the server) and the three MCP actions the agent sees.
+Interface: CLI/TUI (the `serve` and `setup` commands and their messages) and the three MCP actions the agent sees.
+
+Read first: [the settled decisions, facts and traps for the design](assets/design-notes.md). The specs are written; the `design` stage starts from these notes.
 
 ## Capabilities
 
@@ -36,18 +38,19 @@ Interface: CLI/TUI (the command that starts the server) and the three MCP action
 
 ## Open points
 
-- One VM per script or per agent session. Proposed: per script, so nothing leaks from one run to the next.
-- The key before `call-control` exists. Proposed: read it from the host's environment, never write it into the settings file.
-- The settings format and place. Proposed: one TOML file in the user's config folder.
-- Every call is allowed until `call-control` lands. Proposed: connect GitHub with a read-only key and say so in the README.
-- What a very large script result does to the context. Proposed: cut it at a limit set in the settings and say clearly that it was cut.
+None that blocks. Settled in the design notes; the owner may overrule:
+
+- One VM per script, so nothing leaks from one run to the next.
+- The key comes from the host's environment until `call-control` adds the key storage; the settings file refuses a key.
+- Until `call-control` lands, GitHub runs in its own read-only mode.
+- All files live in `~/.codemode-sandbox/`.
 
 ## Kept apart
 
 - `call-control`, `project-folder-access`, `sdk-languages-and-vm-pool`, `remote-sources`: each widens this path in one direction; this change stays thin so a wrong fit shows early.
 - `sandbox-probes`: answers the questions before this code is written.
 - `project-foundation`: layout, checks and license, with no product behavior; it can run beside the probes.
-- `one-command-install`: how a user gets the program; this change only builds and signs it on the owner's machine.
+- `one-command-install`: how a user gets the program; this change only builds it on the owner's machine.
 
 ## Release
 
