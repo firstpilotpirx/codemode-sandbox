@@ -1,0 +1,4 @@
+depends_on:
+  - change: first-script-path
+    why: installs the signed program that change makes useful
+priority: normal
