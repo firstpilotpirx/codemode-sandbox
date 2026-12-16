@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=/.kit-app/page.schema.json
+title: codemode-sandbox in the terminal
+blocks:
+  - kind: card
+    title: 1. Help, also shown when no command is given
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox --help
+          Run one script that calls many MCP tools, inside an isolated microVM
+
+          Early stage: this version cannot run scripts yet.
+
+          Usage: codemode-sandbox <COMMAND>
+
+          Commands:
+            version  Print the program's name and version
+            help     Print this list, or the help of one command
+
+          Options:
+            -h, --help     Print help
+            -V, --version  Print version
+  - kind: card
+    title: 2. Version
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox --version
+          codemode-sandbox 0.0.0
+
+          $ codemode-sandbox version
+          codemode-sandbox 0.0.0
+  - kind: card
+    title: 3. Unknown command, printed to the error stream
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox launch
+          error: unrecognized subcommand 'launch'
+
+          Usage: codemode-sandbox <COMMAND>
+
+          For more information, try '--help'.
+
+          $ echo $?
+          2
+  - kind: alert
+    tone: info
+    text: "Colours in a real terminal: error red, headings bold. No colour in a pipe or with NO_COLOR."
