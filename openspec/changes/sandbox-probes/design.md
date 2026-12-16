@@ -32,7 +32,7 @@ v0.9.0 is a release candidate: use the newest stable 0.8.x.
 | 4 | Why not cover files in the VM | With `.env` covered by an empty file inside the VM, is it still readable as `.ENV` or through a hard link? Expected: yes, because the Mac's disk ignores letter case. Record the result: it is the reason for probe 3. |
 | 5 | Start time and memory | 20 runs: cold start to first Python output; the same from a waiting VM; memory of the `msb` process while waiting. Numbers only. |
 | 6 | Clean-up | 100 VMs created and destroyed: no process and no growing folder left. `kill -9` of the host program: does the VM end by itself, and how soon? After the Mac sleeps and wakes: does the VM still answer, is its clock right? |
-| 7 | Runtime from a download | In a fresh macOS user account: `msb` and `libkrunfw` fetched by `curl` start a VM with no dialog; it works beside an installed `~/.microsandbox` of another version. |
+| 7 | Runtime from a download | In the owner's own account (owner's decision of 2026-12-16: no extra macOS account), with a new empty `MSB_HOME`: `msb` and `libkrunfw` fetched by `curl` start a VM with no dialog. It also works beside a second runtime folder of another version; never create or change `~/.microsandbox`. |
 | 8 | Dependencies | The crate builds on the pinned Rust; `cargo deny` with the full `deny.toml` of `tech-matrix-rust.md` passes with `microsandbox` and `rmcp` together, or the list of offending licenses and of duplicate versions that need a `skip`; build time and binary size. |
 
 **D4. The result** is `docs/decisions/` record 001: one row per probe (result, number, command to rerun), the pinned versions and SHA-256, and "use this" for the channel, folders, waiting VMs and clean-up.

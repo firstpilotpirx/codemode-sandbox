@@ -14,7 +14,7 @@ Each probe is a small throwaway program or script with a recorded pass or fail, 
 4. **Why covering files inside the VM is not enough**: the proof, for the record.
 5. **Start time and memory** of a cold and of a waiting VM.
 6. **Clean-up** after normal work, a killed host program and a sleeping Mac.
-7. **The VM runtime from a plain download** on a Mac account that never had it.
+7. **The VM runtime from a plain download** into a new empty folder, in the owner's own account.
 8. **Dependencies**: does the library build on our Rust version, and do all its licenses fit our list?
 
 The result is one decision record in the repository: pass or fail per probe, the numbers, the pinned versions, and for each failure the replacement.
@@ -36,7 +36,7 @@ None: experiments and a decision record, no product behavior.
 
 ## Open points
 
-- The fresh macOS account of probe 7 needs the owner once (a system password). Everything else runs alone.
+- All probes run alone in the owner's own account; no extra macOS account is made (owner's decision of 2026-12-16).
 - If the network cannot be closed completely: stop and ask the owner.
 
 ## Kept apart
