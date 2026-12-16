@@ -39,7 +39,7 @@ System name `app` (`~/.claude/rules-custom/architecture-rust.md` § 2).
 | `app/e2e/` | its own workspace: cucumber scenarios on the built binary |
 | `scripts/`, `ast-grep/`, `tests/gate_fixtures/` | the gate and the proof that each check can fail |
 | `docs/decisions/` | decision records |
-| `spikes/` | throwaway probes of `sandbox-probes`, outside both workspaces and outside the gate |
+| `spikes/` | throwaway probes of `sandbox-probes`, outside both workspaces and the code and text checks; the secret scans and the link check read it |
 
 Rejected: the workspace at the repository root. It would fit the templates unchanged, but the kit's layout keeps workspaces as siblings under the system folder, and the owner's notes settled it.
 
@@ -67,7 +67,7 @@ Rejected: passing the checks an unchanged root, as they would pass on nothing; a
 
 ### D4. Every check is proved able to fail
 
-- Each `scripts/check-*.sh` owns a violation and a clean tree in `tests/gate_fixtures/`, run by `check-gate-fixtures.sh` on every gate. The checks whose subject is this repository itself stand in `exempt.tsv` with their reason.
+- Each `scripts/check-*.sh` owns a violation and a clean tree in `tests/gate_fixtures/`, run by `check-gate-fixtures.sh` on every gate. No check is exempt.
 - The same proof is needed for the nested layout: a breach planted under `app/app/apps/` must fail the gate, not only a fixture tree.
 - For every other stage (format, lint, deny, secrets and so on) one breach is planted by hand once. The table of stage, breach and the failing line goes to `assets/gate-proof.md` of this change.
 

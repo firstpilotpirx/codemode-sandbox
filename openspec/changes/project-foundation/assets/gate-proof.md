@@ -26,8 +26,8 @@ On 2026-12-17 one breach per stage was planted in a scratch clone of the branch,
 | ast-grep | a parameter of type `&dyn Any` | `error[no-dyn-any]: dyn Any or a downcast hides the type` |
 | toml | inline arrays in `app/e2e/deny.toml` (real, not planted); unsorted dependencies | `taplo: the file is not properly formatted`; `error: Dependencies for codemode-sandbox are not sorted` |
 | sql-types | a `double precision` column in a migration under `app/app/components/` | `[R-161] …/V1__planted.sql:1: double precision column without "-- WHY:"` |
-| api | an incomplete OpenAPI file | `spectral 6.17.1 missing`, `oasdiff 1.42.0 missing`; see below |
-| migrations | an edited migration that was applied before | `[R-172] …/V1__planted.sql: an applied migration was edited` |
+| api | in an OpenAPI file: a path removed since the base; two operations with one id | `[R-171] openapi.yaml: breaking change against the base … api-path-removed-without-deprecation`; `[R-171] openapi.yaml: Spectral findings … operation-operationId-unique` |
+| migrations | an edited migration that was applied before | `[R-172] …/V1__planted.sql: an applied migration was edited`; on a planted `DROP TABLE`: `[R-172] squawk: dangerous Postgres operation … ban-drop-table`, `[R-172] sqlfluff findings` |
 | infra | a compose file with an unknown key | `[R-174] compose.yaml: invalid compose file` |
 | docs | a link to a missing page in `README.md` | `[R-174] lychee: broken link` |
 | deny | the license of the program set to one outside the list | `error[rejected]: failed to satisfy license requirements` |
@@ -43,6 +43,6 @@ The architecture breach sits under `app/app/apps/`, so those checks read the nes
 
 ## Limits
 
-- `api`: the repository has no API description, so its tools are not installed. The stage failed on the missing tools, not on the breach itself. The same holds for the SQL linters of `migrations`.
+- `api` and the SQL linters of `migrations`: the repository has no API description and no SQL, so their tools are not installed on this Mac; the proof used them from a scratch folder. AsyncAPI and `.proto` files were not planted: no change plans any. The first such file makes the stage demand its tool.
 - `modules`: the tool sees imports (`use`) and signatures. A cycle made only by full paths inside function bodies, or only by constants, passes.
 - `semver`: on version 0.0.x every change counts as allowed, so the stage judges only from 0.1.0 on; the breach was planted on 0.1.0. It also fails when the variable `GIT_CEILING_DIRECTORIES` names a folder outside the repository's path.
