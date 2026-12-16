@@ -1,0 +1,10 @@
+depends_on:
+  - change: project-folder-access
+    why: the setup skill and the documentation describe its folders and exclusions
+  - change: remote-sources
+    why: the Jira and mail recipes use its sources
+  - change: plain-code-runs
+    why: the script skill and the documentation describe running plain code
+  - change: one-command-install
+    why: the skills ship with its installer and the 5-minute check starts from it
+priority: normal
