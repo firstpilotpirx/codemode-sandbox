@@ -12,13 +12,12 @@ Success criterion 1 is "installed by one command, first script within 5 minutes"
   5. prints the next step: how to connect an agent.
 - Running it again updates the program; the settings, keys and log stay. One command removes the program, and says what it leaves behind.
 - A failed or broken download changes nothing that was installed before.
-- For people with Rust: `cargo install`, then the program's own setup command.
 - A command that connects the program to an agent (Claude Code, Cursor, Codex), or prints the exact lines for it.
 
 Current stage: Prototype. Target stage: MVP.
 Scope: install, update, remove and connect, on macOS with Apple Silicon.
 Acceptance bar: on a Mac without the program's files, one command installs it and the first script runs within 5 minutes; a changed archive is refused; an Intel Mac and Linux get a clear message and no change; update and removal work as described.
-Out of scope: Homebrew, a paid certificate and notarization, Linux, Windows, updates without asking.
+Out of scope: publishing to crates.io and `cargo install` (`crates-io-publish`); Homebrew, a paid certificate and notarization, Linux, Windows, updates without asking.
 Interface: CLI/TUI (the install script's output and the connect command).
 
 Read first: [the settled decisions, facts and traps for the design](assets/design-notes.md). The specs are written; the `design` stage starts from these notes.
@@ -36,15 +35,14 @@ Read first: [the settled decisions, facts and traps for the design](assets/desig
 
 ## Open points
 
-- **For the owner, during the change:** publishing to crates.io cannot be undone, so the owner does it or says yes to it. Without that yes the change lands without `cargo install`.
-
-Settled in the design notes: no signing step is needed (the notes assumed one); the script's address is the latest GitHub release; runtime and image are downloaded at install.
+None that blocks. Settled in the design notes: no signing step is needed (the notes assumed one); the script's address is the latest GitHub release; runtime and image are downloaded at install.
 
 ## Kept apart
 
 - `project-foundation`: holds the local release command; this change adds what a user runs.
 - `public-launch`: the full documentation and the agent skills.
-- `first-script-path`: makes the program useful and signs it in the local build; this change brings it to a user's Mac.
+- `crates-io-publish`: a second way to install, for people with Rust; a wish for after the launch.
+- `first-script-path`: makes the program useful; this change brings it to a user's Mac.
 
 ## Release
 

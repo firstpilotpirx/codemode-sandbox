@@ -20,8 +20,6 @@ Settled on 2026-12-16 from the owner's notes and the sources named here. The `de
 
 **D8. `uninstall`** and `uninstall --all-data`. Both refuse while a `serve` of this program runs, and name its process. Both also remove the entries `connect` wrote for Claude Code, Cursor and Codex, and only those; otherwise the agents would go on starting a missing program. The second asks for a typed yes and needs `--yes` when there is no terminal.
 
-**D9. `cargo install codemode-sandbox`** works once the crates are on crates.io, followed by `codemode-sandbox setup`. Publishing cannot be undone: the run prepares it with `cargo publish --workspace --dry-run`, and **the owner publishes**. Without the owner's yes the README names only the install script.
-
 ## Traps
 
 - Files fetched by `curl` get no quarantine mark, those from a browser do. Test both: for a marked file the README says what to do.
