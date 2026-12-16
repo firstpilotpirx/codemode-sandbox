@@ -34,7 +34,7 @@ Run on 2026-12-16 with `cargo deny` 0.20.2 on a scratch manifest (`microsandbox`
 
 The runtime comes from the release file `microsandbox-darwin-aarch64.tar.gz` of v0.8.5, SHA-256 `5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9` (equal in `checksums.sha256` and in the GitHub release data). A wrong hash stops the setup before anything is unpacked.
 
-**D2. The VM of every probe is built the way the product will build it**: image `docker.io/library/python:3.14-slim` pinned by digest `sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e`, network off, user `1000:1000`, security profile restricted, 1 CPU, 512 MiB, one vsock route on port 5000, ephemeral, a `max_duration`.
+**D2. The VM of every probe is built the way the product will build it**: image `docker.io/library/python:3.14.11-slim` pinned by digest `sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e`, network off, user `1000:1000`, security profile restricted, 1 CPU, 512 MiB, one vsock route on port 5000, ephemeral, a `max_duration`.
 
 **D3. Two ways behind one small interface.** A probe asks for a VM (start, run a command, stop) and does not know which way serves it. `--way library|program|both` picks; the default is `both`, and each result line names its way.
 
@@ -48,7 +48,7 @@ The runtime comes from the release file `microsandbox-darwin-aarch64.tar.gz` of 
 | # | Probe | Ways | Pass |
 | --- | --- | --- | --- |
 | 1 | Network closed | both | From inside, as user and as root: a TCP connection to `1.1.1.1:443`, to the Mac's LAN address and to a listener on the Mac's `127.0.0.1`, a UDP packet to a listener on the Mac's LAN address, a DNS lookup, and `AF_VSOCK` connections to CID 2 on ports other than 5000 and to CIDs 0, 1 and 3: all fail, and the Mac's listeners saw nothing. Test vsock and plain sockets separately: libkrun can carry ordinary sockets over vsock when a VM has no network card. For the program way also the gateway address of the VM's network card, on ports 53, 80 and 443, as root. The list of network cards is recorded for each way. |
-| 2 | Host channel | both | 64 connections at once, each sends and gets 5 MiB with equal hashes; the host closes right after its last byte and nothing is lost; the socket path is under 104 bytes (the macOS limit). MiB per second is recorded. |
+| 2 | Host channel | both | 64 connections at once, each sends and gets 5 MiB with equal hashes; the host closes right after its last byte and nothing is lost; one more transfer of 16 MiB, the largest answer of `first-script-path`, arrives whole; the socket path is under 104 bytes (the macOS limit). MiB per second is recorded. |
 | 3 | Folder copy | library | Walk a project of 10,000 and of 100,000 files, leave out the excluded ones and `clonefile` the rest **one by one** (never the whole tree: the product must not do that) into a folder the VM already has mounted: the files appear in the VM without a restart; time for each. Target: under 2 s for 10,000. Read-only mount: a write from inside fails also as root. |
 | 4 | Why not cover files in the VM | library | With `.env` covered by an empty file inside the VM, is it still readable as `.ENV` or through a hard link? Expected: yes, because the Mac's disk ignores letter case. Record the result: it is the reason for probe 3. |
 | 5 | Start time and memory | both | 20 runs: cold start to first Python output; the same from a waiting VM; memory of the `msb` process while waiting. Numbers only: median, smallest, largest. |
@@ -67,18 +67,19 @@ Probes 3 and 4 test the mount and the Mac's disk, which are the same `msb` proce
 How the way is chosen, in this order:
 
 1. A way that fails probe 1 is out.
-2. Both pass: the program, when probes 2, 6 and 7 pass its way and its cold start is at most 300 ms slower, because it keeps about 600 packages and the license exceptions out of our program. The record states the difference in closing the network openly.
-3. Otherwise the library; then the owner is asked about the 3 licenses.
+2. Both pass: the program, when probes 2, 6 and 7 pass its way and its cold start is at most 300 ms slower, because it keeps about 600 packages and the license exceptions out of our program. This is only a recommendation: the owner decided that the sandbox has no network of its own, and a VM with a network card whose traffic is denied is not that. The run stops and asks the owner; without the owner's yes the library is chosen.
+3. Otherwise the library; then the owner is asked about the 3 licenses, and the record lists how the other findings are handled: each duplicate crate as a `[bans] skip` and each advisory as an `ignore`, both with a written reason.
 
 **D8. When a probe fails**
 
 - 1 fails for both ways: stop and ask the owner. "No network" is the main promise.
+- 1 passes both ways and the program is the better one: stop and ask the owner whether a denied network card is acceptable (D7).
 - 2 fails: try the host-driven file and command channel of microsandbox; record the speed.
 - 3 is too slow: try one clone per project refreshed before each run; still too slow: stop and ask the owner.
 - 6, the VM outlives `kill -9`: the product sets `max_duration` on every VM and cleans up at start.
 - 8 with the library chosen: ask the owner; a license joins the list only with the owner's yes.
 
-**D9. Tests.** No spec scenario exists, so no Gherkin. The test-first step of each probe is its control run: the same probe against a condition that must fail (network left on, a wrong hash, a writable mount, a VM that is not destroyed) prints `FAIL`, and only then the real condition is built. Each control stays in the code as `--control`, so the proof can be repeated.
+**D9. Tests.** No spec scenario exists, so no Gherkin. The test-first step of each probe with a pass condition is its control run; probe 5 gives numbers only and has none. A control run is the same probe against a condition that must fail (network left on, a wrong hash, a writable mount, a VM that is not destroyed) which prints `FAIL`; only then the real condition is built. Each control stays in the code as `--control`, so the proof can be repeated.
 
 ## Risks
 
@@ -92,5 +93,5 @@ pctx v1.0.0 (2026-11-02), read on 2026-12-16: the 10-second limit is gone (120 s
 
 ## Traps
 
-- A probe that only prints "ok" proves nothing: each one must first be seen failing (D9).
+- A probe that only prints "ok" proves nothing: each one with a pass condition must first be seen failing (D9).
 - Do not move probe code into the product; the product is written test-first from the decision record.

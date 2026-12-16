@@ -20,7 +20,7 @@ Needs: 1
 - [ ] 2.1 Red: probe 1 with `--control` (network left on) reaches the listeners; verify: it prints `FAIL`
 - [ ] 2.2 Green: probe 1 with the network off, all targets of D4, as user and as root, both ways; verify: one result line per target and way
 - [ ] 2.3 Red: probe 2 with `--control` (one changed byte) sees unequal hashes; verify: it prints `FAIL`
-- [ ] 2.4 Green: probe 2, 64 connections of 5 MiB each way, the host closing right after its last byte, both ways; verify: result and MiB per second
+- [ ] 2.4 Green: probe 2, 64 connections of 5 MiB each way and one of 16 MiB, the host closing right after its last byte, both ways; verify: result and MiB per second
 - [ ] 2.5 When probe 1 fails for both ways: stop and report to the owner (D8); verify: the outcome is stated in the group's report
 - [ ] 2.6 Commit the group with `kit ship`
 
@@ -59,9 +59,9 @@ Files: spikes/sandbox-probes/README.md, docs/decisions/, AGENTS.md
 Needs: 5
 
 - [ ] 6.1 Run `all` once from an empty home under the machine lock; verify: its output file holds every probe and way
-- [ ] 6.2 Write `docs/decisions/001-sandbox-runtime.md` from that output, with the way chosen by D7 and the sleep result or "not checked"; verify: every number in it is in the output file
+- [ ] 6.2 Write `docs/decisions/001-sandbox-runtime.md` from that output, with the way chosen by D7 (the program way only after the owner's yes) and the sleep result or "not checked"; verify: every number in it is in the output file
 - [ ] 6.3 Write `spikes/sandbox-probes/README.md`: how to run, what it leaves on the disk, how to remove it; verify: the listed commands run
-- [ ] 6.4 Update `AGENTS.md` § What this project is where a probe changed a fact; verify: each changed line matches a row of the record
+- [ ] 6.4 Update `AGENTS.md` § What this project is where a probe changed a fact, and its "Sandbox" row when the program way is chosen; verify: each changed line matches a row of the record
 - [ ] 6.5 Remove the VMs and runtime folders the probes made; verify: no `msb` process of the probes runs and `~/.codemode-sandbox-probe` is gone (kept while `sleep-watch` still waits)
 - [ ] 6.6 No version bump: no release
 - [ ] 6.7 Commit the group with `kit ship`

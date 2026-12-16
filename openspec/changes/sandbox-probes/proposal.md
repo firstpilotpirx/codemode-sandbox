@@ -42,6 +42,7 @@ None: experiments and a decision record, no product behavior.
 
 - All probes run alone in the owner's own account; no extra macOS account is made (owner's decision of 2026-12-16).
 - If neither way closes the network completely: stop and ask the owner.
+- `msb` as a command leaves the VM a network card with all traffic denied. The owner's decision is "no network of its own", so the program way is chosen only with the owner's yes.
 - The Mac is never put to sleep by a probe, because that would stop other work on it; a watcher waits for a normal sleep.
 - A license joins the allowed list only with the owner's yes, and only when the record picks the library.
 
