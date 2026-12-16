@@ -41,7 +41,7 @@ Settled with the proposals of the planning notes; the owner may overrule before 
 - Keys live in the macOS Keychain. macOS asks once more after each update of the program.
 - Reading is allowed by default, writing only by a rule; no confirmation during a run.
 - The log keeps parameters with keys cut out, never answers and never the script's text.
-- New to the kit's tech matrix, for the owner's yes: `security-framework` for the Keychain.
+- New to the kit's tech matrix, agreed by the owner on 2026-12-16: `security-framework` for the Keychain.
 
 ## Kept apart
 
