@@ -8,7 +8,7 @@ Also found on 2026-12-16: the Rust library `microsandbox` with `rmcp` pulls in a
 
 ## What Changes
 
-microsandbox can be used in two ways: **library** (the Rust crate inside our program) and **program** (our program runs `msb` as a command). Probes 1, 2, 5, 6 and 7 run both ways, and the decision record picks one by the results (owner's decision of 2026-12-16).
+microsandbox can be used in two ways: **library** (the Rust crate inside our program) and **program** (our program runs `msb` as a command). Probes 1, 2, 5, 6 and 7 run both ways, and the owner picks one after seeing the results (owner's decision of 2026-12-16).
 
 Each probe is a small throwaway program or script with a recorded pass or fail, the exact versions and the measured numbers:
 
@@ -42,7 +42,7 @@ None: experiments and a decision record, no product behavior.
 
 - All probes run alone in the owner's own account; no extra macOS account is made (owner's decision of 2026-12-16).
 - If neither way closes the network completely: stop and ask the owner.
-- `msb` as a command leaves the VM a network card with all traffic denied. The owner's decision is "no network of its own", so the program way is chosen only with the owner's yes.
+- `msb` as a command leaves the VM a network card with all traffic denied. The owner's decision is "no network of its own", so the question to the owner names this price.
 - The Mac is never put to sleep by a probe, because that would stop other work on it; a watcher waits for a normal sleep.
 - A license joins the allowed list only with the owner's yes, and only when the record picks the library.
 

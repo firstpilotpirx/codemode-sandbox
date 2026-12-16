@@ -62,18 +62,18 @@ Probes 3 and 4 test the mount and the Mac's disk, which are the same `msb` proce
 
 **D6. Measurements** run alone on the machine, under the machine lock, because other sessions build at the same time; each record of a number names the Mac model and the macOS version.
 
-**D7. The result** is `docs/decisions/001-sandbox-runtime.md` (`project-foundation` keeps decision records as Markdown in that folder): one row per probe and way (result, number, command to rerun), the pinned versions and SHA-256, the chosen way, and "use this" for the channel, folders, waiting VMs and clean-up.
+**D7. The result** is `docs/decisions/001-sandbox-runtime.md` (`project-foundation` keeps decision records as Markdown in that folder): one row per probe and way (result, number, command to rerun), the pinned versions and SHA-256, the way the owner chose, and "use this" for the channel, folders, waiting VMs and clean-up.
 
-How the way is chosen, in this order:
+**The owner chooses the way after seeing the results** (owner's words of 2026-12-16: this is research, the decision comes after it). The run stops with the results and a recommendation, made in this order:
 
-1. A way that fails probe 1 is out.
-2. Both pass: the program, when probes 2, 6 and 7 pass its way and its cold start is at most 300 ms slower, because it keeps about 600 packages and the license exceptions out of our program. This is only a recommendation: the owner decided that the sandbox has no network of its own, and a VM with a network card whose traffic is denied is not that. The run stops and asks the owner; without the owner's yes the library is chosen.
-3. Otherwise the library; then the owner is asked about the 3 licenses, and the record lists how the other findings are handled: each duplicate crate as a `[bans] skip` and each advisory as an `ignore`, both with a written reason.
+1. A way that fails probe 1 is never recommended. When only the program passes, it needs the owner's yes to a network card with all traffic denied; without it no way is chosen.
+2. Both pass: recommend the program when probes 2, 6 and 7 pass its way and its cold start is at most 300 ms slower, because it keeps about 600 packages and the license exceptions out of our program. The question names its price: the owner decided that the sandbox has no network of its own, and a network card with denied traffic is not that.
+3. Otherwise recommend the library. Its price: the 3 licenses need the owner's yes, each duplicate crate no upstream release can remove becomes a `[bans] skip`, and each advisory an `ignore`, all with a written reason.
 
 **D8. When a probe fails**
 
 - 1 fails for both ways: stop and ask the owner. "No network" is the main promise.
-- 1 passes both ways and the program is the better one: stop and ask the owner whether a denied network card is acceptable (D7).
+- 1 passes one way only: the results and the recommendation go to the owner (D7).
 - 2 fails: try the host-driven file and command channel of microsandbox; record the speed.
 - 3 is too slow: try one clone per project refreshed before each run; still too slow: stop and ask the owner.
 - 6, the VM outlives `kill -9`: the product sets `max_duration` on every VM and cleans up at start.
