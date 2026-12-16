@@ -1,0 +1,4 @@
+depends_on:
+  - change: call-control
+    why: keeps OAuth tokens in its key storage and adds rule sets to its rules
+priority: normal
