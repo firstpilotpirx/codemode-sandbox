@@ -1,7 +1,24 @@
-# kit config (agent-kit README § Project config). Guessed by kit init; correct what is wrong.
+# kit config (agent-kit README § Project config); AGENTS.md names the same commands
+version_file: app/app/Cargo.toml
 checks:
-  build_inputs: []
-  # after_edit: <command>
-  # after_group: <command>
-  # before_merge: <command>
+  build_inputs:
+    - "app/**"
+    - "ast-grep/**"
+    - "metrics/**"
+    - "scripts/**"
+    - "tests/gate_fixtures/**"
+    - ".githooks/**"
+    - ".editorconfig"
+    - ".gitleaks.toml"
+    - ".jscpd.json"
+    - ".markdownlint-cli2.yaml"
+    - "_typos.toml"
+    - "justfile"
+    - "rust-toolchain.toml"
+    - "rustfmt.toml"
+  after_edit: just test
+  after_group: just test
+  before_merge: just check
 manual_run: {}
+release:
+  command: just release

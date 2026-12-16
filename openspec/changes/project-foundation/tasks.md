@@ -47,11 +47,11 @@ Needs: 1, 2, 3
 Files: AGENTS.md, .claude/kit.yaml, openspec/config.yaml, docs/decisions/, openspec/changes/project-foundation/assets/, justfile, scripts/, tests/gate_fixtures/, app/
 Needs: 1, 2, 3, 4
 
-- [ ] 5.1 Replace every "set by `project-foundation`" in `AGENTS.md` and fill `.claude/kit.yaml` and `openspec/config.yaml` (layout, commands, test locations, version file, release command); `AGENTS.md` names the two project decisions on hooks and test licenses, recorded in `docs/decisions/`
+- [x] 5.1 Replace every "set by `project-foundation`" in `AGENTS.md` and fill `.claude/kit.yaml` and `openspec/config.yaml` (layout, commands, test locations, version file, release command); `AGENTS.md` names the two project decisions on hooks and test licenses, recorded in `docs/decisions/`
 - [ ] 5.2 Install the git hooks with `just hooks`
-- [ ] 5.3 Plant one breach per stage, one of them under `app/app/apps/` for the architecture rules, see the stage fail, remove it; record stage, breach and failing line in `assets/gate-proof.md`
+- [x] 5.3 Plant one breach per stage, one of them under `app/app/apps/` for the architecture rules, see the stage fail, remove it; record stage, breach and failing line in `assets/gate-proof.md`
 - [ ] 5.4 Run `just check` until it passes, then `just release --dry-run`; check the archive's content and its SHA-256 file
-- [ ] 5.5 No version bump: no release
+- [x] 5.5 No version bump: no release
 - [ ] 5.6 Commit the group
 
 ## Manual checks

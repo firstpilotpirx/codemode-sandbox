@@ -26,8 +26,7 @@ through an SDK (loops, conditions, retries) and only the final result goes back 
 keeps intermediate data out of the context, and neither the model nor the script ever sees a key. Second use: run any
 code without the SDK, to check a hypothesis or a library's behavior.
 
-The code does not exist yet; the plan is the backlog (`kit backlog`). The change `project-foundation` creates the layout
-and the check commands and fills the placeholders below.
+So far the program only prints its version and help; the plan is the backlog (`kit backlog`).
 
 ### Decided by the owner
 
@@ -69,6 +68,25 @@ library is a beta with breaking changes and must be replaceable (pin its exact v
 
 **Product lifecycle stage:** Idea.
 
+### Layout
+
+| Path | Holds |
+| --- | --- |
+| `app/app/` | the Cargo workspace; `version` in `[workspace.package]` of its `Cargo.toml` is the version file |
+| `app/app/apps/codemode-sandbox/` | the binary: argument parsing and wiring only |
+| `app/app/components/` | not there yet; later changes create `scripts` (the agent's entry, running scripts, the sandbox), `sources` (connected MCP servers, function catalog, keys) and `access` (rules, call log, settings) |
+| `app/e2e/` | its own workspace: end-to-end scenarios on the built binary |
+| `justfile`, `scripts/`, `ast-grep/`, `metrics/` | the check and release commands, their rules and recorded figures |
+| `tests/gate_fixtures/` | the proof that each check script can fail |
+| `docs/decisions/` | decision records, `ADR-NNN-<title>.md` |
+| `spikes/` | throwaway probes, outside both workspaces and the code checks; the secret scans and the link check read it |
+
+Project decisions that differ from the kit's rules:
+
+- Git hooks check only secrets and the commit message: [ADR-001](docs/decisions/ADR-001-git-hooks.md).
+- The end-to-end tests have their own license and dependency exceptions:
+  [ADR-002](docs/decisions/ADR-002-test-dependency-licenses.md).
+
 ## Workflow — OpenSpec
 
 Every feature, bug fix and behavior change runs through the stages below, in order. Changes without behavior change
@@ -107,25 +125,31 @@ Every behavior change in stage 5 is test-first (`tdd` skill):
 
 ## Gherkin
 
-Set by the change `project-foundation`. Each `.feature` scenario matches a spec scenario by meaning
-(`~/.claude/rules-custom/gherkin.md`); the design of each change names the test level of every scenario.
+Each `.feature` scenario matches a spec scenario by meaning (`~/.claude/rules-custom/gherkin.md`); the design of each
+change names the test level of every scenario.
+
+| Level | Place | Runs with |
+| --- | --- | --- |
+| Unit | `*_test.rs` beside the code it tests | `just test` |
+| Integration | `tests/*_integration_test.rs` of the crate | `just test` |
+| E2E | `app/e2e/tests/features/<capability>.feature`, steps in `app/e2e/tests/steps/<capability>.rs` | `just e2e` |
 
 ## How to verify a change
 
 | When | Command |
 | --- | --- |
-| At TDD Red and Green, on the new test | set by `project-foundation` |
-| Once per change, after the last task group | set by `project-foundation` (`kit verify` in the background runs the level `kit checks-needed` names) |
-| Before merge | set by `project-foundation` |
+| At TDD Red and Green, on the new test | `just test-one <name>`: the unit, integration or E2E test whose name holds `<name>`; fails when none ran |
+| Once per change, after the last task group | `kit verify` in the background; it runs the level `kit checks-needed` names, `just test` or `just check` |
+| Before merge | `just check`, the whole gate (`scripts/qa.sh`) |
 
 No check after an edit or a task group beyond the tests `tdd` writes; the checks run once per change.
 
 ## Release
 
-The version file is set by `project-foundation` (SemVer, `~/.claude/rules-custom/semver.md`).
+The version file is `app/app/Cargo.toml`, `version` in `[workspace.package]` (SemVer, `~/.claude/rules-custom/semver.md`).
 
 - Every change with behavior change states its bump and target version in the proposal and bumps the version in its last
   task group; `kit version-check <name>` checks both.
 - A change without behavior change states "no release" and leaves the version alone.
-- After `kit land`, when `kit release-needed` names a version, run `kit release` (or the project's own release command
-  named here).
+- After `kit land`, when `kit release-needed` names a version, run `just release` on `main`: it runs the gate, builds
+  for Apple Silicon, packs, tags and uploads, all on this Mac. `just release --dry-run` stops before the tag.
