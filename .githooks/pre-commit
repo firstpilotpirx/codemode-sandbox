@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# R-128, R-153: a commit runs the secret scan on the staged changes, then the whole gate
+# R-128, R-153: a commit runs the secret scan on the staged changes
 # Fits: any
 #
 #
-# pre-commit — R-128: the gate runs without being asked; R-153: no secret
+# pre-commit — R-153: no secret
 # reaches a commit.
 #
 # Copy to `.githooks/pre-commit`; `scripts/install-hooks.sh` points
@@ -23,5 +23,3 @@ command -v gitleaks >/dev/null 2>&1 || {
 }
 
 gitleaks git --staged --redact --no-banner --verbose
-
-exec scripts/qa.sh

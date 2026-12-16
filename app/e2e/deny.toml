@@ -14,9 +14,15 @@ confidence-threshold = 0.93
 include-dev = true
 # WHY: the scenario runner cucumber 0.23.0 needs these three; no user receives them (#2)
 exceptions = [
-  { allow = ["BlueOak-1.0.0"], crate = "synthez" },
-  { allow = ["BlueOak-1.0.0"], crate = "synthez-core" },
-  { allow = ["BlueOak-1.0.0"], crate = "synthez-codegen" },
+  { allow = [
+    "BlueOak-1.0.0",
+  ], crate = "synthez" },
+  { allow = [
+    "BlueOak-1.0.0",
+  ], crate = "synthez-core" },
+  { allow = [
+    "BlueOak-1.0.0",
+  ], crate = "synthez-codegen" },
 ]
 
 # one version of each crate in the graph (R-159)
