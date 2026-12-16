@@ -1,4 +1,6 @@
 depends_on:
   - change: first-script-path
     why: installs the signed program that change makes useful
+  - change: call-control
+    why: update and removal handle its keys, its log and its settings commands
 priority: normal
