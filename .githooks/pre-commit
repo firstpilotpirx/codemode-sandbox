@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# R-128, R-153: a commit runs the secret scan on the staged changes, then the whole gate
+# Fits: any
+#
+#
+# pre-commit — R-128: the gate runs without being asked; R-153: no secret
+# reaches a commit.
+#
+# Copy to `.githooks/pre-commit`; `scripts/install-hooks.sh` points
+# `core.hooksPath` at `.githooks/`. gitleaks reads only what is staged, so it
+# is fast and names the file and line of a pasted key before it is in history.
+# Install gitleaks 8.30.1:
+#   go install github.com/zricethezav/gitleaks/v8@v8.30.1
+#
+set -euo pipefail
+
+project_root="$(git rev-parse --show-toplevel)"
+cd "${project_root}"
+
+command -v gitleaks >/dev/null 2>&1 || {
+  printf '[R-153] gitleaks is missing: go install github.com/zricethezav/gitleaks/v8@v8.30.1\n' >&2
+  exit 1
+}
+
+gitleaks git --staged --redact --no-banner --verbose
+
+exec scripts/qa.sh

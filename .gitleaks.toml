@@ -1,0 +1,13 @@
+title = "codemode-sandbox"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+# WHY: build output and other branches' worktrees are no files of this tree; git ignores both (#2)
+description = "ignored build output and worktrees"
+paths = [
+  '''(^|/)target/''',
+  '''(^|/)\.worktrees/''',
+  '''(^|/)\.claude/worktrees/[^/]+/''',
+]

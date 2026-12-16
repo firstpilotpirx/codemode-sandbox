@@ -1,0 +1,5 @@
+use owo_colors::OwoColorize;
+
+pub fn render(name: &str) -> String {
+    name.red().to_string()
+}

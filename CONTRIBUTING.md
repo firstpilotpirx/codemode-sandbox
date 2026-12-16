@@ -1,10 +1,12 @@
 # Contributing
 
-The project is at an early stage and its plan still changes. Open an issue before you write code, so that your work fits the plan.
+The project is at an early stage and its plan still changes.
+Open an issue before you write code, so that your work fits the plan.
 
 ## Build
 
-You need a Mac with Apple Silicon, Rust through [rustup](https://rustup.rs) and [just](https://just.systems). The Rust version is pinned in `rust-toolchain.toml`; rustup installs it for you.
+You need a Mac with Apple Silicon, Rust through [rustup](https://rustup.rs) and [just](https://just.systems).
+The Rust version is pinned in `rust-toolchain.toml`; rustup installs it for you.
 
 ```bash
 cd app/app
@@ -30,9 +32,11 @@ When a check needs a tool you do not have, it fails and prints the install comma
 ## Propose a change
 
 1. Open an issue that says what you want to change and why.
-2. A change of behavior is planned first, with [OpenSpec](https://github.com/Fission-AI/OpenSpec): its proposal, specs, design and tasks live in `openspec/changes/`.
+2. A change of behavior is planned first, with [OpenSpec](https://github.com/Fission-AI/OpenSpec):
+   its proposal, specs, design and tasks live in `openspec/changes/`.
 3. Work on a branch and write the failing test before the code.
-4. Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org) form, for example `feat: add a command`.
+4. Write commit messages in the [Conventional Commits](https://www.conventionalcommits.org) form,
+   for example `feat: add a command`.
 5. Run `just check`, then open a pull request that says which checks you ran.
 
 Do not add a CI workflow: builds, checks and releases run locally by decision.

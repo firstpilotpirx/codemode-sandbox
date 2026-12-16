@@ -1,0 +1,12 @@
+# R-164: the Rust structural rule set, each rule proven by its own rule test
+# Fits: rust
+#
+# Copy this file, `rules/` and `rule-tests/` to `ast-grep/` at the repository
+# root; the `ast-grep` recipe of `tech-matrix-rust.md` runs
+# `ast-grep test --config ast-grep/sgconfig.yml --skip-snapshot-tests` (every
+# rule matches its invalid snippets and none of its valid ones) and then
+# `ast-grep scan --config ast-grep/sgconfig.yml --error` over the sources.
+ruleDirs:
+  - rules
+testConfigs:
+  - testDir: rule-tests

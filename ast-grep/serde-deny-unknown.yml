@@ -1,0 +1,35 @@
+# R-162: a struct that derives `Deserialize` without `#[serde(deny_unknown_fields)]`
+# Fits: rust
+#
+# Copy to `ast-grep/serde-deny-unknown.yml`; the `magic` recipe of
+# `tech-matrix-rust.md` adds `ast-grep scan --rule ast-grep/serde-deny-unknown.yml --error src`.
+# Every struct read from outside (a request body, a message, a config file)
+# refuses a field it does not know: an unknown field is silent data loss.
+# The derive and the serde attribute may come in any order, with other
+# attributes and comments between them and the struct.
+id: serde-deny-unknown
+language: rust
+severity: error
+message: "struct derives Deserialize without #[serde(deny_unknown_fields)] (R-162)"
+note: "Add `#[serde(deny_unknown_fields)]` under the derive, so a payload with an extra field is refused instead of half-read."
+rule:
+  kind: struct_item
+  follows:
+    kind: attribute_item
+    regex: "derive\\(.*Deserialize"
+    stopBy:
+      not:
+        any:
+          - kind: attribute_item
+          - kind: line_comment
+          - kind: block_comment
+  not:
+    follows:
+      kind: attribute_item
+      regex: "serde\\(.*deny_unknown_fields"
+      stopBy:
+        not:
+          any:
+            - kind: attribute_item
+            - kind: line_comment
+            - kind: block_comment

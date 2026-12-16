@@ -2,21 +2,21 @@
 
 use std::{io, process::Command};
 
-const HELP: &str = "\
-Run one script that calls many MCP tools, inside an isolated microVM
-
-Early stage: this version cannot run scripts yet.
-
-Usage: codemode-sandbox <COMMAND>
-
-Commands:
-  version  Print the program's name and version
-  help     Print this list, or the help of one command
-
-Options:
-  -h, --help     Print help
-  -V, --version  Print version
-";
+const HELP: &str = concat!(
+    "Run one script that calls many MCP tools, inside an isolated microVM\n",
+    "\n",
+    "Early stage: this version cannot run scripts yet.\n",
+    "\n",
+    "Usage: codemode-sandbox <COMMAND>\n",
+    "\n",
+    "Commands:\n",
+    "  version  Print the program's name and version\n",
+    "  help     Print this list, or the help of one command\n",
+    "\n",
+    "Options:\n",
+    "  -h, --help     Print help\n",
+    "  -V, --version  Print version\n",
+);
 
 const UNKNOWN_COMMAND: &str = "\
 error: unrecognized subcommand 'launch'

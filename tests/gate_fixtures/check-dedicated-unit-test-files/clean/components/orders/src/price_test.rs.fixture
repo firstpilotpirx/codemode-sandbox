@@ -1,0 +1,6 @@
+use super::Price;
+
+#[test]
+fn holds_its_amount() {
+    assert_eq!(Price(5).0, 5);
+}

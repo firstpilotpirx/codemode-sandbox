@@ -1,0 +1,6 @@
+use pg_mem::Db;
+
+#[test]
+fn it_uses_a_fake_engine() {
+    let _ = Db::new();
+}

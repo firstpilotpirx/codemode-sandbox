@@ -2,11 +2,13 @@
 
 A program for your Mac that will let an AI agent write one script instead of calling tools one by one.
 
-> **Status: early, not usable yet.** Today the program only prints its version and its help. Everything under "What it will do" is the plan, not a feature you can use.
+> **Status: early, not usable yet.** Today the program only prints its version and its help.
+> Everything under "What it will do" is the plan, not a feature you can use.
 
 ## What it will do
 
-It is for developers who work with an AI agent such as Claude Code, Cursor or Codex, and connect it to tools over [MCP](https://modelcontextprotocol.io).
+It is for developers who work with an AI agent such as Claude Code, Cursor or Codex,
+and connect it to tools over [MCP](https://modelcontextprotocol.io).
 
 - The agent will connect to this program over MCP and hand over one script.
 - The script will run in an isolated microVM and call your MCP tools through an SDK, with loops, conditions and retries.
@@ -57,4 +59,6 @@ Licensed under either of
 
 at your option.
 
-Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work
+by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or
+conditions.

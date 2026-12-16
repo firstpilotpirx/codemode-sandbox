@@ -1,3 +1,11 @@
+[package]
+name = "e2e"
+description = "End-to-end scenarios on the built codemode-sandbox program"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
 [workspace]
 members = ["."]
 resolver = "2"
@@ -31,14 +39,6 @@ panic_in_result_fn = "deny"
 [workspace.lints.rust]
 unreachable_pub = "deny"
 missing_debug_implementations = "deny"
-
-[package]
-name = "e2e"
-description = "End-to-end scenarios on the built codemode-sandbox program"
-version = "0.0.0"
-edition = "2024"
-license = "MIT OR Apache-2.0"
-publish = false
 
 [dev-dependencies]
 anyhow = "=1.0.105"

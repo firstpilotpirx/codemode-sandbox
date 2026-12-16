@@ -1,0 +1,8 @@
+id: no-dyn-any
+valid:
+  - "fn handle(event: OrderDomainEventEnum) {}"
+  - "fn render(view: &dyn Render) {}"
+invalid:
+  - "fn handle(event: Box<dyn Any>) {}"
+  - "fn handle(event: &dyn std::any::Any) {}"
+  - "fn f(v: &Value) { let n = v.downcast_ref::<u64>(); }"

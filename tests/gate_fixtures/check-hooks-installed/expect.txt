@@ -1,0 +1,2 @@
+.githooks/commit-msg is missing
+.claude/settings.json registers a hook after a write

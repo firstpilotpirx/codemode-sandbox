@@ -1,0 +1,3 @@
+pub struct PostgresOrders;
+
+impl OrderStore for PostgresOrders {}

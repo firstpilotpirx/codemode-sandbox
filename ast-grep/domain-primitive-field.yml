@@ -1,0 +1,31 @@
+# R-160: a bare primitive as a named field of an *Entity, *AggregateRoot or *DomainEvent struct under core/domain/
+# Fits: rust
+#
+# Copy to `ast-grep/domain-primitive-field.yml`; the `magic` recipe of
+# `tech-matrix-rust.md` adds `ast-grep scan --rule ast-grep/domain-primitive-field.yml --error src`.
+# A bare primitive is a primitive type (`bool`, `char`, every integer and
+# float) or a string (`String`, `&str`, `&'a str`, `Box<str>`).
+# Only named fields of a struct whose name ends in `Entity`, `AggregateRoot`
+# or `DomainEvent` are judged: a Value Object, such as the tuple struct
+# `MoneyValueObject(CurrencyValueObject, i64)`, may hold primitives, since it
+# is the type that gives them meaning.
+id: domain-primitive-field
+language: rust
+severity: error
+message: "bare primitive field on an entity, aggregate root or domain event: give it a Value Object type (R-160)"
+note: "Wrap the value in a `*ValueObject` newtype (`pub struct EmailValueObject(String);`) that validates it once, and use that type for the field."
+files:
+  - "**/core/domain/**/*.rs"
+rule:
+  kind: field_declaration
+  has:
+    field: type
+    any:
+      - kind: primitive_type
+      - regex: "^(String|&('[A-Za-z_]+ )?(mut )?str|Box<str>)$"
+  inside:
+    stopBy: end
+    kind: struct_item
+    has:
+      field: name
+      regex: "(Entity|AggregateRoot|DomainEvent)$"

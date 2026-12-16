@@ -1,0 +1,7 @@
+{
+  "threshold": 0,
+  "minTokens": 70,
+  "format": ["rust"],
+  "ignore": ["**/target/**"],
+  "reporters": ["console"]
+}

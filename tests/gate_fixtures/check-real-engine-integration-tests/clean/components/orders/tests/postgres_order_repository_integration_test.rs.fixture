@@ -1,0 +1,6 @@
+use testcontainers::clients::Cli;
+
+#[test]
+fn it_uses_the_production_image() {
+    let _ = Cli::default();
+}

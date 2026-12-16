@@ -1,0 +1,49 @@
+# R-156: a `#[test]` function that asserts nothing
+# Fits: rust
+#
+# Copy to `ast-grep/test-without-assert.yml`; the `magic` recipe of
+# `tech-matrix-rust.md` adds `ast-grep scan --rule ast-grep/test-without-assert.yml --error src tests`.
+# A test passes when its body holds an assert-family macro (`assert!`,
+# `assert_eq!`, `assert_ne!`, `debug_assert*!`, `assert_matches!`,
+# `prop_assert*!`, `insta::assert_*!`), calls `.unwrap_err()` or
+# `.expect_err(...)`, or carries `#[should_panic]`.
+# An assert hidden inside another macro's arguments is not seen: name the
+# check outside the macro.
+id: test-without-assert
+language: rust
+severity: error
+message: "test asserts nothing: it passes whatever the code does (R-156)"
+note: "Assert the result the test is about; a test that only runs code proves the code does not panic, nothing more."
+rule:
+  kind: function_item
+  follows:
+    kind: attribute_item
+    regex: "^#\\[(tokio::)?test"
+    stopBy:
+      not:
+        any:
+          - kind: attribute_item
+          - kind: line_comment
+          - kind: block_comment
+  not:
+    any:
+      - follows:
+          kind: attribute_item
+          regex: "should_panic"
+          stopBy:
+            not:
+              any:
+                - kind: attribute_item
+                - kind: line_comment
+                - kind: block_comment
+      - has:
+          field: body
+          has:
+            stopBy: end
+            any:
+              - kind: macro_invocation
+                has:
+                  field: macro
+                  regex: "assert"
+              - kind: field_identifier
+                regex: "^(unwrap_err|expect_err)$"

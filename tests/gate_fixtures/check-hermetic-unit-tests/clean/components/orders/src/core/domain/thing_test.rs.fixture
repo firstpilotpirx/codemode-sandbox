@@ -1,0 +1,4 @@
+#[test]
+fn it_stays_in_process() {
+    assert_eq!(1, 1);
+}

@@ -60,6 +60,7 @@ Rejected: parsing by hand (every later command would pay for it); only `--versio
 - `check-toolchain-parity.sh` skips a manifest that is only a workspace root (`[workspace]` with no `[package]`): it is where the conventions are declared, not a member.
 - Code checks skip `spikes/`; the secret scans do not.
 - markdownlint and typos skip the generated OpenSpec skills and commands under `.claude/` and the planning documents under `openspec/changes/`. This narrows R-174 ("every `*.md`"): the first are overwritten by every OpenSpec update, the second are working notes; the owner accepted it at the design gate on 2026-12-16. The link check (lychee) reads every Markdown file.
+- The Markdown line limit (MD013) is 120 characters instead of the tool's default 80, the owner's decision of 2026-12-17; table rows are exempt, as they cannot wrap.
 - Stages that find nothing to check (no library crate, no `unsafe`, no migration) stay and say so.
 
 Rejected: passing the checks an unchanged root, as they would pass on nothing; a private fork of the checks, as kit updates would be lost.
@@ -106,7 +107,7 @@ The kit's R-128 runs the whole gate on every commit and push. `AGENTS.md` § How
 ### D8. Dependencies of the tests
 
 - Two `deny.toml` files. `app/app/deny.toml` is the kit's allow-list unchanged: it judges what users receive.
-- `app/e2e/deny.toml` is the same list with exceptions for `cucumber` `=0.23.0`, the kit's scenario runner, which no user receives: license `BlueOak-1.0.0` for exactly `synthez`, `synthez-core` and `synthez-codegen`; two versions of `syn`; advisory RUSTSEC-2026-0542 (`humantime`, unmaintained) if it applies. Each carries its reason and the number of this change's pull request, `# WHY: … (#N)`. The owner accepted the exceptions at the design gate on 2026-12-16.
+- `app/e2e/deny.toml` judges test dependencies too (`include-dev`), only for `aarch64-apple-darwin`, the one platform the project supports. It is the same list with exceptions for `cucumber` `=0.23.0`, the kit's scenario runner, which no user receives: license `BlueOak-1.0.0` for exactly `synthez`, `synthez-core` and `synthez-codegen`; two versions of `syn`; advisory RUSTSEC-2026-0542 (`humantime`, unmaintained) if it applies. Each carries its reason and the number of this change's pull request, `# WHY: … (#N)`. The owner accepted the exceptions at the design gate on 2026-12-16.
 
 Rejected: adding the license to the shared allow-list, which would admit it into the shipped program too; a runner other than the kit's.
 

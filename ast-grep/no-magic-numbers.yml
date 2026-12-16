@@ -1,0 +1,41 @@
+# R-082: a number literal outside a `const`/`static` item and outside tests
+# Fits: rust
+#
+# Copy to `ast-grep/no-magic-numbers.yml`; the `magic` recipe of
+# `tech-matrix-rust.md` runs `ast-grep scan --rule ast-grep/no-magic-numbers.yml --error src`.
+# Allowed without a name: -1, 0, 1, 2 (the ignore list of every language).
+id: no-magic-numbers
+language: rust
+severity: error
+message: "magic number: name it as a `const` (R-082)"
+note: "Move the literal into a `const` or `static` item with a name that says what it means."
+rule:
+  any:
+    - kind: integer_literal
+    - kind: float_literal
+  not:
+    any:
+      - regex: "^(0|1|2)(_?[iuf](8|16|32|64|128|size))?$"
+      - regex: "^(0\\.0|1\\.0|2\\.0)(_?f(32|64))?$"
+      # a tuple field (`pair.0`) is no number
+      - inside:
+          kind: field_expression
+          field: field
+      - inside:
+          stopBy: end
+          any:
+            - kind: const_item
+            - kind: static_item
+            - kind: attribute_item
+            - kind: mod_item
+              follows:
+                stopBy: neighbor
+                kind: attribute_item
+                regex: "cfg\\(test\\)"
+      - inside:
+          stopBy: end
+          kind: function_item
+          follows:
+            stopBy: neighbor
+            kind: attribute_item
+            regex: "test"

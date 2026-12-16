@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Builds the history: V1 committed on the base, then edited in the working tree.
+set -euo pipefail
+mkdir -p migrations
+printf 'CREATE TABLE orders (\n  id BIGINT PRIMARY KEY\n);\n' >migrations/V1__orders.sql
+git add migrations
+git -c user.name=fixture -c user.email=fixture@example.invalid commit -q -m "base"
+printf 'ALTER TABLE orders ADD COLUMN total BIGINT NOT NULL;\n' >>migrations/V1__orders.sql

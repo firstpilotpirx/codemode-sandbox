@@ -1,0 +1,1 @@
+R-002 is registered in enforcement-spec.md but has no verdict in rules.tsv

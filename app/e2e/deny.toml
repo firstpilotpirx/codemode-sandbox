@@ -1,0 +1,35 @@
+# The end-to-end tests' own dependencies: no user receives them. The list of app/app/deny.toml plus the
+# exceptions the scenario runner needs.
+[licenses]
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.93
+include-dev = true
+# WHY: the scenario runner cucumber 0.23.0 needs these three; no user receives them (#2)
+exceptions = [
+  { allow = ["BlueOak-1.0.0"], crate = "synthez" },
+  { allow = ["BlueOak-1.0.0"], crate = "synthez-core" },
+  { allow = ["BlueOak-1.0.0"], crate = "synthez-codegen" },
+]
+
+# one version of each crate in the graph (R-159)
+[bans]
+multiple-versions = "deny"
+multiple-versions-include-dev = true
+# WHY: cucumber 0.23.0 and its macros still use syn 2, everything else syn 3 (#2)
+skip = [{ crate = "syn@2.0.119" }]
+
+[advisories]
+# WHY: humantime is unmaintained and has no upgrade; only cucumber 0.23.0 brings it in (#2)
+ignore = ["RUSTSEC-2026-0542"]
+
+# The only platform the project supports
+[graph]
+targets = ["aarch64-apple-darwin"]

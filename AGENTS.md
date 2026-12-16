@@ -2,27 +2,39 @@
 
 ## Project rules
 
-Engineering rules and skills are global (`~/.claude/`, installed from agent-kit). The rule index in `~/.claude/rules/index.md` is always loaded; individual rules are lazy-loaded from `~/.claude/rules-custom/` when their trigger fires.
+Engineering rules and skills are global (`~/.claude/`, installed from agent-kit). The rule index in
+`~/.claude/rules/index.md` is always loaded; individual rules are lazy-loaded from `~/.claude/rules-custom/` when their
+trigger fires.
 
 ### Tech Stack & Workflow
 
-- **Primary language:** Rust. Use the `~/.claude/rules-custom/*-rust.md` variants (architecture, naming-conventions, tech-matrix, testing-unit/integration/e2e) wherever a rule links to a per-language file.
-- **Change workflow:** OpenSpec (`openspec/` directory, `opsx:*` commands/skills — `new`, `continue`, `apply`, `verify`, `archive`, etc.). All feature/change work goes through OpenSpec artifacts, not ad-hoc research/design/plan/implement docs.
-- **Sources of truth, in order:** (1) the specification — the OpenSpec artifacts under `openspec/`; (2) the code. Nothing else outranks them.
-- **No glossary.** The project keeps no vocabulary document of any kind. A term that needs defining is defined in the spec that uses it; a name that needs deciding is decided in that capability's spec and design artifacts.
+- **Primary language:** Rust. Use the `~/.claude/rules-custom/*-rust.md` variants (architecture, naming-conventions,
+  tech-matrix, testing-unit/integration/e2e) wherever a rule links to a per-language file.
+- **Change workflow:** OpenSpec (`openspec/` directory, `opsx:*` commands/skills — `new`, `continue`, `apply`, `verify`,
+  `archive`, etc.). All feature/change work goes through OpenSpec artifacts, not ad-hoc research/design/plan/implement
+  docs.
+- **Sources of truth, in order:** (1) the specification — the OpenSpec artifacts under `openspec/`; (2) the code.
+  Nothing else outranks them.
+- **No glossary.** The project keeps no vocabulary document of any kind. A term that needs defining is defined in the
+  spec that uses it; a name that needs deciding is decided in that capability's spec and design artifacts.
 
 ## What this project is
 
-A program on the developer's Mac that an AI agent (Claude Code, Cursor, Codex) connects to over MCP. Instead of calling tools one by one, the agent writes one script; the script runs in an isolated microVM, calls the connected MCP servers through an SDK (loops, conditions, retries) and only the final result goes back to the model. It saves tokens and steps, keeps intermediate data out of the context, and neither the model nor the script ever sees a key. Second use: run any code without the SDK, to check a hypothesis or a library's behavior.
+A program on the developer's Mac that an AI agent (Claude Code, Cursor, Codex) connects to over MCP. Instead of calling
+tools one by one, the agent writes one script; the script runs in an isolated microVM, calls the connected MCP servers
+through an SDK (loops, conditions, retries) and only the final result goes back to the model. It saves tokens and steps,
+keeps intermediate data out of the context, and neither the model nor the script ever sees a key. Second use: run any
+code without the SDK, to check a hypothesis or a library's behavior.
 
-The code does not exist yet; the plan is the backlog (`kit backlog`). The change `project-foundation` creates the layout and the check commands and fills the placeholders below.
+The code does not exist yet; the plan is the backlog (`kit backlog`). The change `project-foundation` creates the layout
+and the check commands and fills the placeholders below.
 
 ### Decided by the owner
 
 Do not reopen these without the owner.
 
 | Topic | Decision |
-|---|---|
+| --- | --- |
 | Host language | Rust |
 | Where it runs | only locally, no cloud; first only macOS on Apple Silicon |
 | Sandbox | a microVM through the [microsandbox](https://github.com/superradcompany/microsandbox) library (libkrun inside); not Docker, not an in-process isolate |
@@ -41,7 +53,7 @@ Do not reopen these without the owner.
 ### Parts
 
 | Part | Job |
-|---|---|
+| --- | --- |
 | MCP server | the agent's entry: find SDK functions, show their description, run a script |
 | VM pool | keeps 1–2 clean VMs; a VM is deleted after its script and a new one starts in the background |
 | SDK | a stub in the sandbox that passes each call to the host; generated from the MCP tools' JSON Schema |
@@ -51,16 +63,20 @@ Do not reopen these without the owner.
 | Call log | which script called what, parameters, outcome, errors, time |
 | CLI and settings | MCP servers, rules, folders, exclusions |
 
-A call goes: script → SDK → host channel → access rules → MCP client → source. Two rules hold everywhere: a failed script is never reported as successful, and every microsandbox call stays behind this project's own port, because the library is a beta with breaking changes and must be replaceable (pin its exact version).
+A call goes: script → SDK → host channel → access rules → MCP client → source. Two rules hold everywhere: a failed
+script is never reported as successful, and every microsandbox call stays behind this project's own port, because the
+library is a beta with breaking changes and must be replaceable (pin its exact version).
 
 **Product lifecycle stage:** Idea.
 
 ## Workflow — OpenSpec
 
-Every feature, bug fix and behavior change runs through the stages below, in order. Changes without behavior change (typos, formatting, renames, docs, dependency bumps) skip stages 1–3 and 6–7; they still go through a branch, the checks, a PR and a merge.
+Every feature, bug fix and behavior change runs through the stages below, in order. Changes without behavior change
+(typos, formatting, renames, docs, dependency bumps) skip stages 1–3 and 6–7; they still go through a branch, the
+checks, a PR and a merge.
 
 | # | Stage | How | Done when |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Explore (always) | `/opsx:explore` | the idea is clear and the scope settled; no files written |
 | 2 | Propose | `/opsx:new`, then `/opsx:continue` per artifact (proposal → specs → design → tasks) | `kit proposal-lint <name>` and `openspec validate <name>` pass; the `plan-reviewer` agent answers `RESULT: PASS` |
 | 3 | Approval | show the proposal to the user | the user approved it — **stop and wait**; no code before this |
@@ -75,7 +91,8 @@ Every feature, bug fix and behavior change runs through the stages below, in ord
 | 12 | Release | the release command of § Release, when `kit release-needed` names a version | tag `vX.Y.Z` and its release exist |
 
 - Stages 4–12 are pre-authorized: commit, push, open the PR, squash-merge, tag and release without asking.
-- Skills (agent-kit): `/create-change` files a change for later; `/proceed-change <name>` runs every stage, stopping only at the gates picked at start.
+- Skills (agent-kit): `/create-change` files a change for later; `/proceed-change <name>` runs every stage, stopping
+  only at the gates picked at start.
 
 ## TDD
 
@@ -90,12 +107,13 @@ Every behavior change in stage 5 is test-first (`tdd` skill):
 
 ## Gherkin
 
-Set by the change `project-foundation`. Each `.feature` scenario matches a spec scenario by meaning (`~/.claude/rules-custom/gherkin.md`); the design of each change names the test level of every scenario.
+Set by the change `project-foundation`. Each `.feature` scenario matches a spec scenario by meaning
+(`~/.claude/rules-custom/gherkin.md`); the design of each change names the test level of every scenario.
 
 ## How to verify a change
 
 | When | Command |
-|---|---|
+| --- | --- |
 | At TDD Red and Green, on the new test | set by `project-foundation` |
 | Once per change, after the last task group | set by `project-foundation` (`kit verify` in the background runs the level `kit checks-needed` names) |
 | Before merge | set by `project-foundation` |
@@ -106,6 +124,8 @@ No check after an edit or a task group beyond the tests `tdd` writes; the checks
 
 The version file is set by `project-foundation` (SemVer, `~/.claude/rules-custom/semver.md`).
 
-- Every change with behavior change states its bump and target version in the proposal and bumps the version in its last task group; `kit version-check <name>` checks both.
+- Every change with behavior change states its bump and target version in the proposal and bumps the version in its last
+  task group; `kit version-check <name>` checks both.
 - A change without behavior change states "no release" and leaves the version alone.
-- After `kit land`, when `kit release-needed` names a version, run `kit release` (or the project's own release command named here).
+- After `kit land`, when `kit release-needed` names a version, run `kit release` (or the project's own release command
+  named here).

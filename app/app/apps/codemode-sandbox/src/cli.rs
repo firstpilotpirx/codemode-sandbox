@@ -25,7 +25,7 @@ pub(crate) enum CliCommand {
 /// The program's name, options and commands.
 pub(crate) fn definition() -> Command {
     let mut definition = Cli::command();
-    // clap adds its `help` command while building, so its text can only change after that.
+    // WHY: clap adds its `help` command while building, so its text can only change after that.
     definition.build();
     definition.mut_subcommand("help", |help| help.about(HELP_COMMAND_ABOUT))
 }

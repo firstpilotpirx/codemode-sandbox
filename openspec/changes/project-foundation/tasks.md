@@ -15,13 +15,13 @@ Needs: none
 Files: justfile, scripts/, ast-grep/, tests/gate_fixtures/, .githooks/, .editorconfig, .gitignore, .gitleaks.toml, .jscpd.json, _typos.toml, .markdownlint-cli2.yaml, app/app/deny.toml, app/app/clippy.toml, app/app/.config/, app/e2e/deny.toml, app/e2e/clippy.toml, metrics/
 Needs: 1
 
-- [ ] 2.1 Install the tools the matrix names at its exact versions where they are missing or differ (cargo-nextest, trufflehog, markdownlint-cli2, lychee, shfmt, miri)
-- [ ] 2.2 Copy and configure the fitting tools with the `adopt-check-tools` skill (its steps 1–4 only; no own branch, commit or PR), no CI file and no mutation tests
-- [ ] 2.3 Fit the checks to the nested workspaces (design D3): workspace paths, `QA_ROOT` per check, both workspaces for format, lint, typecheck, `deny` and `toml`, the workspace-root case of `check-toolchain-parity.sh`, `spikes/` and generated files left out of code and text checks but not of the secret scans or the link check (which reads every Markdown file)
-- [ ] 2.4 Write the `justfile` recipes of design D5 but `release`: `test-one`, `test`, `e2e`, `check`, `hooks`; the machine lock only where it exists; `test-one` fails when no test ran
+- [x] 2.1 Install the tools the matrix names at its exact versions where they are missing or differ (cargo-nextest, trufflehog, markdownlint-cli2, lychee, shfmt, miri)
+- [x] 2.2 Copy and configure the fitting tools with the `adopt-check-tools` skill (its steps 1–4 only; no own branch, commit or PR), no CI file and no mutation tests
+- [x] 2.3 Fit the checks to the nested workspaces (design D3): workspace paths, `QA_ROOT` per check, both workspaces for format, lint, typecheck, `deny` and `toml`, the workspace-root case of `check-toolchain-parity.sh`, `spikes/` and generated files left out of code and text checks but not of the secret scans or the link check (which reads every Markdown file)
+- [x] 2.4 Write the `justfile` recipes of design D5 but `release`: `test-one`, `test`, `e2e`, `check`, `hooks`; the machine lock only where it exists; `test-one` fails when no test ran
 - [ ] 2.5 Write the hooks of design D6 and change `check-hooks-installed.sh` with its fixture pair to demand them and no write hook; do not install them yet
-- [ ] 2.6 Write the two `deny.toml` files of design D8, each exception with `# WHY: … (#N)`, N = 2, the pull request of this change
-- [ ] 2.7 Commit the group
+- [x] 2.6 Write the two `deny.toml` files of design D8, each exception with `# WHY: … (#N)`, N = 2, the pull request of this change
+- [x] 2.7 Commit the group
 
 ## 3. Texts of a public repository
 
