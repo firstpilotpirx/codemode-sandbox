@@ -1,0 +1,4 @@
+depends_on:
+  - change: first-script-path
+    why: puts rules, keys and the log into the call path that change builds
+priority: normal
