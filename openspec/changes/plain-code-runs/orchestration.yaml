@@ -1,0 +1,6 @@
+depends_on:
+  - change: sdk-languages-and-vm-pool
+    why: builds on its images and VM pool
+  - change: call-control
+    why: records downloads in its call log and checks addresses by its rules
+priority: normal
