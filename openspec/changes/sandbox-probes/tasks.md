@@ -50,8 +50,8 @@ Needs: 3
 Files: spikes/sandbox-probes/
 Needs: 4
 
-- [ ] 5.1 Probe 8: `cargo deny` with and without `library`, `rmcp` included, clean build time and binary size; the run with the library is the control, known to fail; verify: both lists and all four numbers are printed
-- [ ] 5.2 Commit the group with `kit ship`
+- [x] 5.1 Probe 8: `cargo deny` with and without `library`, `rmcp` included, clean build time and binary size; the run with the library is the control, known to fail; verify: both lists and all four numbers are printed
+- [x] 5.2 Commit the group with `kit ship`
 
 ## 6. Decision record
 

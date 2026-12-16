@@ -2,9 +2,11 @@
 //!
 //! Each probe prints one line per check and exits non-zero when a line says FAIL.
 
+mod all;
 mod awake;
 mod clock;
 mod clone;
+mod deny;
 mod hello;
 mod home;
 mod killed;
@@ -18,6 +20,7 @@ mod probe4;
 mod probe5;
 mod probe6;
 mod probe7;
+mod probe8;
 mod process;
 mod program;
 mod project;
@@ -28,6 +31,7 @@ mod stats;
 mod vm;
 mod watch;
 
+use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand, ValueEnum};
@@ -55,8 +59,20 @@ enum WayChoice {
     Both,
 }
 
-#[derive(Clone, Copy, Subcommand)]
+#[derive(Clone, Subcommand)]
 enum Command {
+    /// Every probe in order, from an empty home; a FAIL does not stop the next.
+    All {
+        /// Also write every line to this file.
+        #[arg(long)]
+        output: Option<PathBuf>,
+        /// Then run every control; there FAIL lines are wanted.
+        #[arg(long)]
+        with_controls: bool,
+        /// Run only this probe, by its command name; repeat it for more.
+        #[arg(long)]
+        only: Vec<String>,
+    },
     /// Download the v0.8.5 runtime, check its SHA-256 and unpack it.
     Setup,
     /// Print a line from Python in a VM.
@@ -75,6 +91,8 @@ enum Command {
     Time,
     /// Probe 6: what 100 VMs and a killed host program leave behind.
     Cleanup,
+    /// Probe 8: licenses, advisories, duplicate crates, build time and size.
+    Dependencies,
     /// Probe 6: start a watcher that checks the VMs after the Mac slept, or
     /// show what the running one has seen.
     SleepWatch {
@@ -107,6 +125,14 @@ fn main() -> ExitCode {
     let ways = cli.way.ways();
     let mut report = Report::default();
     let outcome = match cli.command {
+        Command::All {
+            output,
+            with_controls,
+            only,
+        } => output
+            .map_or(Ok(()), |path| report.save_to(&path))
+            .and_then(|()| all::run(&mut report, &ways, with_controls, &only)),
+        Command::Dependencies => probe8::run(&mut report, &ways, cli.control),
         Command::Setup => setup::run(&mut report, cli.control),
         Command::Hello => hello::run(&mut report, &ways),
         Command::Download => probe7::run(&mut report, &ways, cli.control),

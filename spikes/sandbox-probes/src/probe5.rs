@@ -145,23 +145,24 @@ fn milliseconds(since: Instant) -> f64 {
 }
 
 /// The Mac model and system version, as D6 asks.
-fn machine() -> Result<String> {
-    let mut facts = Vec::new();
-    for name in [
-        "hw.model",
-        "machdep.cpu.brand_string",
-        "hw.memsize",
-        "vm.loadavg",
-    ] {
-        let answer = process::run_ok(Command::new("/usr/sbin/sysctl").args(["-n", name]))?;
-        facts.push(answer.stdout.trim().to_owned());
-    }
+pub fn machine() -> Result<String> {
     let version = process::run_ok(Command::new("/usr/bin/sw_vers").arg("-productVersion"))?;
     Ok(format!(
-        "{}, {} bytes of memory, macOS {}, load {} at the start",
-        facts[..2].join(", "),
-        facts[2],
+        "{}, {}, {} bytes of memory, macOS {}, load {} at the start",
+        system_value("hw.model")?,
+        system_value("machdep.cpu.brand_string")?,
+        system_value("hw.memsize")?,
         version.stdout.trim(),
-        facts[3]
+        load()?
     ))
+}
+
+/// The load of the Mac over 1, 5 and 15 minutes.
+pub fn load() -> Result<String> {
+    system_value("vm.loadavg")
+}
+
+fn system_value(name: &str) -> Result<String> {
+    let answer = process::run_ok(Command::new("/usr/sbin/sysctl").args(["-n", name]))?;
+    Ok(answer.stdout.trim().to_owned())
 }

@@ -86,6 +86,31 @@ fn show(report: &mut Report, files: &Files) -> Result<()> {
     Ok(())
 }
 
+/// What the watcher has seen so far; starts nothing.
+pub fn status(report: &mut Report) -> Result<()> {
+    let files = Files::new()?;
+    let seen = fs::read_to_string(&files.result).unwrap_or_default();
+    if seen.contains("the Mac slept") {
+        for line in seen.lines() {
+            let fields: Vec<&str> = line.split(" | ").collect();
+            if let [way, target, "FAIL", detail] = fields[..] {
+                report.fail(PROBE, None, target, &format!("{way}: {detail}"));
+            } else {
+                report.number(PROBE, None, "result file", line);
+            }
+        }
+        return Ok(());
+    }
+    let watching = if files.running()?.is_some() {
+        "the watcher runs and saw no sleep yet"
+    } else {
+        "the watcher does not run"
+    };
+    let why = format!("{watching}; start or show it: cargo run --release -- sleep-watch");
+    report.not_checked(PROBE, "a VM after the Mac slept", &why);
+    Ok(())
+}
+
 fn launch(files: &Files, ways: &[Way]) -> Result<()> {
     let home = Home::named(HOME)?;
     if !home.msb().exists() {
@@ -286,7 +311,7 @@ impl Journal {
     }
 }
 
-fn date() -> Result<String> {
+pub fn date() -> Result<String> {
     let output = process::run_ok(
         Command::new("/bin/date")
             .arg("-u")
