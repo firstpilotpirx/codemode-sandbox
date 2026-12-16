@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # release.sh — checks, builds, packs, tags and uploads one release, all on this Mac
 #
-#   1. refuses a dirty tree, a branch other than main and an existing tag
+#   1. refuses a dirty tree, a branch other than main, an existing tag and the
+#      version 0.0.0, which means "nothing to release yet"
 #   2. runs the whole gate
 #   3. builds the program for Apple Silicon
 #   4. packs it with both licenses and the README into dist/, beside its
@@ -9,7 +10,7 @@
 #   5. pushes the tag and uploads both files to GitHub
 #
 # With --dry-run it stops after step 4, and a wrong branch or an existing tag
-# is only a warning: the dry run belongs on a work branch.
+# is only a warning, like the version 0.0.0: the dry run belongs on a work branch.
 #
 # The home folder is cut out of the paths the compiler writes into the program,
 # and the archive names no local user: both files are public.
@@ -21,6 +22,7 @@ readonly TARGET="aarch64-apple-darwin"
 readonly PROGRAM="codemode-sandbox"
 readonly RELEASE_BRANCH="main"
 readonly NO_SUCH_REF=2
+readonly UNRELEASED_VERSION="0.0.0"
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 project_root="$(cd "${script_dir}/.." && pwd)"
@@ -62,6 +64,8 @@ branch="$(git rev-parse --abbrev-ref HEAD)"
 [ -z "$(git status --porcelain)" ] || refuse "the tree has uncommitted changes"
 [ "${branch}" = "${RELEASE_BRANCH}" ] \
   || refuse_or_warn "on the branch ${branch}, not ${RELEASE_BRANCH}"
+[ "${version}" != "${UNRELEASED_VERSION}" ] \
+  || refuse_or_warn "the version ${UNRELEASED_VERSION} means nothing to release yet"
 if git rev-parse --quiet --verify "refs/tags/${tag}" >/dev/null || has_remote_tag "${tag}"; then
   refuse_or_warn "the tag ${tag} exists already"
 fi
