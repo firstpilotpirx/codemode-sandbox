@@ -9,6 +9,7 @@ checks:
     - "tests/gate_fixtures/**"
     - ".githooks/**"
     - ".editorconfig"
+    - ".editorconfig-checker.json"
     - ".gitleaks.toml"
     - ".jscpd.json"
     - ".markdownlint-cli2.yaml"
@@ -16,6 +17,7 @@ checks:
     - "justfile"
     - "rust-toolchain.toml"
     - "rustfmt.toml"
+    - "taplo.toml"
   after_edit: just test
   after_group: just test
   before_merge: just check

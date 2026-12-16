@@ -18,7 +18,7 @@ An empty public repository. `AGENTS.md` holds the owner's decisions. This change
 | `app/e2e/` | its own workspace: cucumber scenarios on the built binary |
 | `scripts/`, `tests/gate_fixtures/` | the gate and the proof that each check can fail |
 | `docs/decisions/` | decision records |
-| `spikes/` | throwaway probes, outside both workspaces and outside the gate |
+| `spikes/` | throwaway probes, outside both workspaces and outside the code and text checks |
 
 **D2. Tools come from the kit, not from memory.** Use the `adopt-check-tools` skill; take every version from `tech-matrix.md` and `tech-matrix-rust.md`. Rust is pinned in `rust-toolchain.toml` to the version the matrix names.
 
