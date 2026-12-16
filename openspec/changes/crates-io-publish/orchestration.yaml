@@ -1,0 +1,4 @@
+depends_on:
+  - change: public-launch
+    why: the owner wants this last, after everything else is released
+priority: low
