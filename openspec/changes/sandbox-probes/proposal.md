@@ -4,7 +4,11 @@ The whole design rests on facts about microsandbox and macOS that nobody has che
 
 Checked on 2026-12-16 by reading, not by running: microsandbox v0.8.5 (2026-12-11), Apache-2.0, Rust, about 9,500 stars, a beta with breaking changes. `design.md` lists what its documents and source say; part of the first guesses was wrong (a separate program starts the VM, files cannot be hidden in a mount).
 
+Also found on 2026-12-16: the Rust library `microsandbox` with `rmcp` pulls in about 600 packages and breaks our dependency rules: 3 licenses outside our list, 6 advisories, 24 packages in two or three versions. The ready program `msb` has the same functions as commands, so our program may not need the library at all.
+
 ## What Changes
+
+microsandbox can be used in two ways: **library** (the Rust crate inside our program) and **program** (our program runs `msb` as a command). Probes 1, 2, 5, 6 and 7 run both ways, and the decision record picks one by the results (owner's decision of 2026-12-16).
 
 Each probe is a small throwaway program or script with a recorded pass or fail, the exact versions and the measured numbers:
 
@@ -15,13 +19,13 @@ Each probe is a small throwaway program or script with a recorded pass or fail, 
 5. **Start time and memory** of a cold and of a waiting VM.
 6. **Clean-up** after normal work, a killed host program and a sleeping Mac.
 7. **The VM runtime from a plain download** into a new empty folder, in the owner's own account.
-8. **Dependencies**: does the library build on our Rust version, and do all its licenses fit our list?
+8. **Dependencies**: does the library build on our Rust version, and do all its licenses fit our list? The same for the way without the library.
 
-The result is one decision record in the repository: pass or fail per probe, the numbers, the pinned versions, and for each failure the replacement.
+The result is one decision record in the repository: pass or fail per probe, the numbers, the pinned versions, the chosen way (library or program), and for each failure the replacement.
 
 Current stage: Idea. Target stage: PoC.
 Scope: the eight probes of `design.md` and the decision record.
-Acceptance bar: every probe has a pass or fail, or a number, that can be rerun by one command; each fail has a chosen way out, or a clear "stop, ask the owner".
+Acceptance bar: every probe has a pass or fail, or a number, that can be rerun by one command; the Mac-sleep part of probe 6 may stay "not checked" when the Mac does not sleep during the work; each fail has a chosen way out, or a clear "stop, ask the owner".
 Out of scope: product code; Linux and Windows; comparing other VM libraries, unless a probe fails.
 Interface: none.
 
@@ -37,7 +41,9 @@ None: experiments and a decision record, no product behavior.
 ## Open points
 
 - All probes run alone in the owner's own account; no extra macOS account is made (owner's decision of 2026-12-16).
-- If the network cannot be closed completely: stop and ask the owner.
+- If neither way closes the network completely: stop and ask the owner.
+- The Mac is never put to sleep by a probe, because that would stop other work on it; a watcher waits for a normal sleep.
+- A license joins the allowed list only with the owner's yes, and only when the record picks the library.
 
 ## Kept apart
 
