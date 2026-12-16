@@ -28,10 +28,10 @@ Needs: 1
 Files: LICENSE-MIT, LICENSE-APACHE, README.md, CONTRIBUTING.md, SECURITY.md
 Needs: none
 
-- [ ] 3.1 Add both license texts from the official sources; compare the Apache text with its source byte for byte
-- [ ] 3.2 Write `README.md` (design D9): what is true today, build from source, `## License` last with the contribution clause word for word
-- [ ] 3.3 Write `CONTRIBUTING.md` (build, check, propose a change) and `SECURITY.md` (private vulnerability reporting, no email address)
-- [ ] 3.4 Commit the group
+- [x] 3.1 Add both license texts from the official sources; compare the Apache text with its source byte for byte
+- [x] 3.2 Write `README.md` (design D9): what is true today, build from source, `## License` last with the contribution clause word for word
+- [x] 3.3 Write `CONTRIBUTING.md` (build, check, propose a change) and `SECURITY.md` (private vulnerability reporting, no email address)
+- [x] 3.4 Commit the group
 
 ## 4. Release command
 
