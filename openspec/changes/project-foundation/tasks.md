@@ -38,9 +38,9 @@ Needs: none
 Files: justfile, scripts/release.sh
 Needs: 1, 2, 3
 
-- [ ] 4.1 Write `scripts/release.sh` and `just release [--dry-run]` (design D7)
-- [ ] 4.2 Prove the refusals without a tag or an upload: a dirty tree, a branch other than `main`, an existing tag in a scratch clone
-- [ ] 4.3 Commit the group
+- [x] 4.1 Write `scripts/release.sh` and `just release [--dry-run]` (design D7)
+- [x] 4.2 Prove the refusals without a tag or an upload: a dirty tree, a branch other than `main`, an existing tag in a scratch clone
+- [x] 4.3 Commit the group
 
 ## 5. Instructions, proof and the whole gate
 

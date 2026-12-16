@@ -38,6 +38,10 @@ check *flags:
 hooks:
     scripts/install-hooks.sh
 
+# Check, build, pack, tag and upload a release from this Mac; `--dry-run` stops before the tag
+release *flags:
+    {{ lock }} scripts/release.sh {{ flags }}
+
 _require-cargo-nextest:
     @cargo nextest --version 2>/dev/null | grep -q ' 0.9.152 ' || { echo "cargo-nextest 0.9.152 missing: cargo install cargo-nextest --version 0.9.152 --locked" >&2; exit 1; }
 
