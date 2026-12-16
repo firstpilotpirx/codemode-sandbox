@@ -17,12 +17,12 @@ Needs: none
 Files: spikes/sandbox-probes/
 Needs: 1
 
-- [ ] 2.1 Red: probe 1 with `--control` (network left on) reaches the listeners; verify: it prints `FAIL`
-- [ ] 2.2 Green: probe 1 with the network off, all targets of D4, as user and as root, both ways; verify: one result line per target and way
-- [ ] 2.3 Red: probe 2 with `--control` (one changed byte) sees unequal hashes; verify: it prints `FAIL`
-- [ ] 2.4 Green: probe 2, 64 connections of 5 MiB each way and one of 16 MiB, the host closing right after its last byte, both ways; verify: result and MiB per second
-- [ ] 2.5 When probe 1 fails for both ways: stop and report to the owner (D8); verify: the outcome is stated in the group's report
-- [ ] 2.6 Commit the group with `kit ship`
+- [x] 2.1 Red: probe 1 with `--control` (network left on) reaches the listeners; verify: it prints `FAIL`
+- [x] 2.2 Green: probe 1 with the network off, all targets of D4, as user and as root, both ways; verify: one result line per target and way
+- [x] 2.3 Red: probe 2 with `--control` (one changed byte) sees unequal hashes; verify: it prints `FAIL`
+- [x] 2.4 Green: probe 2, 64 connections of 5 MiB each way and one of 16 MiB, the host closing right after its last byte, both ways; verify: result and MiB per second
+- [x] 2.5 When probe 1 fails for both ways: stop and report to the owner (D8); verify: the outcome is stated in the group's report
+- [x] 2.6 Commit the group with `kit ship`
 
 ## 3. Project folder
 

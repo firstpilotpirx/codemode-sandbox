@@ -6,6 +6,9 @@ mod hello;
 mod home;
 #[cfg(feature = "library")]
 mod library;
+mod listeners;
+mod probe1;
+mod probe2;
 mod probe7;
 mod process;
 mod program;
@@ -49,6 +52,10 @@ enum Command {
     Hello,
     /// Probe 7: the runtime from a plain download, in new empty folders.
     Download,
+    /// Probe 1: nothing in the VM gets out.
+    Network,
+    /// Probe 2: the one channel to the Mac.
+    Channel,
 }
 
 impl WayChoice {
@@ -69,6 +76,8 @@ fn main() -> ExitCode {
         Command::Setup => setup::run(&mut report, cli.control),
         Command::Hello => hello::run(&mut report, &ways),
         Command::Download => probe7::run(&mut report, &ways, cli.control),
+        Command::Network => probe1::run(&mut report, &ways, cli.control),
+        Command::Channel => probe2::run(&mut report, &ways, cli.control),
     };
     if let Err(error) = outcome {
         report.fail("run", None, "unexpected error", &format!("{error:#}"));
