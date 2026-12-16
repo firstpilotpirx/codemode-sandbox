@@ -34,6 +34,7 @@ Do not reopen these without the owner.
 | MCP transports to sources | all: stdio, Streamable HTTP, the old HTTP + SSE |
 | Interface | CLI, settings file, agent skills, call log; no GUI |
 | Install | `curl -fsSL https://…/install.sh \| sh`; no brew, no paid Apple certificate |
+| crates.io (`cargo install`) | later: only after everything is built, tested and its bugs are fixed, and only when the owner brings it up; until then no change is filed for it (draft proposal: commit `c10cfd1`) |
 | Builds and releases | only on the owner's machine; no GitHub Actions or other CI; GitHub stores code and finished files |
 | License | `MIT OR Apache-2.0` |
 

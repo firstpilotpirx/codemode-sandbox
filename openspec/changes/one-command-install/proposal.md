@@ -17,7 +17,7 @@ Success criterion 1 is "installed by one command, first script within 5 minutes"
 Current stage: Prototype. Target stage: MVP.
 Scope: install, update, remove and connect, on macOS with Apple Silicon.
 Acceptance bar: on a Mac without the program's files, one command installs it and the first script runs within 5 minutes; a changed archive is refused; an Intel Mac and Linux get a clear message and no change; update and removal work as described.
-Out of scope: publishing to crates.io and `cargo install` (`crates-io-publish`); Homebrew, a paid certificate and notarization, Linux, Windows, updates without asking.
+Out of scope: publishing to crates.io and `cargo install` (later, see `AGENTS.md`); Homebrew, a paid certificate and notarization, Linux, Windows, updates without asking.
 Interface: CLI/TUI (the install script's output and the connect command).
 
 Read first: [the settled decisions, facts and traps for the design](assets/design-notes.md). The specs are written; the `design` stage starts from these notes.
@@ -41,7 +41,6 @@ None that blocks. Settled in the design notes: no signing step is needed (the no
 
 - `project-foundation`: holds the local release command; this change adds what a user runs.
 - `public-launch`: the full documentation and the agent skills.
-- `crates-io-publish`: a second way to install, for people with Rust; a wish for after the launch.
 - `first-script-path`: makes the program useful; this change brings it to a user's Mac.
 
 ## Release
