@@ -19,8 +19,8 @@ Needs: 1
 - [ ] 2.2 Copy and configure the fitting tools with the `adopt-check-tools` skill (its steps 1–4 only; no own branch, commit or PR), no CI file and no mutation tests
 - [ ] 2.3 Fit the checks to the nested workspaces (design D3): workspace paths, `QA_ROOT` per check, both workspaces for format, lint, typecheck, `deny` and `toml`, the workspace-root case of `check-toolchain-parity.sh`, `spikes/` and generated files left out of code and text checks but not of the secret scans
 - [ ] 2.4 Write the `justfile` recipes of design D5 but `release`: `test-one`, `test`, `e2e`, `check`, `hooks`; the machine lock only where it exists; `test-one` fails when no test ran
-- [ ] 2.5 Write the hooks of design D6 and change `check-hooks-installed.sh` with its fixture pair to demand them; do not install them yet
-- [ ] 2.6 Write the two `deny.toml` files of design D8, each exception with its reason
+- [ ] 2.5 Write the hooks of design D6 and change `check-hooks-installed.sh` with its fixture pair to demand them and no write hook; do not install them yet
+- [ ] 2.6 Write the two `deny.toml` files of design D8, each exception with `# WHY: … (#N)`, N being the pull request of this change
 - [ ] 2.7 Commit the group
 
 ## 3. Texts of a public repository
@@ -44,11 +44,11 @@ Needs: 1, 2, 3
 
 ## 5. Instructions, proof and the whole gate
 
-Files: AGENTS.md, .claude/kit.yaml, .claude/settings.json, openspec/config.yaml, docs/decisions/, openspec/changes/project-foundation/assets/, justfile, scripts/, tests/gate_fixtures/, app/
+Files: AGENTS.md, .claude/kit.yaml, openspec/config.yaml, docs/decisions/, openspec/changes/project-foundation/assets/, justfile, scripts/, tests/gate_fixtures/, app/
 Needs: 1, 2, 3, 4
 
 - [ ] 5.1 Replace every "set by `project-foundation`" in `AGENTS.md` and fill `.claude/kit.yaml` and `openspec/config.yaml` (layout, commands, test locations, version file, release command); `AGENTS.md` names the two project decisions on hooks and test licenses, recorded in `docs/decisions/`
-- [ ] 5.2 Add the write hook to `.claude/settings.json`, keeping what it holds, and install the git hooks
+- [ ] 5.2 Install the git hooks with `just hooks`
 - [ ] 5.3 Plant one breach per stage, one of them under `app/app/apps/` for the architecture rules, see the stage fail, remove it; record stage, breach and failing line in `assets/gate-proof.md`
 - [ ] 5.4 Run `just check` until it passes, then `just release --dry-run`; check the archive's content and its SHA-256 file
 - [ ] 5.5 No version bump: no release

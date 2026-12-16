@@ -5,7 +5,7 @@ The repository is public on GitHub but holds only agent instructions: no code la
 ## What Changes
 
 - The Rust workspace in the hexagonal layout (design D1), with one program, `codemode-sandbox`, that so far only prints its version and help, and a separate workspace for end-to-end tests.
-- One check command that runs every check of the kit's Rust stack (format, lint, static analysis, architecture rules, secrets, licenses of dependencies, all test levels, release build, coverage), and a short command for one test. The pre-commit hook scans for secrets.
+- One check command that runs every check of the kit's Rust stack (format, lint, static analysis, architecture rules, secrets, licenses of dependencies, all test levels, release build, coverage), and a short command for one test. The pre-commit hook scans for secrets, and a second hook checks the form of the commit message.
 - One release command that runs on the owner's machine: checks, build for Apple Silicon, archive with its SHA-256 file, tag, GitHub Release. No GitHub Actions or other CI file.
 - `LICENSE-MIT` and `LICENSE-APACHE` from the official texts, and `MIT OR Apache-2.0` in every package manifest.
 - `README.md`: what the program does and for whom, how it works in a few lines, the security idea (microVM, no network, keys stay on the host), the platform (macOS on Apple Silicon), an honest "early, not usable yet" status, how to build from source, and the license section with the contribution clause.
@@ -40,6 +40,8 @@ Settled in `design.md`; the owner may overrule:
 - Security reports go through GitHub's private vulnerability reporting; the owner switches it on in the repository settings.
 - No release from this change: the first one is 0.1.0 of `first-script-path`.
 
+The owner answered "Accept" to the design gate on 2026-12-16, which showed this proposal, the specs and the design with "no release, stays 0.0.0".
+
 ## Kept apart
 
 - `sandbox-probes`: throwaway experiments that answer whether the approach works; they need no workspace and can run at the same time.
@@ -49,5 +51,5 @@ Settled in `design.md`; the owner may overrule:
 
 ## Release
 
-SemVer: no release — the program has no useful behavior yet.
+SemVer: no release — the program has no useful behavior yet. For this change alone this replaces `AGENTS.md` § Release ("every change with behavior change … bumps the version") and the "no release" rule of `openspec/config.yaml`: a release of a program that only prints its version would mislead a visitor.
 Target version: 0.0.0.
