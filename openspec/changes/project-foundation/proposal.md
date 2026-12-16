@@ -4,7 +4,7 @@ The repository is public on GitHub but holds only agent instructions: no code la
 
 ## What Changes
 
-- The Rust workspace in the hexagonal layout, with one program, `codemode-sandbox`, that so far only prints its version and help, and a separate workspace for end-to-end tests.
+- The Rust workspace in the hexagonal layout (design D1), with one program, `codemode-sandbox`, that so far only prints its version and help, and a separate workspace for end-to-end tests.
 - One check command that runs every check of the kit's Rust stack (format, lint, static analysis, architecture rules, secrets, licenses of dependencies, all test levels, release build, coverage), and a short command for one test. The pre-commit hook scans for secrets.
 - One release command that runs on the owner's machine: checks, build for Apple Silicon, archive with its SHA-256 file, tag, GitHub Release. No GitHub Actions or other CI file.
 - `LICENSE-MIT` and `LICENSE-APACHE` from the official texts, and `MIT OR Apache-2.0` in every package manifest.
@@ -19,6 +19,8 @@ Acceptance bar: on a clean clone the check command passes and the built program 
 Out of scope: any sandbox, MCP or SDK code; the install script (`one-command-install`); full user documentation (`public-launch`); publishing to crates.io or npm.
 Interface: CLI/TUI (version and help only).
 
+Read first: [the settled decisions, facts and traps for the design](assets/design-notes.md). The specs are written; the `design` stage starts from these notes.
+
 ## Capabilities
 
 ### New Capabilities
@@ -32,9 +34,11 @@ Interface: CLI/TUI (version and help only).
 
 ## Open points
 
-- The name in `LICENSE-MIT`: proposed "Aleksandr Volkov", as in the commits.
-- Private security reports: proposed GitHub's private vulnerability reporting, with no email address in the repository.
-- Does the first version get a release although the program does nothing useful yet? Proposed: no; the first release is 0.1.0 of `first-script-path`, and the version file starts at 0.0.0.
+Settled in `design.md`; the owner may overrule:
+
+- The name in `LICENSE-MIT` is "Aleksandr Volkov", as in the commits.
+- Security reports go through GitHub's private vulnerability reporting; the owner switches it on in the repository settings.
+- No release from this change: the first one is 0.1.0 of `first-script-path`.
 
 ## Kept apart
 
