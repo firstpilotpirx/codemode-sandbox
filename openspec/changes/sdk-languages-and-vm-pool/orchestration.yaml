@@ -1,0 +1,4 @@
+depends_on:
+  - change: first-script-path
+    why: extends its SDK generator and its way of starting a VM
+priority: normal
