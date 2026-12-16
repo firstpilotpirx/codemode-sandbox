@@ -59,6 +59,9 @@ pub struct VmSpec {
     pub max_duration: Duration,
     /// An attached VM ends with the process that started it.
     pub detached: bool,
+    /// Program way, attached: `msb run` runs `cat` on a pipe this program
+    /// holds, so the command ends when this program does.
+    pub ends_with_stdin: bool,
 }
 
 impl VmSpec {
@@ -71,6 +74,7 @@ impl VmSpec {
             max_duration: DEFAULT_LIFETIME,
             // D3: `create()` of the library is attached, `msb create` is detached.
             detached: way == Way::Program,
+            ends_with_stdin: false,
         }
     }
 }
@@ -114,8 +118,16 @@ pub struct HostSocket {
 
 impl HostSocket {
     pub fn bind() -> Result<Self> {
-        let folder = home::root()?.join("s");
-        fs::create_dir_all(&folder)?;
+        Self::bind_in(&Self::folder()?)
+    }
+
+    /// The folder of every probe's sockets but `sleep-watch`'s.
+    pub fn folder() -> Result<PathBuf> {
+        Ok(home::root()?.join("s"))
+    }
+
+    pub fn bind_in(folder: &Path) -> Result<Self> {
+        fs::create_dir_all(folder)?;
         let path = folder.join(next_name());
         let length = path.as_os_str().len();
         ensure!(length < MAX_SOCKET_PATH, "socket path has {length} bytes");

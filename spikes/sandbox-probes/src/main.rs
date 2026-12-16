@@ -2,9 +2,12 @@
 //!
 //! Each probe prints one line per check and exits non-zero when a line says FAIL.
 
+mod awake;
+mod clock;
 mod clone;
 mod hello;
 mod home;
+mod killed;
 #[cfg(feature = "library")]
 mod library;
 mod listeners;
@@ -12,6 +15,8 @@ mod probe1;
 mod probe2;
 mod probe3;
 mod probe4;
+mod probe5;
+mod probe6;
 mod probe7;
 mod process;
 mod program;
@@ -19,7 +24,9 @@ mod project;
 mod report;
 mod runtime;
 mod setup;
+mod stats;
 mod vm;
+mod watch;
 
 use std::process::ExitCode;
 
@@ -64,6 +71,25 @@ enum Command {
     Folder,
     /// Probe 4: covering a secret inside the VM leaks it (library way only).
     Cover,
+    /// Probe 5: start time and memory.
+    Time,
+    /// Probe 6: what 100 VMs and a killed host program leave behind.
+    Cleanup,
+    /// Probe 6: start a watcher that checks the VMs after the Mac slept, or
+    /// show what the running one has seen.
+    SleepWatch {
+        /// End the watcher and remove its VMs.
+        #[arg(long)]
+        stop: bool,
+        #[arg(long, hide = true)]
+        foreground: bool,
+    },
+    /// The host program that `cleanup` kills.
+    #[command(hide = true)]
+    Hold {
+        kind: killed::Kind,
+        lifetime_seconds: u64,
+    },
 }
 
 impl WayChoice {
@@ -88,6 +114,18 @@ fn main() -> ExitCode {
         Command::Channel => probe2::run(&mut report, &ways, cli.control),
         Command::Folder => probe3::run(&mut report, &ways, cli.control),
         Command::Cover => probe4::run(&mut report, &ways, cli.control),
+        Command::Time => probe5::run(&mut report, &ways, cli.control),
+        Command::Cleanup => probe6::run(&mut report, &ways, cli.control),
+        Command::SleepWatch { stop: true, .. } => watch::stop(&mut report),
+        Command::SleepWatch {
+            foreground: true, ..
+        } => watch::watch(&ways),
+        Command::SleepWatch { .. } if cli.control => watch::control(&mut report, &ways),
+        Command::SleepWatch { .. } => watch::start(&mut report, &ways),
+        Command::Hold {
+            kind,
+            lifetime_seconds,
+        } => killed::hold(kind, lifetime_seconds),
     };
     if let Err(error) = outcome {
         report.fail("run", None, "unexpected error", &format!("{error:#}"));

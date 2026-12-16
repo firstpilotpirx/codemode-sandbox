@@ -47,10 +47,22 @@ impl Starter for Program {
             process::run_ok(command.arg(IMAGE))?;
         } else {
             let mut command = msb(&self.home);
-            command.args(["run", "--quiet", "--no-stdin", "--no-tty"]);
+            command.args(["run", "--quiet", "--no-tty"]);
+            let (stdin, main): (_, &[&str]) = if spec.ends_with_stdin {
+                (Stdio::piped(), &["cat"])
+            } else {
+                command.arg("--no-stdin");
+                (Stdio::null(), &["sleep", "infinity"])
+            };
             add_flags(&mut command, spec);
-            command.args([IMAGE, "--", "sleep", "infinity"]);
-            let child = command.stdin(Stdio::null()).stdout(Stdio::null()).spawn()?;
+            command.args([IMAGE, "--"]).args(main);
+            // The child keeps its end of the pipe in `runner`.
+            // It complains on its error output each time its VM is removed.
+            let child = command
+                .stdin(stdin)
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()?;
             vm.runner = Mutex::new(Some(child));
             vm.wait_until_running()?;
         }

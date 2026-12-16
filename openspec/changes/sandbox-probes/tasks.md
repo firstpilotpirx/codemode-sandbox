@@ -39,11 +39,11 @@ Needs: 2
 Files: spikes/sandbox-probes/
 Needs: 3
 
-- [ ] 4.1 `sleep-watch` of D5, with a simulated clock jump as control; start it in the background; verify: its result file exists and says "waiting" or holds a result
-- [ ] 4.2 Probe 5, 20 runs, both ways, under the machine lock; verify: median, smallest and largest for cold start, waiting VM and memory
-- [ ] 4.3 Red: probe 6 with `--control` (one VM left running) finds the leftover; verify: it prints `FAIL`
-- [ ] 4.4 Green: probe 6 with 100 VMs and with `kill -9` of the host program, attached and detached, both ways; verify: results and the time until the VM ends
-- [ ] 4.5 Commit the group with `kit ship`
+- [x] 4.1 `sleep-watch` of D5, with a simulated clock jump as control; start it in the background; verify: its result file exists and says "waiting" or holds a result
+- [x] 4.2 Probe 5, 20 runs, both ways, under the machine lock; verify: median, smallest and largest for cold start, waiting VM and memory
+- [x] 4.3 Red: probe 6 with `--control` (one VM left running) finds the leftover; verify: it prints `FAIL`
+- [x] 4.4 Green: probe 6 with 100 VMs and with `kill -9` of the host program, attached and detached, both ways; verify: results and the time until the VM ends
+- [x] 4.5 Commit the group with `kit ship`
 
 ## 5. Dependencies
 
