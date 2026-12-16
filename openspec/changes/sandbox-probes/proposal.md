@@ -2,23 +2,26 @@
 
 The whole design rests on facts about microsandbox and macOS that nobody has checked. If one of them is false, the sandbox part must change before code is built on it. Small probes are cheap; a wrong foundation is not.
 
-Known on 2026-11-30, to be rechecked at the start: microsandbox v0.8.3 (2026-11-26), Apache-2.0, Rust, about 9,300 stars, releases every few days, 216 open issues; its authors call it a beta with breaking changes. Its README promises a start under 100 ms, OCI images, VM snapshots and forks, an allowlist of addresses, secrets that never enter the VM, and no daemon.
+Checked on 2026-12-16 by reading, not by running: microsandbox v0.8.5 (2026-12-11), Apache-2.0, Rust, about 9,500 stars, a beta with breaking changes. `design.md` lists what its documents and source say; part of the first guesses was wrong (a separate program starts the VM, files cannot be hidden in a mount).
 
 ## What Changes
 
 Each probe is a small throwaway program or script with a recorded pass or fail, the exact versions and the measured numbers:
 
-1. **Closed network with one channel.** Can the VM's network be switched off completely while one channel to the host stays? vsock is only a guess. The probe tries from inside to reach the internet, the local network and the host's own ports; all must fail.
-2. **Hidden files in a mounted folder.** Can `.env`, `*.pem`, key files and `.git/config` be hidden inside a mounted project folder, by microsandbox itself or only by a layer of our own? A symlink, a hard link, a rename and a different letter case must not get around it. Is a read-only mount really read-only?
-3. **Snapshot, fork and memory.** Do snapshot and fork work on macOS? Cold start time, start time from a snapshot, and the memory of a waiting VM (100–300 MB is an estimate, not a measurement).
-4. **Ad-hoc signature.** Is `codesign -s -` with the `com.apple.security.hypervisor` entitlement enough to start a VM on a Mac that never saw the program, for a file downloaded by `curl`?
-5. **What pctx 1.0.0 fixed.** [pctx](https://github.com/portofcontext/pctx) (Rust and Deno, MIT, v1.0.0 of 2026-11-02) is the nearest project. Its 10-second limit and missing OAuth are known from 0.7.1 only. Does 1.0.0 change the reason to build our own?
+1. **Closed network**: nothing inside the VM reaches the internet, the local network or the Mac, by any kind of socket.
+2. **One channel to the host**: fast enough, loses nothing, many calls at once.
+3. **Project folder without its secrets**: a quick copy-on-write copy of the folder without the excluded files appears inside a running VM; time for 10,000 and 100,000 files.
+4. **Why covering files inside the VM is not enough**: the proof, for the record.
+5. **Start time and memory** of a cold and of a waiting VM.
+6. **Clean-up** after normal work, a killed host program and a sleeping Mac.
+7. **The VM runtime from a plain download** on a Mac account that never had it.
+8. **Dependencies**: does the library build on our Rust version, and do all its licenses fit our list?
 
-The result is one decision record in the repository: pass or fail per question, the numbers, the chosen way for the host channel, for hidden files and for the pool, the pinned microsandbox version, and for each failure the replacement.
+The result is one decision record in the repository: pass or fail per probe, the numbers, the pinned versions, and for each failure the replacement.
 
 Current stage: Idea. Target stage: PoC.
-Scope: the five questions and the decision record.
-Acceptance bar: every question has a pass or fail with evidence that can be rerun by one command (question 5: with links); each fail has a chosen way out, or a clear "stop, ask the owner".
+Scope: the eight probes of `design.md` and the decision record.
+Acceptance bar: every probe has a pass or fail, or a number, that can be rerun by one command; each fail has a chosen way out, or a clear "stop, ask the owner".
 Out of scope: product code; Linux and Windows; comparing other VM libraries, unless a probe fails.
 Interface: none.
 
@@ -33,8 +36,8 @@ None: experiments and a decision record, no product behavior.
 
 ## Open points
 
-- A clean Mac for question 4: proposed a fresh macOS user account plus the quarantine mark set by hand, and a macOS VM when that is not proof enough.
-- If the network cannot be closed completely: proposed to stop and ask the owner, since "no network" is the product's main promise.
+- The fresh macOS account of probe 7 needs the owner once (a system password). Everything else runs alone.
+- If the network cannot be closed completely: stop and ask the owner.
 
 ## Kept apart
 
