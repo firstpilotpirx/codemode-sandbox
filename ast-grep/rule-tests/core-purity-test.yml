@@ -1,0 +1,13 @@
+id: core-purity
+valid:
+  - "use std::collections::BTreeMap;"
+  - "use thiserror::Error;"
+  - "fn total(a: u64, b: u64) -> u64 { a + b }"
+invalid:
+  - "use std::fs;"
+  - "fn load() { let text = std::fs::read_to_string(PATH); }"
+  - "use tokio::sync::Mutex;"
+  - "use reqwest::Client;"
+  - "fn f() { tracing::info!(\"x\"); }"
+  - "#[derive(serde::Deserialize)] struct OrderEntity { id: OrderIdValueObject }"
+  - "fn port() -> String { std::env::var(KEY).unwrap_or_default() }"

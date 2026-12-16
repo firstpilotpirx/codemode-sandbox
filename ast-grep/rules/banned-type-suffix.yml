@@ -1,0 +1,15 @@
+# R-164: a type named with a banned or abbreviated role suffix (R-040, R-047)
+id: banned-type-suffix
+language: rust
+severity: error
+message: "type name ends in a banned suffix (Manager, Store, Dao, Helper, Util, Model, Dto, Vo, Svc, Agg, Evt, Ent) (R-040, R-047)"
+note: "Name the role from the suffix table of naming-conventions.md: `OrderRepository`, `OrderPolicy`, `EmailValueObject`, `OrderPlacedDomainEvent`."
+rule:
+  any:
+    - kind: struct_item
+    - kind: enum_item
+    - kind: trait_item
+    - kind: type_item
+  has:
+    field: name
+    regex: "(Manager|Store|Dao|DAO|Helper|Util|Utils|Model|Dto|DTO|Vo|VO|Svc|Agg|Evt|Ent)$"

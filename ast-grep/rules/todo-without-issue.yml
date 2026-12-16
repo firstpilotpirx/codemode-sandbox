@@ -1,0 +1,13 @@
+# R-164: a TODO, FIXME, XXX or HACK comment without an issue number (R-081)
+id: todo-without-issue
+language: rust
+severity: error
+message: "TODO, FIXME, XXX or HACK comment without an issue number (R-081)"
+note: "Do the work now, or file an issue and write its number: `// TODO(#123): …`."
+rule:
+  any:
+    - kind: line_comment
+    - kind: block_comment
+  regex: "\\b(TODO|FIXME|XXX|HACK)\\b"
+  not:
+    regex: "#[0-9]+"

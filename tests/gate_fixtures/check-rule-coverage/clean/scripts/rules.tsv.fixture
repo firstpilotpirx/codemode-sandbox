@@ -1,0 +1,3 @@
+# id	verdict	check	reason
+R-001	gap	-	no formatter for this language yet
+R-002	out-of-scope	-	the project has no file names of its own

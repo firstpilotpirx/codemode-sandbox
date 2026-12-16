@@ -1,0 +1,10 @@
+-- Orders: one column per line, as R-161 asks.
+CREATE TABLE orders (
+    id BIGINT PRIMARY KEY,
+    status VARCHAR(16) NOT NULL CHECK (status IN ('NEW', 'PAID', 'SHIPPED')),
+    total_minor BIGINT NOT NULL,
+    currency CHAR(3) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL,
+    shipped_at TIMESTAMPTZ, -- WHY: empty until the order ships
+    CONSTRAINT orders_total_positive CHECK (total_minor >= 0)
+);

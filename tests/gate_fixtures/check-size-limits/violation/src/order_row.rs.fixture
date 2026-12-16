@@ -1,0 +1,17 @@
+/// A placed order with every column of its row.
+#[derive(Debug)]
+pub struct OrderRow {
+    pub id: String,
+    pub customer: String,
+    pub street: String,
+    pub city: String,
+    pub zip: String,
+    pub country: String,
+    pub email: String,
+    pub phone: String,
+    pub currency: String,
+    pub amount: String,
+    pub status: String,
+    pub created: String,
+    pub placed: String,
+}

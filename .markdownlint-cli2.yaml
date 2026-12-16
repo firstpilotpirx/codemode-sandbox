@@ -1,0 +1,10 @@
+# Markdown check of `just check`. Skipped: generated OpenSpec files, planning documents, throwaway probes.
+config:
+  # A table row cannot be wrapped
+  MD013:
+    line_length: 120
+    tables: false
+ignores:
+  - ".claude/**"
+  - "openspec/changes/**"
+  - "spikes/**"

@@ -1,0 +1,17 @@
+# R-164: core/ reaches no file system, network, process, framework, ORM, logger or serde (R-032–R-035)
+id: core-purity
+language: rust
+severity: error
+message: "core/ uses I/O, a framework, a logger or serde: keep it behind a port in adapters/ (R-032–R-035)"
+note: "Declare a port trait in core/application/ and implement it in adapters/secondary/; core/ holds plain types and logic."
+files:
+  - "**/core/**/*.rs"
+rule:
+  any:
+    - kind: use_declaration
+    - kind: scoped_identifier
+      not:
+        inside:
+          kind: scoped_identifier
+    - kind: attribute_item
+  regex: "(^|[^A-Za-z0-9_])(std::(fs|net|process|env)|tokio|reqwest|sqlx|hyper|ureq|axum|actix_web|tonic|warp|diesel|sea_orm|clap|tracing|log|env_logger|serde|serde_json)(::|[^A-Za-z0-9_]|$)"

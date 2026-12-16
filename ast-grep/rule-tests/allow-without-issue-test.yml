@@ -1,0 +1,8 @@
+id: allow-without-issue
+valid:
+  - "#[expect(clippy::needless_return, reason = \"WHY: the wire format reads better returned (#119)\")] fn run() {}"
+  - "#[derive(Debug)] struct OrderEntity;"
+invalid:
+  - "#[allow(clippy::needless_return)] fn run() {}"
+  - "#[expect(clippy::needless_return, reason = \"reads better\")] fn run() {}"
+  - "#![allow(dead_code)]"

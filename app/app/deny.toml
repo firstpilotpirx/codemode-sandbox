@@ -1,0 +1,16 @@
+# What the shipped program may depend on; the list every language of the kit shares (R-158)
+[licenses]
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.93
+
+# one version of each crate in the graph (R-159)
+[bans]
+multiple-versions = "deny"

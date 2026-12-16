@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Points git at the committed hooks and makes them executable.
+set -euo pipefail
+chmod +x .githooks/*
+git config --local core.hooksPath .githooks

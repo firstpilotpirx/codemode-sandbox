@@ -1,0 +1,13 @@
+# R-164: an #[allow] or #[expect] whose reason names no issue (R-087)
+id: allow-without-issue
+language: rust
+severity: error
+message: "#[allow] or #[expect] without `reason = \"WHY: … (#N)\"` naming an issue (R-087)"
+note: "Prefer `#[expect(lint, reason = \"WHY: <why the lint is wrong here> (#N)\")]`; clippy checks the reason exists, this rule checks it names an issue."
+rule:
+  any:
+    - kind: attribute_item
+    - kind: inner_attribute_item
+  regex: "^#!?\\[(allow|expect)\\("
+  not:
+    regex: "reason\\s*=\\s*\"[^\"]*#[0-9]+"

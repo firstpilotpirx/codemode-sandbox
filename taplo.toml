@@ -1,0 +1,2 @@
+# Layout check of every TOML file but the throwaway probes
+exclude = ["spikes/**", "**/target/**"]

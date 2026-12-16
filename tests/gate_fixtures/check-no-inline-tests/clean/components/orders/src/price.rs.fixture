@@ -1,0 +1,5 @@
+pub struct Price(pub u64);
+
+#[cfg(test)]
+#[path = "price_test.rs"]
+mod price_test;

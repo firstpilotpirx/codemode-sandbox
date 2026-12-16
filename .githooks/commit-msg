@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# R-154: a commit message whose first line is not a Conventional Commit
+# Fits: any
+#
+#
+# commit-msg — R-154: refuse a commit whose subject line is free text.
+#
+# Copy to `.githooks/commit-msg`; `scripts/install-hooks.sh` points
+# `core.hooksPath` at `.githooks/`. Bash only, so a Java or Rust repository
+# needs no Node for commitlint.
+#
+# Accepted first lines:
+#   <type>[(<scope>)][!]: <subject>   type one of the TYPES below
+#   Merge ...                         a merge git wrote
+#   Revert "..."                      a revert git wrote
+#   fixup! ... / squash! ... / amend! ...  autosquash markers
+#
+# Git passes the message file as $1; `#` lines are git's own comments.
+#
+set -euo pipefail
+
+readonly TYPES='feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert'
+readonly PATTERN="^(${TYPES})(\\(.+\\))?!?: .+"
+readonly GENERATED='^(Merge |Revert "|fixup! |squash! |amend! )'
+
+message_file="${1:?commit-msg: git passes the message file as the first argument}"
+
+subject=""
+while IFS= read -r line || [ -n "${line}" ]; do
+  case "${line}" in '#'*) continue ;; esac
+  [ -n "${line//[[:space:]]/}" ] || continue
+  subject="${line}"
+  break
+done <"${message_file}"
+
+if [[ "${subject}" =~ ${PATTERN} ]] || [[ "${subject}" =~ ${GENERATED} ]]; then
+  exit 0
+fi
+
+{
+  printf '[R-154] commit refused: the first line is not a Conventional Commit\n'
+  printf '        got:      %s\n' "${subject:-<empty>}"
+  printf '        expected: <type>(<scope>): <subject>   e.g. fix(parser): keep the last line\n'
+  printf '        types:    %s\n' "${TYPES//|/, }"
+} >&2
+exit 1

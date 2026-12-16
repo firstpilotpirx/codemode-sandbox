@@ -1,0 +1,9 @@
+#[test]
+fn json_stdout_carries_no_escape_codes() {
+    let stdout = run_with(&["--json"]);
+    assert!(!stdout.contains('\x1b'));
+}
+
+fn run_with(_args: &[&str]) -> String {
+    String::new()
+}
