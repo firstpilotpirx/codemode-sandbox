@@ -14,6 +14,7 @@
 .yaml	editorconfig
 .json	editorconfig
 .editorconfig	editorconfig
+.editorconfig-checker.json	editorconfig
 .gitignore	editorconfig
 .gitkeep	editorconfig
 .gitleaks.toml	secrets
