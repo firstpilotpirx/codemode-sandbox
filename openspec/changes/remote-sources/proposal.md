@@ -16,6 +16,8 @@ Acceptance bar: one script reads from at least two of the five services and retu
 Out of scope: our own MCP servers for these services; services with no MCP server; sharing sign-ins between machines.
 Interface: CLI/TUI (the sign-in command and its messages); the browser page that says the sign-in is done.
 
+Read first: [the settled decisions, facts and traps for the design](assets/design-notes.md). The specs are written; the `design` stage starts from these notes.
+
 ## Capabilities
 
 ### New Capabilities
@@ -33,9 +35,10 @@ Interface: CLI/TUI (the sign-in command and its messages); the browser page that
 
 ## Open points
 
-- Which MCP server to use for each service, the vendor's own or a community one, and how each signs in. Proposed: the vendor's own where it exists; check all five at the start, because this changes fast.
-- Services that do not let an unknown program register itself for OAuth. Proposed: the user creates their own OAuth client, with a short guide; no shared client secret in the public repository.
-- The real check needs the owner's accounts. Proposed: the owner signs in once per service; automated tests use a local test server.
+- **Needs the owner:** the sign-in to the five services for the manual run, and an own app at Slack and at Google. A service the owner has no account for is named as not checked in the README; it does not hold up the change.
+- Does Slack or Google accept a return address on this Mac? If not, the owner decides about that service.
+
+Settled in the design notes: the vendors' own servers for all five; no shared client secret in the repository; the older HTTP + SSE client is written by us, since the library no longer has one.
 
 ## Kept apart
 
@@ -45,4 +48,4 @@ Interface: CLI/TUI (the sign-in command and its messages); the browser page that
 ## Release
 
 SemVer: MINOR — new capabilities.
-Target version: 0.6.0.
+Target version: 0.6.0. Changes may land in another order: if `main` already has this version or a later one when the run starts, take the next MINOR and correct this line first.
