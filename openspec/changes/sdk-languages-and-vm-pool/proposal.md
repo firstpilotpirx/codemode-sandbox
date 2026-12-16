@@ -40,7 +40,7 @@ None that blocks. Settled in the design notes:
 - Node LTS runs TypeScript by itself, without a build step and without a type check.
 - No image of our own: the official Python image plus the official Node and `jq` files, mounted read-only.
 - Plain waiting VMs, no snapshots. One waits by default.
-- New to the kit's tech matrix, for the owner's yes: Node LTS and `jq` inside the sandbox.
+- New to the kit's tech matrix, agreed by the owner on 2026-12-16: Node LTS and `jq` inside the sandbox.
 
 ## Kept apart
 
