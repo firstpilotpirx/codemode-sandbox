@@ -19,6 +19,7 @@ rules:
   specs:
     - Scenarios state behavior the user or the agent observes; never name a type, flag or file path in GIVEN/WHEN/THEN.
     - "Each scenario reads as Gherkin: preconditions in GIVEN, exactly one WHEN, observable outcomes in THEN."
+    - Wrap lines at 120 characters; `just check` refuses a longer line once the spec is in openspec/specs/.
   design:
     - State the test level of every spec scenario (unit, integration, slice, component, E2E, manual run) per AGENTS.md § Gherkin.
   tasks:
