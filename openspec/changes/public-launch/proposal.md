@@ -19,6 +19,8 @@ Acceptance bar: a person who never saw the project installs it and runs a first 
 Out of scope: a website, posts and announcements, a GUI, version 1.0.
 Interface: CLI/TUI (installing the skills, the measurement command); the documentation pages.
 
+Read first: [the settled decisions, facts and traps for the design](assets/design-notes.md). The specs are written; the `design` stage starts from these notes.
+
 ## Capabilities
 
 ### New Capabilities
@@ -32,10 +34,9 @@ Interface: CLI/TUI (installing the skills, the measurement command); the documen
 
 ## Open points
 
-- Which tasks to measure. Proposed: the two recipes plus one search over project files, on test data, so that anyone can repeat them with no account.
-- Where the documentation lives. Proposed: Markdown files in the repository.
-- The second agent for the check. Proposed: Codex or Cursor, whichever the owner has installed.
-- Facts about the other projects were checked on 2026-11-29 and 2026-11-30 and change fast. Proposed: check them again at the start.
+- **Needs the owner:** a yes to the cost of the measurement before it runs, and which second agent to check with (Codex by default).
+
+Settled in the design notes: what each skill must say, made-up data for the measurement, Markdown documentation in the repository, what the security page must admit.
 
 ## Kept apart
 
@@ -48,4 +49,4 @@ Interface: CLI/TUI (installing the skills, the measurement command); the documen
 ## Release
 
 SemVer: MINOR — new capabilities.
-Target version: 0.8.0.
+Target version: 0.8.0. Changes may land in another order: if `main` already has this version or a later one when the run starts, take the next MINOR and correct this line first.
