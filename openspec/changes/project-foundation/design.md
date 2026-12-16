@@ -59,7 +59,7 @@ Rejected: parsing by hand (every later command would pay for it); only `--versio
 - Checks that look for `apps/*` and `components/*` get `QA_ROOT=app/app`, the switch every check already reads. Checks over the whole repository keep the root.
 - `check-toolchain-parity.sh` skips a manifest that is only a workspace root (`[workspace]` with no `[package]`): it is where the conventions are declared, not a member.
 - Code checks skip `spikes/`; the secret scans do not.
-- Markdown, link and spelling checks skip the generated OpenSpec skills and commands under `.claude/` and the planning documents under `openspec/changes/`.
+- markdownlint and typos skip the generated OpenSpec skills and commands under `.claude/` and the planning documents under `openspec/changes/`. This narrows R-174 ("every `*.md`"): the first are overwritten by every OpenSpec update, the second are working notes; the owner accepted it at the design gate on 2026-12-16. The link check (lychee) reads every Markdown file.
 - Stages that find nothing to check (no library crate, no `unsafe`, no migration) stay and say so.
 
 Rejected: passing the checks an unchanged root, as they would pass on nothing; a private fork of the checks, as kit updates would be lost.
@@ -86,10 +86,10 @@ Public recipes that build or test run under `~/.claude/bin/with-machine-lock` wh
 ### D6. Git hooks
 
 - `pre-commit` runs gitleaks on the staged files only; `commit-msg` checks the Conventional Commits form. There is no `pre-push` hook.
-- The hook after an agent's write runs the one-file checks (`qa.sh --file`); it starts no build.
+- No hook after an agent's write: `hook-post-write.sh` is not copied. `qa.sh --file <path>` stays for a check of one file by hand.
 - The full gate runs once per change, before the merge.
 
-The kit's R-128 runs the whole gate on every commit and push. `AGENTS.md` § How to verify a change says the checks run once per change, and the proposal asks the hook only for secrets; the project's own decision wins. Agents commit planning documents many times a day, each such commit would wait for a full build. `check-hooks-installed.sh` is changed to demand what this section says.
+The kit's R-128 runs the whole gate on every commit and push. `AGENTS.md` § How to verify a change says the checks run once per change, and the proposal asks the hook only for secrets; the project's own decision wins, and the owner accepted it at the design gate on 2026-12-16. Agents commit planning documents many times a day, each such commit would wait for a full build. `check-hooks-installed.sh` is changed to demand what this section says.
 
 ### D7. Release on this Mac only
 
@@ -106,7 +106,7 @@ The kit's R-128 runs the whole gate on every commit and push. `AGENTS.md` § How
 ### D8. Dependencies of the tests
 
 - Two `deny.toml` files. `app/app/deny.toml` is the kit's allow-list unchanged: it judges what users receive.
-- `app/e2e/deny.toml` is the same list with exceptions for `cucumber` `=0.23.0`, the kit's scenario runner, which no user receives: license `BlueOak-1.0.0` for exactly `synthez`, `synthez-core` and `synthez-codegen`; two versions of `syn`; advisory RUSTSEC-2026-0542 (`humantime`, unmaintained) if it applies. Each carries its reason.
+- `app/e2e/deny.toml` is the same list with exceptions for `cucumber` `=0.23.0`, the kit's scenario runner, which no user receives: license `BlueOak-1.0.0` for exactly `synthez`, `synthez-core` and `synthez-codegen`; two versions of `syn`; advisory RUSTSEC-2026-0542 (`humantime`, unmaintained) if it applies. Each carries its reason and the number of this change's pull request, `# WHY: … (#N)`. The owner accepted the exceptions at the design gate on 2026-12-16.
 
 Rejected: adding the license to the shared allow-list, which would admit it into the shipped program too; a runner other than the kit's.
 
