@@ -34,10 +34,10 @@ Read first: [the settled decisions, facts and traps for the design](assets/desig
 
 ## Open points
 
-- **For the owner:** the notes said the folder is mounted directly. That cannot hide secrets safely, so this change uses a copy without them (design notes D1). The speed goal stays.
+- **Agreed by the owner on 2026-12-16:** the notes said the folder is mounted directly. That cannot hide secrets safely, so this change uses a copy without them (design notes D1). The speed goal stays.
 
 Settled in the design notes: no folder is visible by default; the built-in exclusion list; a list of left-out files tells the script what is missing.
-- New to the kit's tech matrix, for the owner's yes: `ignore` or `globset` for the patterns.
+- New to the kit's tech matrix, agreed by the owner on 2026-12-16: `ignore` or `globset` for the patterns.
 
 ## Kept apart
 
