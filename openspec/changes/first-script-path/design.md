@@ -175,6 +175,11 @@ clean-up of D6 runs at the start, before the first action is answered. Logs go t
 `skip` for each duplicate crate that the final dependency graph still holds, each with its reason. A finding ADR-003 does
 not list stops the work and goes to the owner.
 
+The scenario runner `cucumber` now tests this workspace too, and brings the unmaintained `humantime`. The owner decided on
+2026-12-17: `app/app/deny.toml` gets `[graph] exclude-dev = true`, so it judges only what users receive, as ADR-002 says,
+and gets no exception for a test library. Rejected: an `ignore` for `humantime`, which would also hide it in the program.
+Task 7.3 records both in ADR-002.
+
 ### D16. Tests
 
 A small MCP server of our own, `components/sources/examples/test_source.rs`, plays the source, over the same stdio as a
