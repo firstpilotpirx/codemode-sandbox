@@ -12,6 +12,13 @@
 # Allowed on the graph: owo-colors and its non-color-lib transitive helpers
 # (supports-color, is-terminal, …). Alternate CLI color crates fail the check.
 #
+# A banned crate passes only while the one named crate needs it and nothing else does:
+# `console` under the scenario runner `cucumber` (a test library), `yansi` under
+# `proc-macro2-diagnostics` (runs while the program is built, colors nothing a user sees;
+# ADR-003, owner's decision of 2026-12-17).
+# dependents_of prints the crates of lock file $1 that need crate $2, sorted, space-separated.
+# A dependency line reads ` "yansi",` or, when the graph holds two versions, ` "yansi 1.0.1",`.
+#
 # Scope:
 #   - Cargo.lock package names (workspace lockfile at repo root)
 #   - apps/*/src/**/*.rs and components/*/src/**/*.rs (incl. sibling *_test.rs)
@@ -45,8 +52,6 @@ BANNED_COLOR_CRATES=(
   ansi-colours
 )
 
-# Prints the crates of the lock file that need crate $2, sorted, space-separated.
-# A dependency line reads ` "yansi",` or, when the graph holds two versions, ` "yansi 1.0.1",`.
 dependents_of() {
   local lock="$1" crate="$2"
   awk -v crate="${crate}" '
@@ -64,10 +69,6 @@ dependents_of() {
   ' "${lock}" | LC_ALL=C sort -u | paste -sd ' ' -
 }
 
-# A banned crate passes only while the one named crate needs it and nothing else does:
-# `console` under the scenario runner `cucumber` (a test library), `yansi` under
-# `proc-macro2-diagnostics` (runs while the program is built, colors nothing a user sees;
-# ADR-003, owner's decision of 2026-12-17).
 is_exempt_crate() {
   local lock="$1" name="$2" only_dependent
   case "${name}" in
