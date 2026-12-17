@@ -1,6 +1,7 @@
 # Security policy
 
-This project is a security boundary: it runs scripts written by an AI agent and keeps your keys away from them. Reports about a way through that boundary are welcome.
+This project is a security boundary: it runs scripts written by an AI agent and keeps your keys away from them.
+Reports about a way through that boundary are welcome.
 
 ## Report a vulnerability
 

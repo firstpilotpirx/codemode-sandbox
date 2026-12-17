@@ -1,4 +1,6 @@
 //! The scripts: the agent's entry, running a script in its own microVM, preparing the runtime.
+// WHY: the futures of microsandbox nest deeper than the usual 128; a release build fails without this.
+#![recursion_limit = "256"]
 
 mod adapters;
 mod core;
