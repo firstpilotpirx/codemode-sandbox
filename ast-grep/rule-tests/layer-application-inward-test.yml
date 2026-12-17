@@ -1,0 +1,7 @@
+id: layer-application-inward
+valid:
+  - "use crate::core::domain::order_entity::OrderEntity;"
+  - "use crate::core::application::order_repository::OrderRepository;"
+invalid:
+  - "use crate::adapters::secondary::postgres::PostgresOrderRepository;"
+  - "fn f() { crate::adapters::primary::http::serve(); }"

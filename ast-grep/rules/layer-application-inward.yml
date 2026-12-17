@@ -1,0 +1,16 @@
+# R-164: core/application/ imports nothing from adapters/ (R-023)
+id: layer-application-inward
+language: rust
+severity: error
+message: "core/application/ imports from adapters/: the application depends on the domain only (R-023)"
+note: "Declare a port trait in core/application/ and let the adapter implement it."
+files:
+  - "**/core/application/**/*.rs"
+rule:
+  any:
+    - kind: use_declaration
+    - kind: scoped_identifier
+      not:
+        inside:
+          kind: scoped_identifier
+  regex: "(^|::|\\s)adapters::"

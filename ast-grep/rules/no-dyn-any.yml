@@ -1,0 +1,12 @@
+# R-164: a dyn Any type or a downcast (R-085)
+id: no-dyn-any
+language: rust
+severity: error
+message: "dyn Any or a downcast hides the type: use an enum or a trait (R-085)"
+note: "Name the closed set of cases as an enum, or the open set as a trait the caller implements."
+rule:
+  any:
+    - kind: dynamic_type
+      regex: "^dyn\\s+(std::any::|core::any::)?Any\\b"
+    - kind: field_identifier
+      regex: "^downcast(_ref|_mut)?$"

@@ -1,0 +1,12 @@
+id: banned-type-suffix
+valid:
+  - "pub struct OrderPolicy;"
+  - "pub struct PaymentEntity { id: PaymentIdValueObject }"
+  - "pub enum ConsentEnum { Given, Withdrawn }"
+  - "pub trait OrderRepository {}"
+invalid:
+  - "pub struct OrderManager;"
+  - "pub struct StringHelper;"
+  - "pub struct OrderDto { id: u64 }"
+  - "pub enum StatusVo { A }"
+  - "pub trait CacheStore {}"

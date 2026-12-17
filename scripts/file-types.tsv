@@ -1,0 +1,30 @@
+# R-155: the validator table check-file-types.sh reads, one row per tracked file type
+#
+# key<TAB>validator stage; the key is a last extension with its dot, or a base
+# name for a file with no extension or a dotfile. Every row names the qa.sh
+# stage that reads files of that type; `editorconfig` checks only layout.
+.rs	lint
+.feature	e2e tests
+.toml	toml
+.lock	deny
+.md	docs
+.sh	recipes
+.tsv	architecture rules
+.yml	ast-grep
+.yaml	editorconfig
+.json	editorconfig
+.editorconfig	editorconfig
+.editorconfig-checker.json	editorconfig
+.gitignore	editorconfig
+.gitkeep	editorconfig
+.gitleaks.toml	secrets
+.jscpd.json	dup
+.markdownlint-cli2.yaml	docs
+.openspec.yaml	editorconfig
+justfile	docs
+LICENSE-MIT	typos
+LICENSE-APACHE	typos
+.fixture	architecture rules
+.txt	architecture rules
+pre-commit	recipes
+commit-msg	recipes

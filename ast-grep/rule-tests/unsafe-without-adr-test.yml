@@ -1,0 +1,24 @@
+id: unsafe-without-adr
+valid:
+  - |
+    fn read(p: *const u8) -> u8 {
+        // SAFETY: p points into the mapped page, which outlives the call (ADR-007)
+        let value = unsafe { p.read() };
+        value
+    }
+  - |
+    fn touch(p: *const u8) {
+        // SAFETY: p is non-null and aligned (ADR-012)
+        unsafe { p.read() };
+    }
+invalid:
+  - |
+    fn read(p: *const u8) -> u8 {
+        let value = unsafe { p.read() };
+        value
+    }
+  - |
+    fn touch(p: *const u8) {
+        // SAFETY: p is non-null and aligned
+        unsafe { p.read() };
+    }

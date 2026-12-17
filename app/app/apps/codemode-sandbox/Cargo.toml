@@ -1,0 +1,13 @@
+[package]
+name = "codemode-sandbox"
+description = "Run one script that calls many MCP tools, inside an isolated microVM"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+
+[lints]
+workspace = true

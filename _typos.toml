@@ -1,0 +1,3 @@
+# Spelling check of `just check`. Skipped: generated OpenSpec files, planning documents, throwaway probes.
+[files]
+extend-exclude = [".claude/", "openspec/changes/", "spikes/"]

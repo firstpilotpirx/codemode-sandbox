@@ -1,0 +1,23 @@
+/// Where an order goes.
+#[derive(Debug)]
+pub struct AddressRow {
+    pub street: String,
+    pub city: String,
+    pub zip: String,
+    pub country: String,
+}
+
+/// A placed order with every column of its row.
+#[derive(Debug)]
+pub struct OrderRow {
+    pub id: String,
+    pub customer: String,
+    pub email: String,
+    pub phone: String,
+    pub currency: String,
+    pub amount: String,
+    pub status: String,
+    pub created: String,
+    pub placed: String,
+    pub address: AddressRow,
+}

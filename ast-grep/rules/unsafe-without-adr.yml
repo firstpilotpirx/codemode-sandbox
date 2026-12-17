@@ -1,0 +1,19 @@
+# R-164: an unsafe block whose statement does not follow a comment naming its ADR (R-086)
+id: unsafe-without-adr
+language: rust
+severity: error
+message: "unsafe block without an ADR: write `// SAFETY: … (ADR-NNN)` directly above its statement (R-086)"
+note: "An ADR under docs/adr/ allows each unsafe use; the SAFETY comment states the invariant and names that ADR."
+rule:
+  kind: unsafe_block
+  not:
+    inside:
+      stopBy: end
+      any:
+        - kind: expression_statement
+        - kind: let_declaration
+      follows:
+        any:
+          - kind: line_comment
+          - kind: block_comment
+        regex: "ADR-[0-9]{3}"

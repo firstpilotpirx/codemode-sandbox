@@ -1,0 +1,8 @@
+id: todo-without-issue
+valid:
+  - "// TODO(#42): split the reader once the format has a version"
+  - "/// Returns the total of the order."
+invalid:
+  - "// TODO: split this later"
+  - "// FIXME handle the empty list"
+  - "/* HACK: works around the parser */"

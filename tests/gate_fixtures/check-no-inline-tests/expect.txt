@@ -1,0 +1,1 @@
+Forbidden inline `mod tests` in production source: components/orders/src/price.rs

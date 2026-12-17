@@ -1,0 +1,7 @@
+//! Prices.
+
+/// Adds two prices.
+pub fn add(a: u64, b: u64) -> u64 {
+    // sum them
+    a + b
+}

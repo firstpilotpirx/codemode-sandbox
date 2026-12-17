@@ -1,6 +1,9 @@
 # Rust build output
 target/
 
+# Records of the last `just check`
+/.qa
+
 # Release builds
 /dist
 

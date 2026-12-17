@@ -1,0 +1,6 @@
+fn main() {
+    let json = std::env::args().any(|a| a == "--json");
+    if json {
+        println!("{{}}");
+    }
+}

@@ -1,0 +1,11 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+too-many-arguments-threshold = 5
+too-many-lines-threshold = 40
+excessive-nesting-threshold = 4
+cognitive-complexity-threshold = 15
+disallowed-methods = [
+  { path = "std::time::SystemTime::now", reason = "R-157: read the time through the Clock port" },
+  { path = "std::time::Instant::now", reason = "R-157: read the time through the Clock port" },
+]

@@ -1,0 +1,6 @@
+use reqwest::Client;
+
+#[test]
+fn it_calls_out() {
+    let _ = Client::new();
+}
