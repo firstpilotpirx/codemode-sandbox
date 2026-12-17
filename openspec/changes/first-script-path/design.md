@@ -180,6 +180,15 @@ The scenario runner `cucumber` now tests this workspace too, and brings the unma
 and gets no exception for a test library. Rejected: an `ignore` for `humantime`, which would also hide it in the program.
 Task 7.3 records both in ADR-002.
 
+`microsandbox` brings the color crate `yansi` (through `sea-orm`, `ouroboros`, `ouroboros_macro` and
+`proc-macro2-diagnostics`). It works only while the program is built and colors nothing the user sees, but
+`scripts/check-one-color-library.sh` (R-112) refuses it. The owner decided on 2026-12-17: the check lets `yansi` pass only
+when `proc-macro2-diagnostics` is its one dependent in `Cargo.lock`, the way it already treats `console` under `cucumber`;
+any other dependent, the project's own crates included, still fails. Task 7.3 records it in ADR-003.
+
+`env_logger`, if a crate here needs it, comes without default features: its default time stamps bring a second version of
+`jiff` beside the one of `rmcp`, a duplicate ADR-003 does not list.
+
 ### D16. Tests
 
 A small MCP server of our own, `components/sources/examples/test_source.rs`, plays the source, over the same stdio as a
