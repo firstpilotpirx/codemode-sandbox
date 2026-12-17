@@ -58,7 +58,7 @@ Needs: 4
 Files: spikes/sandbox-probes/README.md, docs/decisions/, AGENTS.md
 Needs: 5
 
-- [ ] 6.1 Run `all` once from an empty home under the machine lock; verify: its output file holds every probe and way
+- [x] 6.1 Run `all` once from an empty home under the machine lock; verify: its output file holds every probe and way
 - [ ] 6.2 Show the owner the results and the recommendation of D7 and wait for the choice; verify: the choice is written in the record with its date
 - [ ] 6.3 Write `docs/decisions/001-sandbox-runtime.md` from that output, with the way the owner chose and the sleep result or "not checked"; verify: every number in it is in the output file
 - [ ] 6.4 Write `spikes/sandbox-probes/README.md`: how to run, what it leaves on the disk, how to remove it; verify: the listed commands run
