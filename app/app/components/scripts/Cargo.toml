@@ -1,0 +1,25 @@
+[package]
+name = "scripts"
+description = "The agent's entry: finding functions, running a script in its own microVM, preparing the runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+cucumber.workspace = true
+mockall.workspace = true
+rmcp = { workspace = true, features = ["client", "transport-child-process"] }
+tempfile.workspace = true
+wiremock.workspace = true
+
+[[test]]
+name = "cucumber_integration"
+harness = false
+
+[lints]
+workspace = true

@@ -8,16 +8,17 @@ Files: `app/app/Cargo.toml`, `app/app/Cargo.lock`, `app/app/deny.toml`, `app/app
 `tests/gate_fixtures/check-one-color-library/`
 Needs: none
 
-- [ ] 1.1 Add the crates `scripts` and `sources` with the folders of design D1, one module file per layer, and every
-      dependency of D3, D8, D12 and D16 at an exact version; `microsandbox` as in design § Context
-- [ ] 1.2 Write the exceptions of D15 and `exclude-dev` into `deny.toml`, each with its reason; `cargo deny check` passes. A finding
+- [x] 1.1 Add the crates `scripts` and `sources` with the folders of design D1, one module file per layer, and every
+      dependency of D3, D8, D12 and D16 at an exact version in `[workspace.dependencies]`; `microsandbox` as in design
+      § Context. Each crate's own `Cargo.toml` names a dependency in the group that first uses it
+- [x] 1.2 Write the exceptions of D15 and `exclude-dev` into `deny.toml`, each with its reason; `cargo deny check` passes. A finding
       ADR-003 does not list is a blocker for the owner
-- [ ] 1.3 Leave the cucumber targets out of nextest (`default-filter`)
-- [ ] 1.4 Red: in the fixtures of `check-one-color-library`, a clean `Cargo.lock` where only `proc-macro2-diagnostics` needs
+- [x] 1.3 Leave the cucumber targets out of nextest (`default-filter`)
+- [x] 1.4 Red: in the fixtures of `check-one-color-library`, a clean `Cargo.lock` where only `proc-macro2-diagnostics` needs
       `yansi`, and a violating one where a crate of the project needs it too; `scripts/check-gate-fixtures.sh` fails on
       the clean one
-- [ ] 1.5 Green: the narrow exemption for `yansi` (D15); the check passes on `app/app`
-- [ ] 1.6 Commit the group
+- [x] 1.5 Green: the narrow exemption for `yansi` (D15); the check passes on `app/app`
+- [x] 1.6 Commit the group
 
 ## 2. Sources: settings, connection, calls
 
@@ -135,7 +136,7 @@ Needs: 1, 2, 3, 4, 5, 6
 - [ ] 7.2 AGENTS.md: what the program does now, the lifecycle stage (Prototype), the two components and the owner of the
       settings in § Layout, the fixed SDK file with generated signatures in § Parts, the E2E exception of D16
 - [ ] 7.3 ADR-003: the owner's yes of 2026-12-17 to downloading `libkrunfw`, in place of the open point, and to
-      `yansi` under `proc-macro2-diagnostics` (D15). ADR-002: test
+      `yansi` under `proc-macro2-diagnostics` and to judging Apple Silicon only (D15). ADR-002: test
       libraries of `app/app` are not judged, and ADR-003's exceptions stand in `app/app/deny.toml`
 - [ ] 7.4 Run `kit version-bump first-script-path` (0.1.0)
 - [ ] 7.5 Commit the group

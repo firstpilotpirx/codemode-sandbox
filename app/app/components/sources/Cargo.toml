@@ -1,0 +1,24 @@
+[package]
+name = "sources"
+description = "The MCP servers the settings name: starting them, listing their functions, calling them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+cucumber.workspace = true
+mockall.workspace = true
+rmcp = { workspace = true, features = ["server", "transport-io"] }
+tempfile.workspace = true
+
+[[test]]
+name = "cucumber_integration"
+harness = false
+
+[lints]
+workspace = true

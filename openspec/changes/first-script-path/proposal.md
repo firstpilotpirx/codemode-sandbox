@@ -54,6 +54,8 @@ source, an exception to the rule "E2E without mocks" (design D16).
 Decided by the owner on 2026-12-17: the one-color-library check (R-112) lets `yansi` pass, only while microsandbox's
 dependencies alone bring it (design D15).
 
+Decided by the owner on 2026-12-17: `cargo deny` judges the program's libraries for Apple Silicon only (design D15).
+
 ## Kept apart
 
 - `call-control`, `project-folder-access`, `sdk-languages-and-vm-pool`, `remote-sources`: each widens this path in one direction; this change stays thin so a wrong fit shows early.

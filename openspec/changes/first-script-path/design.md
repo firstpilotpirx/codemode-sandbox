@@ -186,6 +186,10 @@ Task 7.3 records both in ADR-002.
 when `proc-macro2-diagnostics` is its one dependent in `Cargo.lock`, the way it already treats `console` under `cucumber`;
 any other dependent, the project's own crates included, still fails. Task 7.3 records it in ADR-003.
 
+The owner decided on 2026-12-17: `[graph] targets = ["aarch64-apple-darwin"]`, as `app/e2e/deny.toml` has. ADR-003
+measured this target only; the other platforms bring two more licenses and ten more duplicates, all in crates the
+program for the Mac never holds. A build for another platform must widen this line first. Task 7.3 records it in ADR-003.
+
 `env_logger`, if a crate here needs it, comes without default features: its default time stamps bring a second version of
 `jiff` beside the one of `rmcp`, a duplicate ADR-003 does not list.
 

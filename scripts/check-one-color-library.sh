@@ -45,23 +45,37 @@ BANNED_COLOR_CRATES=(
   ansi-colours
 )
 
-is_cucumber_only_console() {
-  local lock="$1"
-  local dependents
-  dependents="$(
-    awk '
-      BEGIN { pkg = "" }
-      /^name = "/ {
-        line = $0
-        sub(/^name = "/, "", line)
-        sub(/".*/, "", line)
-        pkg = line
-      }
-      /^ "console"/ { print pkg }
-    ' "${lock}" | LC_ALL=C sort -u | tr '\n' ' '
-  )"
-  dependents="${dependents%% }"
-  [[ "${dependents}" == "cucumber" ]]
+# Prints the crates of the lock file that need crate $2, sorted, space-separated.
+# A dependency line reads ` "yansi",` or, when the graph holds two versions, ` "yansi 1.0.1",`.
+dependents_of() {
+  local lock="$1" crate="$2"
+  awk -v crate="${crate}" '
+    /^name = "/ {
+      pkg = $0
+      sub(/^name = "/, "", pkg)
+      sub(/".*/, "", pkg)
+    }
+    /^[[:space:]]+"/ {
+      dep = $0
+      sub(/^[[:space:]]+"/, "", dep)
+      sub(/[ "].*/, "", dep)
+      if (dep == crate) print pkg
+    }
+  ' "${lock}" | LC_ALL=C sort -u | paste -sd ' ' -
+}
+
+# A banned crate passes only while the one named crate needs it and nothing else does:
+# `console` under the scenario runner `cucumber` (a test library), `yansi` under
+# `proc-macro2-diagnostics` (runs while the program is built, colors nothing a user sees;
+# ADR-003, owner's decision of 2026-12-17).
+is_exempt_crate() {
+  local lock="$1" name="$2" only_dependent
+  case "${name}" in
+    console) only_dependent="cucumber" ;;
+    yansi) only_dependent="proc-macro2-diagnostics" ;;
+    *) return 1 ;;
+  esac
+  [[ "$(dependents_of "${lock}" "${name}")" == "${only_dependent}" ]]
 }
 
 is_banned_crate() {
@@ -88,7 +102,7 @@ check_cargo_lock() {
     [[ -z "${name}" ]] && continue
     lock_subjects=$((lock_subjects + 1))
     if is_banned_crate "${name}"; then
-      if [[ "${name}" == "console" ]] && is_cucumber_only_console "${lock}"; then
+      if is_exempt_crate "${lock}" "${name}"; then
         continue
       fi
       fail "R-112: banned color crate '${name}' present in Cargo.lock (allowed CLI color crate: owo-colors only)"
