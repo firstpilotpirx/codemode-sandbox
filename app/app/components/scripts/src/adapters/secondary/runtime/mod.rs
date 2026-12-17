@@ -1,3 +1,4 @@
 //! The files a sandbox needs.
 
-mod http;
+pub(crate) mod home_folder;
+pub(crate) mod http;

@@ -89,19 +89,19 @@ Files: `app/app/components/scripts/src/adapters/secondary/sandbox/`,
 `app/app/components/scripts/tests/` (only the `*_integration_test.rs` files of the adapters in the three folders above)
 Needs: 3
 
-- [ ] 5.1 Red: integration tests of the download: a right file, a changed file, a second run that fetches nothing
-- [ ] 5.2 Green: the download with its hash, the unpacking and `ready.toml` (D8)
-- [ ] 5.3 Red: integration tests of the sandbox with a real VM: output as a stream, exit code, time limit, a lost VM, no
+- [x] 5.1 Red: integration tests of the download: a right file, a changed file, a second run that fetches nothing
+- [x] 5.2 Green: the download with its hash, the unpacking and `ready.toml` (D8)
+- [x] 5.3 Red: integration tests of the sandbox with a real VM: output as a stream, exit code, time limit, a lost VM, no
       network with the control whose network is on, nothing fetched
-- [ ] 5.4 Green: the microsandbox adapter (D5)
-- [ ] 5.5 Red: integration tests of the slots: lowest free one, a live one left alone, an abandoned one removed
-- [ ] 5.6 Green: the slots and the clean-up (D6)
-- [ ] 5.7 Red: integration tests of the channel: one call, 16 at once, each limit, nothing after the end
-- [ ] 5.8 Green: the host's end of the channel (D9)
-- [ ] 5.9 Red: integration tests of the SDK in a real VM: a call, `ToolError`, line numbers, a forgotten import, an
+- [x] 5.4 Green: the microsandbox adapter (D5)
+- [x] 5.5 Red: integration tests of the slots: lowest free one, a live one left alone, an abandoned one removed
+- [x] 5.6 Green: the slots and the clean-up (D6)
+- [x] 5.7 Red: integration tests of the channel: one call, 16 at once, each limit, nothing after the end
+- [x] 5.8 Green: the host's end of the channel (D9)
+- [x] 5.9 Red: integration tests of the SDK in a real VM: a call, `ToolError`, line numbers, a forgotten import, an
       unwritable parameter name
-- [ ] 5.10 Green: `sdk.py` and `runner.py` (D10)
-- [ ] 5.11 Commit the group
+- [x] 5.10 Green: `sdk.py` and `runner.py` (D10)
+- [x] 5.11 Commit the group
 
 ## 6. The program, component and end-to-end scenarios
 

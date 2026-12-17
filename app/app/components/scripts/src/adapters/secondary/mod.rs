@@ -1,6 +1,7 @@
 //! What the use cases reach through their ports.
 
-mod channel;
+pub(crate) mod channel;
+pub(crate) mod clock;
 pub(crate) mod functions;
-mod runtime;
-mod sandbox;
+pub(crate) mod runtime;
+pub(crate) mod sandbox;

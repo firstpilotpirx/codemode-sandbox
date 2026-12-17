@@ -1,3 +1,3 @@
 //! The only way out of a sandbox.
 
-mod vsock;
+pub(crate) mod vsock;

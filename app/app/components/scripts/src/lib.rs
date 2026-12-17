@@ -7,7 +7,13 @@ pub use crate::adapters::primary::agent::mcpstdio::agent_server::{AgentServer, A
 pub use crate::adapters::primary::preparation::cli::setup_command::SetupCommand;
 pub use crate::adapters::primary::preparation::cli::setup_screen::SetupScreen;
 pub use crate::adapters::primary::preparation::cli::terminal_style::TerminalStyle;
+pub use crate::adapters::secondary::channel::vsock::vsock_channel_service::VsockChannelService;
+pub use crate::adapters::secondary::clock::system::system_clock_service::SystemClockService;
 pub use crate::adapters::secondary::functions::gateway::functions_gateway_client::FunctionsGatewayClient;
+pub use crate::adapters::secondary::runtime::home_folder::{HomeFolder, HomeFolderTooLongError};
+pub use crate::adapters::secondary::runtime::http::http_runtime_client::HttpRuntimeClient;
+pub use crate::adapters::secondary::runtime::http::runtime_pins_record::RuntimePinsRecord;
+pub use crate::adapters::secondary::sandbox::microsandbox::microsandbox_sandbox_service::MicrosandboxSandboxService;
 pub use crate::core::application::call_handler_service::CallHandlerService;
 pub use crate::core::application::channel_service::ChannelService;
 pub use crate::core::application::clean_up_sandboxes_use_case::CleanUpSandboxesUseCase;
