@@ -15,13 +15,17 @@ probes in `spikes/sandbox-probes/` tried both on a real Mac.
 | Item | Value |
 | --- | --- |
 | Run | `all`, once, from an empty home, 2026-12-16T23:47:17Z to 2026-12-17T00:12:33Z; every line is in [the output](../../spikes/sandbox-probes/results/2026-12-17.txt) |
+| Second run | download, network, channel, folder, cover and clean-up with stricter checks, then the control of each; 2026-12-17T07:13:05Z to 07:27:31Z, load 17.9 at the start and 9.9 after it; [the output](../../spikes/sandbox-probes/results/2026-12-17-second-run.txt) |
 | Mac | MacBookPro18,2, Apple M1 Max, 64 GB, macOS 27.2.1 |
 | Runtime | `microsandbox-darwin-aarch64.tar.gz` of v0.8.5, SHA-256 `5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9` |
 | Image | `docker.io/library/python@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e` (Python 3.14.11) |
 | Rust, MCP library | rustc 1.99.0, `rmcp` 3.13.0 |
 
 **Read every time and speed as rough.** Other projects kept the Mac busy: the load (1-minute average, 10 cores) was 64
-when the run started, and the tables name it again where the run recorded it.
+when the first run started, and the tables name it again where the run recorded it.
+
+The second run gave the same PASS and FAIL for every check. A review had found that some checks could say PASS when
+they tested nothing, so they were made stricter first.
 
 ### Results
 
@@ -52,12 +56,22 @@ probe 1 (program way), probe 6 (both ways) and probe 8 (both ways).
 | Copy of 10,000 files, 8 at a time | 0.69 s (0.60 to 0.84) | not run | not recorded |
 | Copy of 100,000 files, one at a time | 17.31 s (16.60 to 20.47) | not run | not recorded |
 | Copy of 100,000 files, 8 at a time | 8.26 s (7.71 to 14.79) | not run | not recorded |
+| Second run: channel, 64 connections, VM to Mac | 358 MiB/s (357 to 389) | 408 MiB/s (385 to 411) | 18 to 10 |
+| Second run: channel, 64 connections, Mac to VM | 352 MiB/s (341 to 394) | 357 MiB/s (352 to 372) | 18 to 10 |
+| Second run: channel, one answer of 16 MiB | 561 MiB/s (475 to 677) | 400 MiB/s (108 to 533) | 18 to 10 |
+| Second run: copy of 10,000 files, one at a time | 1.25 s (1.14 to 1.45) | not run | 18 to 10 |
+| Second run: copy of 10,000 files, 8 at a time | 0.48 s (0.46 to 0.55) | not run | 18 to 10 |
+| Second run: copy of 100,000 files, one at a time | 12.22 s (11.54 to 14.20) | not run | 18 to 10 |
+| Second run: copy of 100,000 files, 8 at a time | 5.01 s (4.79 to 5.13) | not run | 18 to 10 |
 | Cold start to Python output, attached | 334.3 ms (322.4 to 368.1) | 376.3 ms (345.8 to 467.7) | 197 at the start |
 | Cold start to Python output, detached | 337.1 ms (325.5 to 370.5) | 384.1 ms (365.8 to 407.8) | 197 at the start |
 | Waiting VM to Python output, attached | 42.7 ms (36.9 to 49.1) | 59.7 ms (51.0 to 68.1) | 197 at the start |
 | Waiting VM, memory (footprint), attached | 92.1 MiB (91.8 to 94.4) | 93.3 MiB (92.9 to 93.6), and 37.0 MiB for `msb run` | 197 at the start |
 | Clean release build, one run | 329.8 s | 59.4 s | library 73, program 104 |
 | Size of the probes as one program | 65.2 MiB | 1.9 MiB | — |
+
+For one answer of 16 MiB the first run took the sixth of ten values, so its 174 and 291 MiB/s are slightly high. The
+second run takes the true median.
 
 ### What differs from what we had read
 
@@ -71,7 +85,8 @@ probe 1 (program way), probe 6 (both ways) and probe 8 (both ways).
    the runtime instead, and the secret leaks all the same.
 6. `msb exec` starts a dead VM again without a word and answers from the new one.
 7. The copy is not the whole cost of a folder. The first walk through it in the VM took another 1.08 to 2.41 s for
-   10,000 files and 12.23 to 27.35 s for 100,000 (load not recorded).
+   10,000 files and 12.23 to 27.35 s for 100,000 (load not recorded); in the second run 0.81 to 1.46 s and 6.90 to
+   9.01 s.
 8. Duplicate crates are 27, not 24. With `rmcp` without its `chrono` feature, `cargo deny` finds nothing in the program
    way; that build was not compiled.
 9. `cargo deny` does not see inside the downloaded runtime. The `libkrunfw` repository names GPL-2.0-only and
@@ -90,7 +105,8 @@ on 2026-12-17 after seeing the results:
 
 ### The price: exceptions to the dependency rules
 
-The owner approved three licenses on 2026-12-17, each for one crate, and no other:
+The owner approved three licenses on 2026-12-17, each for one crate, and no other. The same question named the six
+advisories and the 27 duplicates as part of the price:
 
 | License | Crate |
 | --- | --- |
@@ -100,7 +116,7 @@ The owner approved three licenses on 2026-12-17, each for one crate, and no othe
 
 The change that adds the library to the product writes these exceptions into `app/app/deny.toml`, each with its reason:
 
-- The three licenses, for the named crates only.
+- The three approved licenses, for the named crates only.
 - Six advisories, all brought by `microsandbox` (`chrono` by `rmcp` too). Unmaintained: `astral-tokio-tar`
   (RUSTSEC-2026-0440), `basic-toml` (RUSTSEC-2026-0374), `bincode` (RUSTSEC-2025-0141), `chrono` (RUSTSEC-2026-0543)
   and `proc-macro-error2` (RUSTSEC-2026-0173). A vulnerability: `curve25519-dalek` (RUSTSEC-2026-0620); as we
@@ -145,7 +161,7 @@ The change that adds the library to the product writes these exceptions into `ap
 ### Not checked
 
 - A VM after the Mac slept: whether it still answers and whether its clock is right. The watcher runs and had seen no
-  sleep by 2026-12-17T07:01Z. To see its result: `cargo run --release --locked -- sleep-watch`.
+  sleep by 2026-12-17T07:26Z, as its own file `~/.codemode-sandbox-probe/sleep-watch.txt` says. To see its result: `cargo run --release --locked -- sleep-watch`.
 - Times and speeds on a quiet Mac. The lock kept only this repository's other runs away.
 - "No dialog" of probe 7 is concluded, not watched: the files carry no quarantine mark, and the VM started with nobody
   clicking.
@@ -153,11 +169,12 @@ The change that adds the library to the product writes these exceptions into `ap
   most vsock ports above 65,600.
 - With the network left on, these checks of probe 1 still found nothing, so they were never seen failing: the IPv6
   address, the VM's own 127.0.0.1, the Unix socket path, vsock CIDs 0, 1 and 3, vsock datagrams, and the gateway's TCP
-  ports 80 and 443. The links out of the project in probe 3 were never seen failing either.
+  ports 80 and 443. The same holds for the links out of the project and the 2 s target in probe 3, the socket path
+  length in probe 2, the sockets left in probe 6 and the untouched `~/.microsandbox` in probe 7.
 - Copies or hard links of a secret under another name. The copy leaves files out by name, so it would take them along.
 - `kill -9` of our program while a script runs in the VM.
 - `rmcp` with its OAuth feature, and the old HTTP + SSE transport.
-- `sleep-watch --stop`, and `all --with-controls` over every probe. The controls ran one by one, and each probe with a
-  pass condition printed FAIL in its control.
+- `sleep-watch --stop`. Every control printed the FAIL it must print (second run). Probe 8 has no control run of its own
+  there: its control is the library way, which fails in the first run.
 - Any other Mac, macOS version or microsandbox version. Probe 1 proves that the tried ways out are closed, not that none
   exists.

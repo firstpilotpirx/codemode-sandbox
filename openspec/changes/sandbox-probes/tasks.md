@@ -60,7 +60,7 @@ Needs: 5
 
 - [x] 6.1 Run `all` once from an empty home under the machine lock; verify: its output file holds every probe and way
 - [x] 6.2 Show the owner the results and the recommendation of D7 and wait for the choice; verify: the choice is written in the record with its date
-- [x] 6.3 Write `docs/decisions/ADR-003-sandbox-runtime.md` from that output, with the way the owner chose and the sleep result or "not checked"; verify: every number in it is in the output file
+- [x] 6.3 Write `docs/decisions/ADR-003-sandbox-runtime.md` from that output, with the way the owner chose and the sleep result or "not checked"; verify: every number in it is in an output file under `spikes/sandbox-probes/results/`, the sleep result in the watcher's own file
 - [x] 6.4 Write `spikes/sandbox-probes/README.md`: how to run, what it leaves on the disk, how to remove it; verify: the listed commands run
 - [x] 6.5 Update `AGENTS.md` § What this project is where a probe changed a fact, and its "Sandbox" and "Sandbox network" rows when the program way is chosen; verify: each changed line matches a row of the record
 - [x] 6.6 Remove the VMs and runtime folders the probes made; verify: no `msb` process of the probes runs and `~/.codemode-sandbox-probe` is gone (kept while `sleep-watch` still waits)

@@ -2,7 +2,8 @@
 
 Throwaway probes of microsandbox 0.8.5 on a Mac with Apple Silicon. They are not product code. What they found and what
 was decided: [ADR-003](../../docs/decisions/ADR-003-sandbox-runtime.md). The complete run behind it:
-[results/2026-12-17.txt](results/2026-12-17.txt).
+[results/2026-12-17.txt](results/2026-12-17.txt). A second run with stricter checks and every control:
+[results/2026-12-17-second-run.txt](results/2026-12-17-second-run.txt).
 
 ## Run
 

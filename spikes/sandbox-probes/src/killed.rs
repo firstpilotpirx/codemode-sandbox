@@ -26,6 +26,8 @@ const TICK: Duration = Duration::from_millis(20);
 const STATE_LIMIT: Duration = Duration::from_secs(10);
 const LONG_LIFE: u64 = 600;
 const SHORT_LIFE: u64 = 15;
+/// When a VM with that lifetime may end, in seconds; the Mac may be busy.
+const LIFETIME_RANGE: std::ops::RangeInclusive<f64> = 14.0..=25.0;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
 pub enum Kind {
@@ -137,8 +139,12 @@ fn lifetime_ends_it(report: &mut Report, kind: Kind, home: &Home) -> Result<()> 
         "a lifetime of {SHORT_LIFE} s ends the orphan: {}",
         kind.name()
     );
-    let detail = format!("ended {seconds:.1} s after its program started");
-    report.check(PROBE, Some(kind.way()), &target, ended.is_some(), &detail);
+    let detail = match ended {
+        Some(_) => format!("ended {seconds:.1} s after its program started"),
+        None => format!("still runs {seconds:.1} s after its program started"),
+    };
+    let on_time = ended.is_some() && LIFETIME_RANGE.contains(&seconds);
+    report.check(PROBE, Some(kind.way()), &target, on_time, &detail);
     if ended.is_some() {
         saved_state(report, kind, home, &held.name, "then its saved state")?;
     }

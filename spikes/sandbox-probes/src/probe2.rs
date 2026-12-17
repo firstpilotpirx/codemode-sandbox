@@ -17,6 +17,7 @@ use sha2::{Digest, Sha256};
 use crate::home::Home;
 use crate::report::Report;
 use crate::runtime::hex;
+use crate::stats;
 use crate::vm::{self, HostSocket, MAX_SOCKET_PATH, USER, Vm, VmSpec, Way};
 
 const PROBE: &str = "probe2";
@@ -293,7 +294,7 @@ fn spread(values: &mut [f64]) -> String {
         return "too few rounds".to_owned();
     };
     let (smallest, largest) = (*smallest, *largest);
-    let median = values[values.len() / 2];
+    let median = stats::median(values);
     format!(
         "{median:.0} MiB/s median of {}, {smallest:.0} to {largest:.0}, hashing included",
         values.len()

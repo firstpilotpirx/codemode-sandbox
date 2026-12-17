@@ -86,8 +86,9 @@ Project decisions that differ from the kit's rules:
 - Git hooks check only secrets and the commit message: [ADR-001](docs/decisions/ADR-001-git-hooks.md).
 - The end-to-end tests have their own license and dependency exceptions:
   [ADR-002](docs/decisions/ADR-002-test-dependency-licenses.md).
-- The program uses the `microsandbox` crate, never the `msb` command, to run VMs; the crate brings approved license,
-  advisory and duplicate-version exceptions: [ADR-003](docs/decisions/ADR-003-sandbox-runtime.md).
+- The program uses the `microsandbox` crate, never the `msb` command, to run VMs; the crate brings three
+  approved licenses, plus advisory and duplicate-version exceptions with written reasons:
+  [ADR-003](docs/decisions/ADR-003-sandbox-runtime.md).
 
 ## Workflow — OpenSpec
 

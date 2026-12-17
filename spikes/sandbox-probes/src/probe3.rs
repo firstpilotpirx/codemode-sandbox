@@ -205,7 +205,10 @@ impl Scene {
         let output = self.vm.exec(user, &["python", "-c", WRITE_SCRIPT, GUEST])?;
         ensure!(output.code == 0, "the VM's script: {}", output.stderr);
         let tries: BTreeMap<String, String> = serde_json::from_str(output.stdout.trim())?;
-        let refused = !tries.is_empty() && tries.values().all(|answer| answer != "worked");
+        let refused = !tries.is_empty()
+            && tries
+                .values()
+                .all(|answer| REFUSALS.contains(&answer.as_str()));
         let unchanged = before == fingerprint(&self.copy)?;
         report.check(
             PROBE,
@@ -220,6 +223,9 @@ impl Scene {
         Ok(())
     }
 }
+
+/// Any other error, such as a missing file, means that the try tested nothing.
+const REFUSALS: [&str; 2] = ["Read-only file system", "Operation not permitted"];
 
 /// The median, and a text with the smallest and largest too.
 fn spread(seconds: &mut [f64]) -> (f64, String) {

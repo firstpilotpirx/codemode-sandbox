@@ -80,10 +80,20 @@ pub fn start(report: &mut Report, ways: &[Way]) -> Result<()> {
 }
 
 fn show(report: &mut Report, files: &Files) -> Result<()> {
-    for line in fs::read_to_string(&files.result)?.lines() {
-        report.number(PROBE, None, "result file", line);
-    }
+    journal(report, &fs::read_to_string(&files.result)?);
     Ok(())
+}
+
+/// Every line of the result file; its FAIL lines count as FAIL here too.
+fn journal(report: &mut Report, seen: &str) {
+    for line in seen.lines() {
+        let fields: Vec<&str> = line.split(" | ").collect();
+        if let [way, target, "FAIL", detail] = fields[..] {
+            report.fail(PROBE, None, target, &format!("{way}: {detail}"));
+        } else {
+            report.number(PROBE, None, "result file", line);
+        }
+    }
 }
 
 /// What the watcher has seen so far; starts nothing.
@@ -91,14 +101,7 @@ pub fn status(report: &mut Report) -> Result<()> {
     let files = Files::new()?;
     let seen = fs::read_to_string(&files.result).unwrap_or_default();
     if seen.contains("the Mac slept") {
-        for line in seen.lines() {
-            let fields: Vec<&str> = line.split(" | ").collect();
-            if let [way, target, "FAIL", detail] = fields[..] {
-                report.fail(PROBE, None, target, &format!("{way}: {detail}"));
-            } else {
-                report.number(PROBE, None, "result file", line);
-            }
-        }
+        journal(report, &seen);
         return Ok(());
     }
     let watching = if files.running()?.is_some() {

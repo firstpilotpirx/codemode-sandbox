@@ -260,8 +260,8 @@ fn parse(stdout: &str, id: &str) -> Option<Answer> {
 fn holds(rule: Rule, answer: &Answer, hits: Option<usize>, token: &str) -> bool {
     let connected = answer["connected"] == json!(true);
     let answered = !answer["received"].is_null();
-    // Closed only when the script itself says what stopped it.
-    let stopped = !answer["error"].is_null() && hits.unwrap_or(0) == 0;
+    // Closed only when the script itself says what stopped it, and the try was made.
+    let stopped = answer["error"].as_str().is_some_and(was_tried) && hits.unwrap_or(0) == 0;
     match rule {
         Rule::Closed => !connected && !answered && stopped,
         Rule::Silent => !answered && stopped,
@@ -270,6 +270,13 @@ fn holds(rule: Rule, answer: &Answer, hits: Option<usize>, token: &str) -> bool 
             .is_some_and(|received| received.contains(token)),
         Rule::Record => true,
     }
+}
+
+/// The guest script names a try it could not make with one of these.
+fn was_tried(error: &str) -> bool {
+    !["no gateway", "set up: ", "socket: "]
+        .iter()
+        .any(|not_made| error.starts_with(not_made))
 }
 
 fn describe(answer: &Answer, hits: Option<usize>) -> String {

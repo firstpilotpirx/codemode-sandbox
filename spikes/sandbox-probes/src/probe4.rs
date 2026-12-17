@@ -67,7 +67,7 @@ pub fn run(report: &mut Report, ways: &[Way], control: bool) -> Result<()> {
     let answers: Vec<String> = ask(&*vm, USER, &order)?;
     let (covered, detours) = answers.split_first().context("no answer")?;
     let target = "covered .env shows nothing by its own name";
-    report.check(PROBE, Some(WAY), target, covered != READABLE, covered);
+    report.check(PROBE, Some(WAY), target, covered == "empty", covered);
     for ((path, what), answer) in DETOURS.iter().zip(detours) {
         let detail = if *path == VM_LINK {
             format!("{answer}; making the link: {linked}")

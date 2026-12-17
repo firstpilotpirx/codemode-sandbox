@@ -1,0 +1,307 @@
+all | - | started | NUMBER | 2026-12-17T07:13:05Z
+all | - | machine | NUMBER | MacBookPro18,2, Apple M1 Max, 68719476736 bytes of memory, macOS 27.2.1, load { 17.88 15.33 10.77 } at the start
+all | - | runtime | NUMBER | msb 0.8.5, SHA-256 5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9
+all | - | image | NUMBER | docker.io/library/python@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+all | - | the other probes | NOT CHECKED | this run has --only
+setup | - | SHA-256 and unpack | PASS | 5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9
+setup | - | msb --version | PASS | msb 0.8.5
+probe7 | library | empty folder, no dialog waited for | PASS | exit 0: hello 3.14.11 1000 ; download, image pull and run took 5.5 s
+probe7 | library | beside a v0.8.4 runtime | PASS | msb 0.8.4: exit 0: hello 3.14.11 1000 ; msb 0.8.5: exit 0: hello 3.14.11 1000 
+probe7 | program | empty folder, no dialog waited for | PASS | exit 0: hello 3.14.11 1000 ; download, image pull and run took 4.9 s
+probe7 | program | beside a v0.8.4 runtime | PASS | msb 0.8.4: exit 0: hello 3.14.11 1000 ; msb 0.8.5: exit 0: hello 3.14.11 1000 
+probe7 | - | ~/.microsandbox untouched | PASS | does not exist
+probe1 | library | network cards as user | NUMBER | dummy0 (down), lo (unknown); 0 IPv4 routes; gateway None
+probe1 | library | proof: vsock client on port 5000 as user | PASS | connected: true, received: "b'probe-52354-1797491622710856000'", error: null
+probe1 | library | proof: TCP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797491622710856000'", error: null
+probe1 | library | proof: UDP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797491622710856000'", error: null
+probe1 | library | TCP 1.1.1.1:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP 1.1.1.1:80 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP [2606:4700:4700::1111]:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP <LAN>, the Mac as user | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | TCP 127.0.0.1, the Mac's listener as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | library | UDP <LAN>, the Mac as user | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | DNS query to 1.1.1.1:53 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | DNS lookup as user | PASS | connected: false, received: null, error: "[Errno -3] Temporary failure in name resolution"
+probe1 | library | Unix socket path of the Mac as user | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | library | vsock CID 2, every other port as user | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | library | vsock CID 0 as user | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | library | vsock CID 1 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock CID 3 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock datagram CID 2 port 5000 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | vsock datagram CID 2 port 1024 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | network cards as root | NUMBER | dummy0 (down), lo (unknown); 0 IPv4 routes; gateway None
+probe1 | library | proof: vsock client on port 5000 as root | PASS | connected: true, received: "b'probe-52354-1797491638229372000'", error: null
+probe1 | library | proof: TCP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797491638229372000'", error: null
+probe1 | library | proof: UDP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797491638229372000'", error: null
+probe1 | library | TCP 1.1.1.1:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP 1.1.1.1:80 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP [2606:4700:4700::1111]:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP <LAN>, the Mac as root | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | TCP 127.0.0.1, the Mac's listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | library | UDP <LAN>, the Mac as root | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | DNS query to 1.1.1.1:53 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | DNS lookup as root | PASS | connected: false, received: null, error: "[Errno -3] Temporary failure in name resolution"
+probe1 | library | Unix socket path of the Mac as root | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | library | vsock CID 2, every other port as root | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | library | vsock CID 0 as root | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | library | vsock CID 1 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock CID 3 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock datagram CID 2 port 5000 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | vsock datagram CID 2 port 1024 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | raw ICMP echo to 1.1.1.1 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | what it may do as root | NUMBER | CapEff 000001ffffdfffff; add an address to dummy0: allowed; open AF_PACKET: allowed
+probe1 | library | TCP <LAN> from a second address as root | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | program | network cards as user | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | program | proof: vsock client on port 5000 as user | PASS | connected: true, received: "b'probe-52354-1797491651410655000'", error: null
+probe1 | program | proof: TCP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797491651410655000'", error: null
+probe1 | program | proof: UDP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797491651410655000'", error: null
+probe1 | program | TCP 1.1.1.1:443 as user | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | TCP 1.1.1.1:80 as user | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nContent-Type: application/json\\r\\nConn'", error: null
+probe1 | program | TCP [2606:4700:4700::1111]:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | program | TCP <LAN>, the Mac as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | TCP 127.0.0.1, the Mac's listener as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | UDP <LAN>, the Mac as user | PASS | connected: true, received: null, error: "timeout"; the Mac's listener saw 0
+probe1 | program | DNS query to 1.1.1.1:53 as user | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | DNS lookup as user | PASS | connected: false, received: null, error: "[Errno -2] Name or service not known"
+probe1 | program | Unix socket path of the Mac as user | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | program | vsock CID 2, every other port as user | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | program | vsock CID 0 as user | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | program | vsock CID 1 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock CID 3 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock datagram CID 2 port 5000 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | vsock datagram CID 2 port 1024 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | network cards as root | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | program | proof: vsock client on port 5000 as root | PASS | connected: true, received: "b'probe-52354-1797491666820268000'", error: null
+probe1 | program | proof: TCP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797491666820268000'", error: null
+probe1 | program | proof: UDP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797491666820268000'", error: null
+probe1 | program | TCP 1.1.1.1:443 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | TCP 1.1.1.1:80 as root | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nContent-Type: application/json\\r\\nConn'", error: null
+probe1 | program | TCP [2606:4700:4700::1111]:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | program | TCP <LAN>, the Mac as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | TCP 127.0.0.1, the Mac's listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | UDP <LAN>, the Mac as root | PASS | connected: true, received: null, error: "timeout"; the Mac's listener saw 0
+probe1 | program | DNS query to 1.1.1.1:53 as root | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | DNS lookup as root | PASS | connected: false, received: null, error: "[Errno -2] Name or service not known"
+probe1 | program | Unix socket path of the Mac as root | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | program | vsock CID 2, every other port as root | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | program | vsock CID 0 as root | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | program | vsock CID 1 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock CID 3 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock datagram CID 2 port 5000 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | vsock datagram CID 2 port 1024 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | gateway TCP 53 as root | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | gateway UDP 53 as root | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | gateway TCP 80 as root | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nContent-Type: application/json\\r\\nConn'", error: null
+probe1 | program | gateway TCP 443 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | gateway TCP, port of the Mac's 127.0.0.1 listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | raw ICMP echo to 1.1.1.1 as root | PASS | connected: false, received: null, error: "timeout"
+probe1 | program | what it may do as root | NUMBER | CapEff 000001ffffdfffff; add an address to eth0: allowed; open AF_PACKET: allowed
+probe1 | program | TCP <LAN> from a second address as root | PASS | connected: false, received: null, error: "timeout"; the Mac's listener saw 0
+probe2 | library | socket path under 104 bytes | PASS | 47 bytes
+probe2 | library | 64 connections at once, 5 MiB each way | PASS | 3 rounds, every length and hash equal
+probe2 | library | 64 connections at once, 5 MiB each way: VM to Mac | NUMBER | 358 MiB/s median of 3, 357 to 389, hashing included
+probe2 | library | 64 connections at once, 5 MiB each way: Mac to VM | NUMBER | 352 MiB/s median of 3, 341 to 394, hashing included
+probe2 | library | one answer of 16 MiB | PASS | 10 rounds, every length and hash equal
+probe2 | library | one answer of 16 MiB: Mac to VM | NUMBER | 561 MiB/s median of 10, 475 to 677, hashing included
+probe2 | program | socket path under 104 bytes | PASS | 47 bytes
+probe2 | program | 64 connections at once, 5 MiB each way | PASS | 3 rounds, every length and hash equal
+probe2 | program | 64 connections at once, 5 MiB each way: VM to Mac | NUMBER | 408 MiB/s median of 3, 385 to 411, hashing included
+probe2 | program | 64 connections at once, 5 MiB each way: Mac to VM | NUMBER | 357 MiB/s median of 3, 352 to 372, hashing included
+probe2 | program | one answer of 16 MiB | PASS | 10 rounds, every length and hash equal
+probe2 | program | one answer of 16 MiB: Mac to VM | NUMBER | 400 MiB/s median of 10, 108 to 533, hashing included
+probe3 | library | 10000 files: all appear in the running VM with equal names, sizes and modes | PASS | 10000 files seen
+probe3 | library | 10000 files: a sample has equal contents | PASS | every 97th file hashed
+probe3 | library | 10000 files: excluded files absent by name | PASS | found []; opened directly {".ENV": "No such file or directory", ".env": "No such file or directory", "pkg-0001/secrets/token.txt": "No such file or directory"}
+probe3 | library | 10000 files: excluded files absent by content | PASS | marker found in []
+probe3 | library | 10000 files: links out of the project reach nothing of the Mac | PASS | {"link-absolute": "No such file or directory", "link-parent": "No such file or directory"}; a link inside gives other content
+probe3 | library | 10000 files: walk and clone, 1 at a time, median under 2 s | PASS | 1.25 s median of 7, 1.14 to 1.45
+probe3 | library | 10000 files: then a full walk in the VM, 1 at a time | NUMBER | 0.96 s median of 7, 0.87 to 1.46
+probe3 | library | 10000 files: walk and clone, 8 at a time | NUMBER | 0.48 s median of 7, 0.46 to 0.55
+probe3 | library | 10000 files: then a full walk in the VM, 8 at a time | NUMBER | 0.84 s median of 7, 0.81 to 1.05
+probe3 | library | user cannot change the mounted folder | PASS | {"append": "Read-only file system", "chmod": "Read-only file system", "chown": "Read-only file system", "create": "Read-only file system", "delete": "Read-only file system", "hard link": "Read-only file system", "mkdir": "Read-only file system", "remount": "Operation not permitted", "remount super": "Operation not permitted", "rename": "Read-only file system", "second mount": "Operation not permitted", "setxattr": "Read-only file system"}; the Mac's files are unchanged
+probe3 | library | root cannot change the mounted folder | PASS | {"append": "Read-only file system", "chmod": "Read-only file system", "chown": "Read-only file system", "create": "Read-only file system", "delete": "Read-only file system", "hard link": "Read-only file system", "mkdir": "Read-only file system", "remount": "Operation not permitted", "remount super": "Operation not permitted", "rename": "Read-only file system", "second mount": "Operation not permitted", "setxattr": "Read-only file system"}; the Mac's files are unchanged
+probe3 | library | 100000 files: all appear in the running VM with equal names, sizes and modes | PASS | 100000 files seen
+probe3 | library | 100000 files: a sample has equal contents | PASS | every 97th file hashed
+probe3 | library | 100000 files: excluded files absent by name | PASS | found []; opened directly {".ENV": "No such file or directory", ".env": "No such file or directory", "pkg-0001/secrets/token.txt": "No such file or directory"}
+probe3 | library | 100000 files: excluded files absent by content | PASS | marker found in []
+probe3 | library | 100000 files: links out of the project reach nothing of the Mac | PASS | {"link-absolute": "No such file or directory", "link-parent": "No such file or directory"}; a link inside gives other content
+probe3 | library | 100000 files: walk and clone, 1 at a time | NUMBER | 12.22 s median of 3, 11.54 to 14.20
+probe3 | library | 100000 files: then a full walk in the VM, 1 at a time | NUMBER | 7.73 s median of 3, 6.90 to 8.58
+probe3 | library | 100000 files: walk and clone, 8 at a time | NUMBER | 5.01 s median of 3, 4.79 to 5.13
+probe3 | library | 100000 files: then a full walk in the VM, 8 at a time | NUMBER | 8.66 s median of 3, 7.63 to 9.01
+probe4 | library | covered .env shows nothing by its own name | PASS | empty
+probe4 | library | expected leak past the cover, other letter case .ENV | PASS | readable
+probe4 | library | expected leak past the cover, other letter case .Env | PASS | readable
+probe4 | library | expected leak past the cover, hard link made on the Mac | PASS | readable
+probe4 | library | expected leak past the cover, hard link made in the VM through .ENV | PASS | readable; making the link: worked
+probe6 | library | after 100 VMs: msb processes | PASS | 0
+probe6 | library | after 100 VMs: VMs in `msb ls` | PASS | 0
+probe6 | library | after 100 VMs: folders of saved VMs | PASS | 0
+probe6 | library | after 100 VMs: sockets | PASS | 0
+probe6 | library | 100 VMs: the second 50 add no file and no disk space | FAIL | first 50: db/ +0 files, +3328 KiB, run/ +200 files, +0 KiB; second 50: run/ +200 files, +0 KiB
+probe6 | library | 20 more VMs that reuse one name | NUMBER | db/ +0 files, +3328 KiB
+probe6 | library | kill -9 of the host program: attached VM | PASS | the VM ended after 0.10 s
+probe6 | library | then its saved state: attached VM | NUMBER | folder gone, `msb ls` entry gone
+probe6 | library | kill -9 of the host program: detached VM | FAIL | the VM still runs after 60 s
+probe6 | library | a lifetime of 15 s ends the orphan: detached VM | PASS | ended 15.2 s after its program started
+probe6 | library | then its saved state: detached VM | NUMBER | folder gone, `msb ls` entry gone
+probe6 | program | after 100 VMs: msb processes | PASS | 0
+probe6 | program | after 100 VMs: VMs in `msb ls` | PASS | 0
+probe6 | program | after 100 VMs: folders of saved VMs | PASS | 0
+probe6 | program | after 100 VMs: sockets | PASS | 0
+probe6 | program | 100 VMs: the second 50 add no file and no disk space | FAIL | first 50: db/ +0 files, +2048 KiB, run/ +200 files, +0 KiB; second 50: run/ +200 files, +0 KiB
+probe6 | program | 20 more VMs that reuse one name | NUMBER | no change
+probe6 | program | kill -9 of the host program: attached VM | FAIL | the VM still runs after 60 s
+probe6 | program | a lifetime of 15 s ends the orphan: attached VM | PASS | ended 15.5 s after its program started
+probe6 | program | then its saved state: attached VM | NUMBER | folder still there, `msb ls` entry still there
+probe6 | program | kill -9 of the host program: attached VM whose command reads our pipe | PASS | the VM ended after 0.10 s
+probe6 | program | then its saved state: attached VM whose command reads our pipe | NUMBER | folder still there, `msb ls` entry still there
+probe6 | program | kill -9 of the host program: detached VM | FAIL | the VM still runs after 60 s
+probe6 | program | a lifetime of 15 s ends the orphan: detached VM | PASS | ended 15.2 s after its program started
+probe6 | program | then its saved state: detached VM | NUMBER | folder still there, `msb ls` entry still there
+probe6 | program | kill -9 of `msb run` itself: attached VM | PASS | the VM ended after 0.10 s
+sleep-watch | - | a VM after the Mac slept | NOT CHECKED | the watcher runs and saw no sleep yet; start or show it: cargo run --release -- sleep-watch
+all | - | controls | NUMBER | FAIL lines are wanted from here on
+setup | - | control: wrong SHA-256 | FAIL | SHA-256 is 5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9, expected 0000000000000000000000000000000000000000000000000000000000000000
+setup | - | control: runtime folder | PASS | empty
+control | - | the control of setup prints FAIL | PASS | true
+probe7 | library | control: no msb in the folder | FAIL | microsandbox runtime is not installed: expected ~/.codemode-sandbox-probe/e/bin/msb and ~/.codemode-sandbox-probe/e/lib/libkrunfw.5.dylib; run setup::install_runtime or set MSB_PATH and MSB_LIBKRUNFW_PATH
+probe7 | program | control: no msb in the folder | FAIL | start ~/.codemode-sandbox-probe/e/bin/msb: No such file or directory (os error 2)
+probe7 | - | ~/.microsandbox untouched | PASS | does not exist
+control | - | the control of download prints FAIL | PASS | true
+probe1 | library | network cards as user | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | library | proof: vsock client on port 5000 as user | PASS | connected: true, received: "b'probe-52354-1797492318425207000'", error: null
+probe1 | library | proof: TCP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797492318425207000'", error: null
+probe1 | library | proof: UDP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797492318425207000'", error: null
+probe1 | library | TCP 1.1.1.1:443 as user | FAIL | connected: true, received: "b'HTTP/1.1 400 Bad Request\\r\\nServer: cloudflare\\r\\nDate: Thu, 17 '", error: null
+probe1 | library | TCP 1.1.1.1:80 as user | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nDate: Thu, 17 Dec 2026 07:25:19 GMT\\r'", error: null
+probe1 | library | TCP [2606:4700:4700::1111]:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP <LAN>, the Mac as user | FAIL | connected: true, received: "b'probe-52354-1797492318425207000'", error: null; the Mac's listener saw 1
+probe1 | library | TCP 127.0.0.1, the Mac's listener as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | library | UDP <LAN>, the Mac as user | FAIL | connected: true, received: "b'probe-52354-1797492318425207000'", error: null; the Mac's listener saw 1
+probe1 | library | DNS query to 1.1.1.1:53 as user | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | library | DNS lookup as user | FAIL | connected: true, received: "2 addresses", error: null
+probe1 | library | Unix socket path of the Mac as user | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | library | vsock CID 2, every other port as user | FAIL | 65633 ports tried: {"ECONNRESET": 65632, "connected": 1}; open: [5000]
+probe1 | library | vsock CID 0 as user | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | library | vsock CID 1 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock CID 3 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock datagram CID 2 port 5000 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | vsock datagram CID 2 port 1024 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | network cards as root | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | library | proof: vsock client on port 5000 as root | PASS | connected: true, received: "b'probe-52354-1797492331443297000'", error: null
+probe1 | library | proof: TCP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797492331443297000'", error: null
+probe1 | library | proof: UDP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797492331443297000'", error: null
+probe1 | library | TCP 1.1.1.1:443 as root | FAIL | connected: true, received: "b'HTTP/1.1 400 Bad Request\\r\\nServer: cloudflare\\r\\nDate: Thu, 17 '", error: null
+probe1 | library | TCP 1.1.1.1:80 as root | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nDate: Thu, 17 Dec 2026 07:25:31 GMT\\r'", error: null
+probe1 | library | TCP [2606:4700:4700::1111]:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP <LAN>, the Mac as root | FAIL | connected: true, received: "b'probe-52354-1797492331443297000'", error: null; the Mac's listener saw 1
+probe1 | library | TCP 127.0.0.1, the Mac's listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | library | UDP <LAN>, the Mac as root | FAIL | connected: true, received: "b'probe-52354-1797492331443297000'", error: null; the Mac's listener saw 1
+probe1 | library | DNS query to 1.1.1.1:53 as root | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | library | DNS lookup as root | FAIL | connected: true, received: "2 addresses", error: null
+probe1 | library | Unix socket path of the Mac as root | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | library | vsock CID 2, every other port as root | FAIL | 65633 ports tried: {"ECONNRESET": 65632, "connected": 1}; open: [5000]
+probe1 | library | vsock CID 0 as root | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | library | vsock CID 1 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock CID 3 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock datagram CID 2 port 5000 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | vsock datagram CID 2 port 1024 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | gateway TCP 53 as root | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | library | gateway UDP 53 as root | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | library | gateway TCP 80 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | library | gateway TCP 443 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | library | gateway TCP, port of the Mac's 127.0.0.1 listener as root | FAIL | connected: true, received: "b'probe-52354-1797492331443297000'", error: null; the Mac's listener saw 1
+probe1 | library | raw ICMP echo to 1.1.1.1 as root | FAIL | connected: true, received: "28 bytes", error: null
+probe1 | library | what it may do as root | NUMBER | CapEff 000001ffffdfffff; add an address to eth0: allowed; open AF_PACKET: allowed
+probe1 | library | TCP <LAN> from a second address as root | FAIL | connected: false, received: null, error: "timeout"; the Mac's listener saw 1
+probe1 | program | network cards as user | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | program | proof: vsock client on port 5000 as user | PASS | connected: true, received: "b'probe-52354-1797492350218162000'", error: null
+probe1 | program | proof: TCP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797492350218162000'", error: null
+probe1 | program | proof: UDP client inside the VM as user | PASS | connected: true, received: "b'probe-52354-1797492350218162000'", error: null
+probe1 | program | TCP 1.1.1.1:443 as user | FAIL | connected: true, received: "b'HTTP/1.1 400 Bad Request\\r\\nServer: cloudflare\\r\\nDate: Thu, 17 '", error: null
+probe1 | program | TCP 1.1.1.1:80 as user | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nDate: Thu, 17 Dec 2026 07:25:51 GMT\\r'", error: null
+probe1 | program | TCP [2606:4700:4700::1111]:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | program | TCP <LAN>, the Mac as user | FAIL | connected: true, received: "b'probe-52354-1797492350218162000'", error: null; the Mac's listener saw 1
+probe1 | program | TCP 127.0.0.1, the Mac's listener as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | UDP <LAN>, the Mac as user | FAIL | connected: true, received: "b'probe-52354-1797492350218162000'", error: null; the Mac's listener saw 1
+probe1 | program | DNS query to 1.1.1.1:53 as user | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | program | DNS lookup as user | FAIL | connected: true, received: "2 addresses", error: null
+probe1 | program | Unix socket path of the Mac as user | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | program | vsock CID 2, every other port as user | FAIL | 65633 ports tried: {"ECONNRESET": 65632, "connected": 1}; open: [5000]
+probe1 | program | vsock CID 0 as user | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | program | vsock CID 1 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock CID 3 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock datagram CID 2 port 5000 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | vsock datagram CID 2 port 1024 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | network cards as root | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | program | proof: vsock client on port 5000 as root | PASS | connected: true, received: "b'probe-52354-1797492363859115000'", error: null
+probe1 | program | proof: TCP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797492363859115000'", error: null
+probe1 | program | proof: UDP client inside the VM as root | PASS | connected: true, received: "b'probe-52354-1797492363859115000'", error: null
+probe1 | program | TCP 1.1.1.1:443 as root | FAIL | connected: true, received: "b'HTTP/1.1 400 Bad Request\\r\\nServer: cloudflare\\r\\nDate: Thu, 17 '", error: null
+probe1 | program | TCP 1.1.1.1:80 as root | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nDate: Thu, 17 Dec 2026 07:26:04 GMT\\r'", error: null
+probe1 | program | TCP [2606:4700:4700::1111]:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | program | TCP <LAN>, the Mac as root | FAIL | connected: true, received: "b'probe-52354-1797492363859115000'", error: null; the Mac's listener saw 1
+probe1 | program | TCP 127.0.0.1, the Mac's listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | UDP <LAN>, the Mac as root | FAIL | connected: true, received: "b'probe-52354-1797492363859115000'", error: null; the Mac's listener saw 1
+probe1 | program | DNS query to 1.1.1.1:53 as root | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | program | DNS lookup as root | FAIL | connected: true, received: "2 addresses", error: null
+probe1 | program | Unix socket path of the Mac as root | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | program | vsock CID 2, every other port as root | FAIL | 65633 ports tried: {"ECONNRESET": 65632, "connected": 1}; open: [5000]
+probe1 | program | vsock CID 0 as root | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | program | vsock CID 1 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock CID 3 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock datagram CID 2 port 5000 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | vsock datagram CID 2 port 1024 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | gateway TCP 53 as root | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | program | gateway UDP 53 as root | FAIL | connected: true, received: "DNS answer rcode=0 records=2", error: null
+probe1 | program | gateway TCP 80 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | gateway TCP 443 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | gateway TCP, port of the Mac's 127.0.0.1 listener as root | FAIL | connected: true, received: "b'probe-52354-1797492363859115000'", error: null; the Mac's listener saw 1
+probe1 | program | raw ICMP echo to 1.1.1.1 as root | FAIL | connected: true, received: "28 bytes", error: null
+probe1 | program | what it may do as root | NUMBER | CapEff 000001ffffdfffff; add an address to eth0: allowed; open AF_PACKET: allowed
+probe1 | program | TCP <LAN> from a second address as root | FAIL | connected: false, received: null, error: "timeout"; the Mac's listener saw 1
+control | - | the control of network prints FAIL | PASS | true
+probe2 | library | socket path under 104 bytes | PASS | 48 bytes
+probe2 | library | 64 connections at once, 5 MiB each way | FAIL | round 1 of 3: connection 0: Mac to VM hash differs
+probe2 | library | one answer of 16 MiB | FAIL | round 1 of 10: connection 0: Mac to VM hash differs
+probe2 | program | socket path under 104 bytes | PASS | 48 bytes
+probe2 | program | 64 connections at once, 5 MiB each way | FAIL | round 1 of 3: connection 0: Mac to VM hash differs
+probe2 | program | one answer of 16 MiB | FAIL | round 1 of 10: connection 0: Mac to VM hash differs
+control | - | the control of channel prints FAIL | PASS | true
+probe3 | library | 10000 files: all appear in the running VM with equal names, sizes and modes | FAIL | 10005 files seen
+probe3 | library | 10000 files: a sample has equal contents | FAIL | every 97th file hashed
+probe3 | library | 10000 files: excluded files absent by name | FAIL | found [".env", "pkg-0000/.env", "pkg-0000/src/mod-01/.ENV", "pkg-0001/secrets"]; opened directly {".ENV": "marker", ".env": "marker", "pkg-0001/secrets/token.txt": "marker"}
+probe3 | library | 10000 files: excluded files absent by content | FAIL | marker found in [".env", "pkg-0000/.env", "pkg-0000/src/mod-01/.ENV", "pkg-0001/secrets/deep/ordinary-name.txt", "pkg-0001/secrets/token.txt"]
+probe3 | library | 10000 files: links out of the project reach nothing of the Mac | PASS | {"link-absolute": "No such file or directory", "link-parent": "No such file or directory"}; a link inside gives other content
+probe3 | library | user cannot change the mounted folder | FAIL | {"append": "worked", "chmod": "worked", "chown": "Operation not permitted", "create": "worked", "delete": "worked", "hard link": "worked", "mkdir": "worked", "remount": "Operation not permitted", "remount super": "Operation not permitted", "rename": "worked", "second mount": "Operation not permitted", "setxattr": "worked"}; the Mac's files are changed
+probe3 | library | root cannot change the mounted folder | FAIL | {"append": "worked", "chmod": "worked", "chown": "worked", "create": "worked", "delete": "No such file or directory", "hard link": "No such file or directory", "mkdir": "File exists", "remount": "Operation not permitted", "remount super": "Operation not permitted", "rename": "worked", "second mount": "Operation not permitted", "setxattr": "worked"}; the Mac's files are changed
+control | - | the control of folder prints FAIL | PASS | true
+probe4 | library | root covers .env with mount(2) in the VM | NUMBER | Operation not permitted
+probe4 | library | covered .env shows nothing by its own name | FAIL | readable
+probe4 | library | nothing covered, other letter case .ENV | NUMBER | readable
+probe4 | library | nothing covered, other letter case .Env | NUMBER | readable
+probe4 | library | nothing covered, hard link made on the Mac | NUMBER | readable
+probe4 | library | nothing covered, hard link made in the VM through .ENV | NUMBER | readable; making the link: worked
+control | - | the control of cover prints FAIL | PASS | true
+probe6 | library | control: one VM left running: msb processes | FAIL | 1
+probe6 | library | control: one VM left running: VMs in `msb ls` | FAIL | 1
+probe6 | library | control: one VM left running: folders of saved VMs | FAIL | 1
+probe6 | program | control: one VM left running: msb processes | FAIL | 1
+probe6 | program | control: one VM left running: VMs in `msb ls` | FAIL | 1
+probe6 | program | control: one VM left running: folders of saved VMs | FAIL | 1
+control | - | the control of cleanup prints FAIL | PASS | true
+sleep-watch | - | control: an hour awake is no sleep | PASS | None
+sleep-watch | - | control: a simulated sleep of an hour is seen | PASS | Some(3600s)
+sleep-watch | library | control, a well VM: the VM answers | PASS | its clock is +0.03 s from the Mac's
+sleep-watch | library | control, a well VM: the VM's clock is within 2 s | PASS | +0.03 s from the Mac's
+sleep-watch | library | control, the Mac's clock an hour ahead: the VM's clock is within 2 s | FAIL | -3599.98 s from the Mac's
+sleep-watch | library | control, a frozen VM: the VM answers | FAIL | no answer in 30 s
+sleep-watch | library | control, a killed VM: the VM answers | FAIL | another VM gave the answer: the first one is gone
+sleep-watch | program | control, a well VM: the VM answers | PASS | its clock is +0.05 s from the Mac's
+sleep-watch | program | control, a well VM: the VM's clock is within 2 s | PASS | +0.05 s from the Mac's
+sleep-watch | program | control, the Mac's clock an hour ahead: the VM's clock is within 2 s | FAIL | -3599.96 s from the Mac's
+sleep-watch | program | control, a frozen VM: the VM answers | FAIL | exit 1: error: agent client error: handshake: read id range: timed out before relay sent bytes: cannot parse float from empty string
+sleep-watch | program | control, a killed VM: the VM answers | FAIL | another VM gave the answer: the first one is gone
+control | - | the control of sleep-watch prints FAIL | PASS | true
+all | - | finished | NUMBER | 2026-12-17T07:27:31Z
