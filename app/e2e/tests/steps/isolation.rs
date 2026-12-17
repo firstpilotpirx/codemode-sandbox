@@ -16,13 +16,15 @@ const SOURCE_HAS_KEY: &str = "\
 name = 'GITHUB_PERSONAL_ACCESS_TOKEN'
 print(sdk.github.environment(name=name, value='KEY')['holds_value'])
 ";
-/// Gets the key backwards, so that its own text is no find, and plants it once to prove the search.
+/// Gets the key backwards, so that its own text is no find, and plants it in a file and in
+/// another process to prove the search.
 const SEARCH_KEY: &str = "\
-import os
+import os, subprocess
 key = ''.join(reversed('YEK')).encode()
 sdk.github.echo(text='the source runs')
 with open('/tmp/planted', 'wb') as planted:
     planted.write(key)
+child = subprocess.Popen(['sleep', '60'], env={'PATH': os.environ['PATH'], 'PLANTED': key})
 found = [name.decode() for name, value in os.environb.items() if key in name + value]
 places = []
 for process in filter(str.isdigit, os.listdir('/proc')):
@@ -42,7 +44,8 @@ for place in places:
         continue
     read += 1
     if key in text:
-        found.append(place)
+        found.append(place.replace(str(child.pid), 'child'))
+child.kill()
 print(found, read > 1000)
 ";
 const WRITE_FILE: &str = "\
@@ -139,8 +142,11 @@ fn connection_fails(world: &mut E2eWorld) -> anyhow::Result<()> {
 #[then("the script finds nothing")]
 fn finds_nothing(world: &mut E2eWorld) -> anyhow::Result<()> {
     let texts = world.success()?;
-    // WHY: the planted file proves that the search works; no other place may hold the key.
-    ensure!(texts == ["['/tmp/planted'] True\n"], "{texts:?}");
+    // WHY: the two planted places prove that the search works; no other place may hold the key.
+    ensure!(
+        texts == ["['/proc/child/environ', '/tmp/planted'] True\n"],
+        "{texts:?}"
+    );
     Ok(())
 }
 

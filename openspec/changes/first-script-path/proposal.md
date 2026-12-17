@@ -10,13 +10,13 @@ The idea is worth something only if one full circle works: the agent sends a scr
   3. run a script.
 - A script runs in a fresh microVM with no network, which is deleted afterwards. The only way out is the channel to the host that `sandbox-probes` chose.
 - A Python SDK inside the VM: `sdk.github.search_issues(...)`. The signatures the agent reads are generated from the source's tool descriptions (JSON Schema); the SDK file itself is fixed and finds a function when it is called. Each call goes to the host, which makes the real MCP call.
-- One source: a GitHub MCP server over stdio, named in a settings file. The key is given to the source by the host and never enters the VM.
+- One kind of source: a local MCP server over stdio, GitHub's first, named in a settings file. The key is given to the source by the host and never enters the VM.
 - Success returns one result: what the script printed to standard output. A failure returns the error text with the script line, so the model can fix the script and send it again. A failed script is never reported as successful.
 - A script timeout that the settings can change; no hard 10-second limit. A script that hangs is stopped and its VM deleted.
 - A `setup` command downloads the pinned VM runtime (`msb` and `libkrunfw` of microsandbox), checks its hash and fetches the Python image. The program itself needs no special signature: `msb` starts the VM and is already signed.
 
 Current stage: PoC. Target stage: Prototype.
-Scope: one agent connection, one VM per script, Python, one stdio source, errors and timeout.
+Scope: one agent connection, one VM per script, Python, local stdio sources, errors and timeout.
 Acceptance bar: from Claude Code, one Python script calls a GitHub tool in a loop, filters the answers and returns one short result; a script with an error comes back as a failure with a usable message; a script that tries the network fails; a search of the VM's files, environment and process list finds no key; after 50 runs, failures and timeouts included, no VM is left running.
 Out of scope: access rules, safe key storage and the call log (`call-control`); project files (`project-folder-access`); TypeScript, Bash and waiting VMs (`sdk-languages-and-vm-pool`); HTTP sources (`remote-sources`).
 Interface: CLI/TUI (the `serve` and `setup` commands and their messages) and the three MCP actions the agent sees.

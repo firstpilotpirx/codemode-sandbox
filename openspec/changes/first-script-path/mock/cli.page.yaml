@@ -130,7 +130,10 @@ blocks:
 
           FAILURE, a source refused a call
           The script failed (exit code 1).
+          Traceback (most recent call last):
             File "script.py", line 2, in <module>
+              sdk.github.search_issues(query="")
+              ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
           ToolError: github.search_issues: Validation Failed: query is empty
 
           FAILURE, time limit

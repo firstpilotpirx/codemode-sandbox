@@ -116,7 +116,8 @@ tests and for users with a long home path; the program refuses a folder whose so
 3. Write `ready.toml` with the hash and the digest, last.
 
 Colors come from `owo-colors`, the matrix's library. While a step works, its line is rewritten with the amount fetched,
-by a carriage return; no spinner library.
+by a carriage return; no spinner library. No colors when the output is no terminal, with `NO_COLOR` or with `TERM=dumb`;
+`FORCE_COLOR` switches them on, whatever the others say.
 
 Address, hash and digest are in `runtime.toml`, compiled into the program. `ready.toml` with the same values means
 prepared: `setup` then fetches nothing, and `run_script` needs it to start. With a wrong hash nothing is unpacked.
@@ -139,7 +140,8 @@ The runner compiles the agent's code under the name `script.py` and runs it with
 So the line numbers are the agent's own, and a forgotten import costs nothing; `from sdk import sdk` works too.
 
 - `sdk.github.search_issues(query="…")`: names are resolved when called, keyword arguments only. A parameter whose name
-  Python cannot write is passed as `**{"page-size": 5}`, and `describe_functions` prints that form.
+  Python cannot write is passed as `**{"page-size": 5}`, and `describe_functions` prints that form. A source or a function whose name Python cannot
+  write, such as `import`, is shown as `getattr(sdk.github, "import")(…)`.
 - `ToolError` has `function`, `kind` and the source's message.
 - The runner removes its own frames from a traceback.
 - The two files are fixed. Only what the agent reads, the signatures, is generated from the source's schemas. AGENTS.md
@@ -157,6 +159,11 @@ The entries of the design notes, read with `toml_edit` (its errors carry the pla
 `deny_unknown_fields`, at the start and again at each action. `serve` stops on a mistake at its start; later a mistake
 fails only the action. A changed source is restarted, a removed one is ended. `env` refuses a name that contains `TOKEN`,
 `KEY`, `SECRET` or `PASSWORD`; an error never repeats a value.
+
+Also refused: two sources with one name; a source name that Python cannot write (it starts with a letter or `_` and
+holds only letters, digits and `_`, all ASCII), because a script writes it after `sdk.`; a limit of 0, in the settings and in the
+agent's request; `timeout_seconds` above `max_timeout_seconds`. When the settings name only a maximum below 120 seconds,
+the usual limit becomes that maximum.
 
 ### D13. Source processes
 
@@ -224,7 +231,7 @@ real one: echo, slow answer, error, huge answer, self-referring schema, sudden e
 | `script-running` | Two scripts at the same time | component and E2E |
 | `script-running` | The agent disconnects in the middle of a script | E2E |
 | `script-running` | The program was killed before | component and E2E |
-| `script-running` | The first preparation | E2E |
+| `script-running` | The first preparation | slice (the texts of `setup`) and E2E |
 | `script-running` | A fetched file is not the known one | component |
 | `script-running` | Preparing again | component |
 | `script-running` | A script before the preparation | E2E |

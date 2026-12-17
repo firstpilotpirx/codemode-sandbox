@@ -1,4 +1,4 @@
-use super::{FunctionSearchDomainService, MAX_MATCHES};
+use super::FunctionSearchDomainService;
 use crate::core::domain::function_value_object::FunctionValueObject;
 use crate::lib_test::function;
 
@@ -59,7 +59,7 @@ fn at_most_twenty_are_found() {
     let functions: Vec<_> = (0..30)
         .map(|number| function(&format!("issue_{number}"), ""))
         .collect();
-    assert_eq!(found(&functions, "issue").len(), MAX_MATCHES);
+    assert_eq!(found(&functions, "issue").len(), 20);
 }
 
 #[test]

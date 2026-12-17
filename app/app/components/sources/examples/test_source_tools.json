@@ -164,9 +164,18 @@
       "properties": {
         "node": {
           "$ref": "#/$defs/node"
+        },
+        "paths": {
+          "$ref": "#/$defs/paths"
         }
       },
       "$defs": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paths"
+          }
+        },
         "node": {
           "type": "object",
           "properties": {

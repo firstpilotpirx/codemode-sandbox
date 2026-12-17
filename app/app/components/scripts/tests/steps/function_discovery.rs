@@ -120,8 +120,10 @@ fn closest_names(world: &mut ScriptsWorld) -> anyhow::Result<()> {
 #[then("the function is described, with the difficult part shown as any value")]
 fn difficult_part_is_any(world: &mut ScriptsWorld) -> anyhow::Result<()> {
     let text = &world.success()?[0];
-    ensure!(text.starts_with("sdk.github.tree(node: "), "{text}");
-    ensure!(text.contains("Any"), "{text}");
+    ensure!(
+        text.starts_with("sdk.github.tree(node: dict[str, Any] = ..., paths: list[Any] = ...)"),
+        "{text}"
+    );
     ensure!(
         text.contains("as the source writes it: {"),
         "the original text is missing: {text}"

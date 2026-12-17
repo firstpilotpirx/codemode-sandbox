@@ -9,6 +9,14 @@ const RESULT_LIMIT: usize = 65_536;
 const LONG_RESULT: usize = 5_242_880;
 const ONE_HOUR: u64 = 3600;
 
+/// A text whose parts all differ, so that its beginning is no other part of it.
+fn long_result() -> String {
+    let lines: Vec<String> = (0..LONG_RESULT / 8)
+        .map(|number| format!("{number:07}\n"))
+        .collect();
+    lines.concat()
+}
+
 #[given("a script that ends well and prints nothing")]
 async fn silent_script(world: &mut ScriptsWorld) -> anyhow::Result<()> {
     world.start("").await
@@ -18,7 +26,7 @@ async fn silent_script(world: &mut ScriptsWorld) -> anyhow::Result<()> {
 async fn long_script(world: &mut ScriptsWorld) -> anyhow::Result<()> {
     world.start("").await?;
     world.set_script(FakeScript {
-        prints: "x".repeat(LONG_RESULT),
+        prints: long_result(),
         ..FakeScript::default()
     });
     Ok(())
@@ -81,8 +89,12 @@ fn says_nothing_printed(world: &mut ScriptsWorld) -> anyhow::Result<()> {
 
 #[then("the agent gets the beginning of the result up to the limit")]
 fn beginning_is_kept(world: &mut ScriptsWorld) -> anyhow::Result<()> {
-    let length = world.success()?[0].len();
-    ensure!(length == RESULT_LIMIT, "{length} bytes");
+    let kept = &world.success()?[0];
+    ensure!(kept.len() == RESULT_LIMIT, "{} bytes", kept.len());
+    ensure!(
+        long_result().starts_with(kept.as_str()),
+        "not the beginning"
+    );
     Ok(())
 }
 

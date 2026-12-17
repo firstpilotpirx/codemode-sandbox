@@ -1,4 +1,6 @@
-use super::{ERROR_TAIL_BYTES, ErrorTailValueObject};
+use super::ErrorTailValueObject;
+
+const ERROR_TAIL_BYTES: usize = 8192;
 
 #[test]
 fn a_short_error_is_whole() {
