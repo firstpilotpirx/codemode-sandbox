@@ -10,17 +10,17 @@ use serde_json::Value;
 
 use super::{
     source_process::{SourcePipes, SourceProcess},
-    tool_mapper::tool_from,
+    tool_pages::ToolPages,
 };
 use crate::core::domain::{
     function_catalog_value_object::FunctionCatalogValueObject,
+    source_name_value_object::SourceNameValueObject,
     source_settings_value_object::SourceSettingsValueObject,
     source_unavailable_error::SourceUnavailableError, tool_value_object::ToolValueObject,
 };
 
 /// An answer of 16 MiB may come twice, as text and in structured form, with signs escaped.
 const LONGEST_LINE: usize = 64 * 1024 * 1024;
-const MOST_PAGES: usize = 64;
 const TIME_TO_CLOSE: Duration = Duration::from_secs(1);
 
 /// A source that runs and has told its functions.
@@ -42,23 +42,22 @@ impl SourceConnection {
         settings: &SourceSettingsValueObject,
         host: &BTreeMap<String, String>,
     ) -> Result<Self, SourceUnavailableError> {
-        let (mut process, pipes) = SourceProcess::start(settings, host)?;
+        let (process, pipes) = SourceProcess::start(settings, host)?;
+        Self::of_process(process, pipes, &settings.name).await
+    }
+
+    async fn of_process(
+        process: SourceProcess,
+        pipes: SourcePipes,
+        source: &SourceNameValueObject,
+    ) -> Result<Self, SourceUnavailableError> {
         match meet(pipes).await {
-            Ok((service, tools)) => {
-                let catalog = FunctionCatalogValueObject::of_tools(&settings.name, tools);
-                Ok(Self {
-                    process,
-                    service,
-                    catalog: Arc::new(catalog),
-                })
-            }
-            Err(reason) => {
-                let ended = process.end_status().await;
-                let reason =
-                    ended.map_or(reason, |status| format!("it ended at its start ({status})"));
-                process.end().await;
-                Err(SourceUnavailableError(reason))
-            }
+            Ok((service, tools)) => Ok(Self {
+                process,
+                service,
+                catalog: Arc::new(FunctionCatalogValueObject::of_tools(source, tools)),
+            }),
+            Err(reason) => Err(failed_start(process, reason).await),
         }
     }
 
@@ -80,48 +79,55 @@ impl SourceConnection {
     }
 }
 
+/// Ends a process that did not become a source; one that ended by itself says why better than `reason`.
+async fn failed_start(mut process: SourceProcess, reason: String) -> SourceUnavailableError {
+    let ended = process.end_status().await;
+    process.end().await;
+    let reason = ended.map_or(reason, |status| format!("it ended at its start ({status})"));
+    SourceUnavailableError(reason)
+}
+
 async fn meet(
     pipes: SourcePipes,
 ) -> Result<(RunningService<RoleClient, ()>, Vec<ToolValueObject>), String> {
-    let transport =
-        AsyncRwTransport::new_client(pipes.output, pipes.input).with_max_line_length(LONGEST_LINE);
-    let service = ()
-        .serve(transport)
-        .await
-        .map_err(|error| format!("it does not answer as an MCP server: {error}"))?;
+    let service = service_over(pipes).await?;
     let tools = tools_of(service.peer()).await?;
     Ok((service, tools))
 }
 
-/// Reads the list entry by entry, so a tool in a form the library does not know hides no other.
+async fn service_over(pipes: SourcePipes) -> Result<RunningService<RoleClient, ()>, String> {
+    let transport =
+        AsyncRwTransport::new_client(pipes.output, pipes.input).with_max_line_length(LONGEST_LINE);
+    ().serve(transport)
+        .await
+        .map_err(|error| format!("it does not answer as an MCP server: {error}"))
+}
+
 async fn tools_of(peer: &Peer<RoleClient>) -> Result<Vec<ToolValueObject>, String> {
-    let mut tools = Vec::new();
-    let mut cursor = None;
-    for _ in 0..MOST_PAGES {
-        let params = PaginatedRequestParams::default().with_cursor(cursor);
-        let request = ClientRequest::ListToolsRequest(ListToolsRequest::with_param(params));
-        let page = peer
-            .send_request(request)
-            .await
-            .map_err(|error| format!("it did not tell its functions: {error}"))?;
-        let page = list_of(page)?;
-        tools.extend(
-            page["tools"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter_map(tool_from),
-        );
-        cursor = page["nextCursor"].as_str().map(str::to_owned);
-        if cursor.is_none() {
-            return Ok(tools);
-        }
+    let mut pages = ToolPages::default();
+    while pages.goes_on() {
+        pages.add(&page_after(peer, pages.cursor()).await?);
     }
-    Err("its list of functions does not end".to_owned())
+    pages.into_tools()
+}
+
+async fn page_after(peer: &Peer<RoleClient>, cursor: Option<String>) -> Result<Value, String> {
+    let params = PaginatedRequestParams::default().with_cursor(cursor);
+    let request = ClientRequest::ListToolsRequest(ListToolsRequest::with_param(params));
+    let page = peer
+        .send_request(request)
+        .await
+        .map_err(|error| format!("it did not tell its functions: {error}"))?;
+    list_of(page)
 }
 
 fn list_of(page: ServerResult) -> Result<Value, String> {
-    let page = serde_json::to_value(page).map_err(|error| error.to_string())?;
+    serde_json::to_value(page)
+        .map_err(|error| error.to_string())
+        .and_then(with_tools)
+}
+
+fn with_tools(page: Value) -> Result<Value, String> {
     if page["tools"].is_array() {
         Ok(page)
     } else {

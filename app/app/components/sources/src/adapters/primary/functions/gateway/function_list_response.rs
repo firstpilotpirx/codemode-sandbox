@@ -42,22 +42,33 @@ pub struct UnavailableSourceResponse {
 impl FunctionListResponse {
     pub(crate) fn from_sources(sources: Vec<SourceFunctionsValueObject>) -> Self {
         let mut list = Self::default();
-        for SourceFunctionsValueObject { source, functions } in sources {
-            match functions {
-                Ok(functions) => {
-                    let functions = functions
-                        .into_iter()
-                        .map(|function| FunctionResponse::of_source(&source, function));
-                    list.functions.extend(functions);
-                    list.connected.push(source.to_string());
-                }
-                Err(reason) => list.unavailable.push(UnavailableSourceResponse {
-                    source: source.to_string(),
-                    reason: reason.to_string(),
-                }),
-            }
+        for source in sources {
+            list.add(source);
         }
         list
+    }
+
+    fn add(&mut self, told: SourceFunctionsValueObject) {
+        let source = told.source;
+        match told.functions {
+            Ok(functions) => self.add_connected(&source, functions),
+            Err(reason) => self.unavailable.push(UnavailableSourceResponse {
+                source: source.to_string(),
+                reason: reason.to_string(),
+            }),
+        }
+    }
+
+    fn add_connected(
+        &mut self,
+        source: &SourceNameValueObject,
+        functions: Vec<FunctionValueObject>,
+    ) {
+        let functions = functions
+            .into_iter()
+            .map(|function| FunctionResponse::of_source(source, function));
+        self.functions.extend(functions);
+        self.connected.push(source.to_string());
     }
 }
 

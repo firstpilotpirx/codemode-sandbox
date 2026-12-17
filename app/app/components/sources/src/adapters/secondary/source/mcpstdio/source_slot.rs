@@ -34,20 +34,33 @@ impl SourceSlot {
         host: &BTreeMap<String, String>,
     ) -> Result<LiveSource, SourceUnavailableError> {
         let mut connection = self.connection.lock().await;
-        if let Some(running) = connection.as_mut()
-            && running.is_alive()
-        {
-            return Ok(running.live());
+        if let Some(live) = live_in(&mut connection) {
+            return Ok(live);
         }
+        self.start_in(&mut connection, host).await
+    }
+
+    async fn start_in(
+        &self,
+        connection: &mut Option<SourceConnection>,
+        host: &BTreeMap<String, String>,
+    ) -> Result<LiveSource, SourceUnavailableError> {
         if let Some(dead) = connection.take() {
             dead.end().await;
         }
-        let started = tokio::select! {
+        let started = self.start(host).await?;
+        Ok(connection.insert(started).live())
+    }
+
+    async fn start(
+        &self,
+        host: &BTreeMap<String, String>,
+    ) -> Result<SourceConnection, SourceUnavailableError> {
+        tokio::select! {
             biased;
             () = self.retirement() => Err(SourceUnavailableError("the program ends it".to_owned())),
             started = SourceConnection::start(&self.settings, host) => started,
-        }?;
-        Ok(connection.insert(started).live())
+        }
     }
 
     /// Ends the source and starts it never again.
@@ -66,6 +79,11 @@ impl SourceSlot {
             .await
             .ok();
     }
+}
+
+fn live_in(connection: &mut Option<SourceConnection>) -> Option<LiveSource> {
+    let running = connection.as_mut()?;
+    running.is_alive().then(|| running.live())
 }
 
 #[cfg(test)]

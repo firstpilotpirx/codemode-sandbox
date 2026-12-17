@@ -1,6 +1,6 @@
 use std::ops::Range;
 
-use toml_edit::{Document, Item, TableLike};
+use toml_edit::{Document, Item, Key, TableLike};
 
 /// Finds the line of an entry of the settings file.
 pub(super) struct SettingsLocation<'text> {
@@ -27,29 +27,28 @@ impl<'text> SettingsLocation<'text> {
 
     /// The line of one variable in the source's `env`.
     pub(super) fn of_variable(&self, index: usize, variable: &str) -> Option<usize> {
-        let environment = self.source(index)?.get("env")?.as_table_like()?;
+        let environment = self.environment(index)?;
         self.line_of_key(environment, variable)
             .or_else(|| self.of_source(index, "env"))
     }
 
+    fn environment(&self, index: usize) -> Option<&dyn TableLike> {
+        self.source(index)?.get("env")?.as_table_like()
+    }
+
     fn source(&self, index: usize) -> Option<&dyn TableLike> {
-        let sources = self.document.get("sources")?;
-        if let Some(tables) = sources.as_array_of_tables() {
-            return tables.get(index).map(|table| {
-                let table: &dyn TableLike = table;
-                table
-            });
-        }
-        let table = sources.as_array()?.get(index)?.as_inline_table()?;
-        Some(table)
+        self.document.get("sources")?.get(index)?.as_table_like()
     }
 
     fn line_of_key(&self, table: &dyn TableLike, key: &str) -> Option<usize> {
         let (key, value) = table.get_key_value(key)?;
-        key.span()
-            .or_else(|| Item::span(value))
-            .map(|span| line_of(self.text, &span))
+        let place = place_of(key, value)?;
+        Some(line_of(self.text, &place))
     }
+}
+
+fn place_of(key: &Key, value: &Item) -> Option<Range<usize>> {
+    key.span().or_else(|| value.span())
 }
 
 /// The line a place in the text is on, counted from 1.

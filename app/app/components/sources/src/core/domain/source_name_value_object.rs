@@ -19,19 +19,20 @@ impl TryFrom<String> for SourceNameValueObject {
     type Error = InvalidSourceNameError;
 
     fn try_from(name: String) -> Result<Self, Self::Error> {
-        let starts_well = name
-            .chars()
-            .next()
-            .is_some_and(|first| first == '_' || first.is_ascii_alphabetic());
-        let only_known = name
-            .chars()
-            .all(|character| character == '_' || character.is_ascii_alphanumeric());
-        if starts_well && only_known {
+        if name.starts_with(may_start) && name.chars().all(may_follow) {
             Ok(Self(name))
         } else {
             Err(InvalidSourceNameError)
         }
     }
+}
+
+fn may_start(character: char) -> bool {
+    character == '_' || character.is_ascii_alphabetic()
+}
+
+fn may_follow(character: char) -> bool {
+    character == '_' || character.is_ascii_alphanumeric()
 }
 
 impl fmt::Display for SourceNameValueObject {

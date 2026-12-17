@@ -36,25 +36,13 @@ impl SourceProcess {
         settings: &SourceSettingsValueObject,
         host: &BTreeMap<String, String>,
     ) -> Result<(Self, SourcePipes), SourceUnavailableError> {
-        let mut child = Command::new(&settings.program)
-            .args(&settings.arguments)
-            .env_clear()
-            .envs(variables_for(settings, host)?)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .process_group(0)
-            .kill_on_drop(true)
-            .spawn()
-            .map_err(|error| start_failure(&settings.program, &error))?;
-        let pipes = child.stdout.take().zip(child.stdin.take());
-        let group = child.id().and_then(|id| i32::try_from(id).ok());
+        let mut child = spawn(settings, host)?;
+        let pipes = pipes_of(&mut child);
         let process = Self {
+            group: group_of(&child),
             child,
-            group: group.map(Pid::from_raw),
         };
-        let (output, input) =
-            pipes.ok_or_else(|| SourceUnavailableError("it has no input or output".to_owned()))?;
-        Ok((process, SourcePipes { output, input }))
+        pipes.map(|pipes| (process, pipes))
     }
 
     pub(super) fn has_ended(&mut self) -> bool {
@@ -92,6 +80,34 @@ impl Drop for SourceProcess {
     }
 }
 
+fn spawn(
+    settings: &SourceSettingsValueObject,
+    host: &BTreeMap<String, String>,
+) -> Result<Child, SourceUnavailableError> {
+    Command::new(&settings.program)
+        .args(&settings.arguments)
+        .env_clear()
+        .envs(variables_for(settings, host)?)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .process_group(0)
+        .kill_on_drop(true)
+        .spawn()
+        .map_err(|error| start_failure(&settings.program, &error))
+}
+
+fn pipes_of(child: &mut Child) -> Result<SourcePipes, SourceUnavailableError> {
+    let pipes = child.stdout.take().zip(child.stdin.take());
+    pipes
+        .map(|(output, input)| SourcePipes { output, input })
+        .ok_or_else(|| SourceUnavailableError("it has no input or output".to_owned()))
+}
+
+fn group_of(child: &Child) -> Option<Pid> {
+    let id = child.id()?;
+    i32::try_from(id).ok().map(Pid::from_raw)
+}
+
 fn start_failure(program: &str, error: &io::Error) -> SourceUnavailableError {
     let reason = if error.kind() == io::ErrorKind::NotFound {
         format!("command not found: {program}")
@@ -101,26 +117,37 @@ fn start_failure(program: &str, error: &io::Error) -> SourceUnavailableError {
     SourceUnavailableError(reason)
 }
 
-/// A missing variable is named by the entry it is for: the other side of `env_from` may hold a key
-/// that a user put there by mistake.
 fn variables_for(
     settings: &SourceSettingsValueObject,
     host: &BTreeMap<String, String>,
 ) -> Result<BTreeMap<String, String>, SourceUnavailableError> {
-    let mut variables: BTreeMap<String, String> = GIVEN_TO_EVERY_SOURCE
+    let mut variables = common_variables(host);
+    variables.extend(settings.environment.clone());
+    for (name, host_name) in &settings.environment_from {
+        variables.insert(name.clone(), chosen_variable(host, name, host_name)?);
+    }
+    Ok(variables)
+}
+
+fn common_variables(host: &BTreeMap<String, String>) -> BTreeMap<String, String> {
+    GIVEN_TO_EVERY_SOURCE
         .iter()
         .filter_map(|name| host.get_key_value(*name))
         .map(|(name, value)| (name.clone(), value.clone()))
-        .collect();
-    variables.extend(settings.environment.clone());
-    for (name, host_name) in &settings.environment_from {
-        let value = host.get(host_name).ok_or_else(|| {
-            let reason = format!("the variable that `env_from` names for `{name}` is not set");
-            SourceUnavailableError(reason)
-        })?;
-        variables.insert(name.clone(), value.clone());
-    }
-    Ok(variables)
+        .collect()
+}
+
+/// A missing variable is named by the entry it is for: the other side of `env_from` may hold a key
+/// that a user put there by mistake.
+fn chosen_variable(
+    host: &BTreeMap<String, String>,
+    name: &str,
+    host_name: &str,
+) -> Result<String, SourceUnavailableError> {
+    host.get(host_name).cloned().ok_or_else(|| {
+        let reason = format!("the variable that `env_from` names for `{name}` is not set");
+        SourceUnavailableError(reason)
+    })
 }
 
 #[cfg(test)]

@@ -1,9 +1,12 @@
 use std::{collections::BTreeMap, sync::Arc};
 
 use async_trait::async_trait;
-use rmcp::{ServiceError, model::CallToolRequestParams};
+use rmcp::{
+    ServiceError,
+    model::{CallToolRequestParams, CallToolResult},
+};
 use serde_json::{Map, Value};
-use tokio::{sync::Mutex, time::timeout};
+use tokio::{sync::Mutex, task::JoinHandle, time::timeout};
 
 use super::{answer_mapper::answer_from, source_connection::LiveSource, source_slot::SourceSlot};
 use crate::core::{
@@ -12,7 +15,7 @@ use crate::core::{
         function_call_error::FunctionCallError,
         function_call_error_kind_enum::FunctionCallErrorKindEnum as Kind,
         function_call_value_object::FunctionCallValueObject,
-        json_text_value_object::JsonTextValueObject,
+        function_value_object::FunctionValueObject, json_text_value_object::JsonTextValueObject,
         source_functions_value_object::SourceFunctionsValueObject,
         source_name_value_object::SourceNameValueObject,
         source_settings_value_object::SourceSettingsValueObject,
@@ -36,6 +39,9 @@ struct Slots {
 
 /// Why a call failed, before the function's name is added.
 type Failure = (Kind, String);
+
+type ToldFunctions = Result<Vec<FunctionValueObject>, SourceUnavailableError>;
+type AskedFunctions = JoinHandle<ToldFunctions>;
 
 impl McpStdioSourceClient {
     pub(crate) fn new(environment: BTreeMap<String, String>) -> Self {
@@ -65,32 +71,43 @@ impl McpStdioSourceClient {
         source: &SourceSettingsValueObject,
         call: &FunctionCallValueObject,
     ) -> Result<JsonTextValueObject, Failure> {
-        let arguments: Map<String, Value> =
-            serde_json::from_str(call.arguments.as_str()).map_err(|_| {
-                (
-                    Kind::InvalidArguments,
-                    "the arguments are not a JSON object".to_owned(),
-                )
-            })?;
-        let unavailable = |reason: SourceUnavailableError| {
-            (
-                Kind::SourceUnavailable,
-                format!("source \"{}\" did not start: {reason}", source.name),
-            )
-        };
-        let slot = self.slot(source).await.map_err(unavailable)?;
-        let answer = async {
-            let live = slot.live(&self.environment).await.map_err(unavailable)?;
-            ask(live, source, call, arguments).await
-        };
+        let arguments = arguments_of(call)?;
+        let slot = self.slot_for_call(source).await?;
+        self.answer_in_time(&slot, call, arguments).await
+    }
+
+    async fn slot_for_call(
+        &self,
+        source: &SourceSettingsValueObject,
+    ) -> Result<Arc<SourceSlot>, Failure> {
+        self.slot(source)
+            .await
+            .map_err(|reason| unavailable(&source.name, &reason))
+    }
+
+    async fn answer_in_time(
+        &self,
+        slot: &SourceSlot,
+        call: &FunctionCallValueObject,
+        arguments: Map<String, Value>,
+    ) -> Result<JsonTextValueObject, Failure> {
+        let answer = ask_source(slot, &self.environment, call, arguments);
         timeout(call.waiting_time.duration(), answer)
             .await
             .unwrap_or_else(|_| {
-                let name = &source.name;
+                let name = &slot.settings().name;
                 let waited = call.waiting_time;
                 let message = format!("source \"{name}\" did not answer within {waited}");
                 Err((Kind::SourceTimeout, message))
             })
+    }
+
+    /// Asks one source in the background, so that all are asked at once.
+    async fn start_asking(&self, source: &SourceSettingsValueObject) -> AskedFunctions {
+        let slot = self.slot(source).await;
+        let environment = self.environment.clone();
+        let waiting_time = WaitingTimeValueObject::for_start(source.call_timeout);
+        tokio::spawn(async move { functions_of(&*slot?, &environment, waiting_time).await })
     }
 }
 
@@ -114,27 +131,11 @@ impl SourceService for McpStdioSourceClient {
     ) -> Vec<SourceFunctionsValueObject> {
         let mut asked = Vec::with_capacity(sources.len());
         for source in sources {
-            let slot = self.slot(source).await;
-            let environment = self.environment.clone();
-            let waiting_time = WaitingTimeValueObject::for_start(source.call_timeout);
-            let functions = tokio::spawn(async move {
-                let slot = slot?;
-                let live = timeout(waiting_time.duration(), slot.live(&environment))
-                    .await
-                    .unwrap_or_else(|_| {
-                        let reason = format!("it did not answer within {waiting_time}");
-                        Err(SourceUnavailableError(reason))
-                    })?;
-                Ok(live.catalog.functions().to_vec())
-            });
-            asked.push((source.name.clone(), functions));
+            asked.push((source.name.clone(), self.start_asking(source).await));
         }
         let mut told = Vec::with_capacity(asked.len());
         for (source, functions) in asked {
-            let functions = functions
-                .await
-                .unwrap_or_else(|error| Err(SourceUnavailableError(error.to_string())));
-            told.push(SourceFunctionsValueObject { source, functions });
+            told.push(told_by(source, functions).await);
         }
         told
     }
@@ -162,25 +163,95 @@ impl SourceService for McpStdioSourceClient {
     }
 }
 
-/// Sends the call once. A source that dies now may have done the work, so it is not asked again.
-async fn ask(
-    live: LiveSource,
-    source: &SourceSettingsValueObject,
+fn arguments_of(call: &FunctionCallValueObject) -> Result<Map<String, Value>, Failure> {
+    serde_json::from_str(call.arguments.as_str()).map_err(|_| {
+        (
+            Kind::InvalidArguments,
+            "the arguments are not a JSON object".to_owned(),
+        )
+    })
+}
+
+fn unavailable(source: &SourceNameValueObject, reason: &SourceUnavailableError) -> Failure {
+    (
+        Kind::SourceUnavailable,
+        format!("source \"{source}\" did not start: {reason}"),
+    )
+}
+
+async fn functions_of(
+    slot: &SourceSlot,
+    environment: &BTreeMap<String, String>,
+    waiting_time: WaitingTimeValueObject,
+) -> ToldFunctions {
+    let live = timeout(waiting_time.duration(), slot.live(environment))
+        .await
+        .unwrap_or_else(|_| {
+            let reason = format!("it did not answer within {waiting_time}");
+            Err(SourceUnavailableError(reason))
+        })?;
+    Ok(live.catalog.functions().to_vec())
+}
+
+async fn told_by(
+    source: SourceNameValueObject,
+    functions: AskedFunctions,
+) -> SourceFunctionsValueObject {
+    let functions = functions
+        .await
+        .unwrap_or_else(|error| Err(SourceUnavailableError(error.to_string())));
+    SourceFunctionsValueObject { source, functions }
+}
+
+async fn ask_source(
+    slot: &SourceSlot,
+    environment: &BTreeMap<String, String>,
     call: &FunctionCallValueObject,
     arguments: Map<String, Value>,
 ) -> Result<JsonTextValueObject, Failure> {
-    let name = &source.name;
+    let name = &slot.settings().name;
+    let live = slot
+        .live(environment)
+        .await
+        .map_err(|reason| unavailable(name, &reason))?;
+    ask(live, name, call, arguments).await
+}
+
+/// Sends the call once. A source that dies now may have done the work, so it is not asked again.
+async fn ask(
+    live: LiveSource,
+    source: &SourceNameValueObject,
+    call: &FunctionCallValueObject,
+    arguments: Map<String, Value>,
+) -> Result<JsonTextValueObject, Failure> {
+    let tool = tool_name(&live, source, call)?;
+    let request = CallToolRequestParams::new(tool).with_arguments(arguments);
+    let result = live.peer.call_tool(request).await;
+    answer_or_failure(source, result)
+}
+
+fn tool_name(
+    live: &LiveSource,
+    source: &SourceNameValueObject,
+    call: &FunctionCallValueObject,
+) -> Result<String, Failure> {
     let function = live.catalog.find(&call.id).ok_or_else(|| {
-        let message = format!("source \"{name}\" has no such function");
+        let message = format!("source \"{source}\" has no such function");
         (Kind::UnknownFunction, message)
     })?;
-    let request = CallToolRequestParams::new(function.tool.name.clone()).with_arguments(arguments);
-    let result = live
-        .peer
-        .call_tool(request)
-        .await
-        .map_err(|error| failure(name, error))?;
-    answer_from(result).map_err(|message| (Kind::SourceError, message))
+    Ok(function.tool.name.clone())
+}
+
+fn answer_or_failure(
+    source: &SourceNameValueObject,
+    result: Result<CallToolResult, ServiceError>,
+) -> Result<JsonTextValueObject, Failure> {
+    let result = result.map_err(|error| failure(source, error))?;
+    answer_from(result).map_err(refused)
+}
+
+fn refused(message: String) -> Failure {
+    (Kind::SourceError, message)
 }
 
 fn failure(source: &SourceNameValueObject, error: ServiceError) -> Failure {

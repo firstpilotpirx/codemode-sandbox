@@ -6,6 +6,8 @@ use crate::core::domain::{
     function_call_error_kind_enum::FunctionCallErrorKindEnum,
     function_call_value_object::FunctionCallValueObject,
     function_id_value_object::FunctionIdValueObject, json_text_value_object::JsonTextValueObject,
+    settings_value_object::SettingsValueObject,
+    source_settings_value_object::SourceSettingsValueObject,
     waiting_time_value_object::WaitingTimeValueObject,
 };
 
@@ -29,24 +31,9 @@ impl CallFunctionUseCase {
         arguments: JsonTextValueObject,
         time_left: Duration,
     ) -> Result<JsonTextValueObject, FunctionCallError> {
-        let failed = |kind, message| FunctionCallError {
-            kind,
-            function: id.to_string(),
-            message,
-        };
-        let settings =
-            self.settings.read().await.map_err(|mistake| {
-                failed(FunctionCallErrorKindEnum::Settings, mistake.to_string())
-            })?;
+        let settings = self.settings_for(&id).await?;
         self.sources.keep_only(&settings.sources).await;
-        let source = settings
-            .sources
-            .iter()
-            .find(|source| id.source() == Some(source.name.as_str()))
-            .ok_or_else(|| {
-                let message = "no connected source has this function".to_owned();
-                failed(FunctionCallErrorKindEnum::UnknownFunction, message)
-            })?;
+        let source = source_of(&settings.sources, &id)?;
         let waiting_time = WaitingTimeValueObject::for_call(source.call_timeout, time_left);
         let call = FunctionCallValueObject {
             id,
@@ -55,6 +42,34 @@ impl CallFunctionUseCase {
         };
         self.sources.call(source, call).await
     }
+
+    async fn settings_for(
+        &self,
+        id: &FunctionIdValueObject,
+    ) -> Result<SettingsValueObject, FunctionCallError> {
+        self.settings
+            .read()
+            .await
+            .map_err(|mistake| FunctionCallError {
+                kind: FunctionCallErrorKindEnum::Settings,
+                function: id.to_string(),
+                message: mistake.to_string(),
+            })
+    }
+}
+
+fn source_of<'settings>(
+    sources: &'settings [SourceSettingsValueObject],
+    id: &FunctionIdValueObject,
+) -> Result<&'settings SourceSettingsValueObject, FunctionCallError> {
+    sources
+        .iter()
+        .find(|source| id.source() == Some(source.name.as_str()))
+        .ok_or_else(|| FunctionCallError {
+            kind: FunctionCallErrorKindEnum::UnknownFunction,
+            function: id.to_string(),
+            message: "no connected source has this function".to_owned(),
+        })
 }
 
 #[cfg(test)]

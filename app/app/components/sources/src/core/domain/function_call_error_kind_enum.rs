@@ -16,17 +16,22 @@ pub enum FunctionCallErrorKindEnum {
 }
 
 impl FunctionCallErrorKindEnum {
+    const NAMES: [(Self, &'static str); 6] = [
+        (Self::Settings, "settings"),
+        (Self::UnknownFunction, "unknown_function"),
+        (Self::InvalidArguments, "invalid_arguments"),
+        (Self::SourceUnavailable, "source_unavailable"),
+        (Self::SourceTimeout, "source_timeout"),
+        (Self::SourceError, "source_error"),
+    ];
+
     /// The name a script sees.
     #[must_use]
     pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Settings => "settings",
-            Self::UnknownFunction => "unknown_function",
-            Self::InvalidArguments => "invalid_arguments",
-            Self::SourceUnavailable => "source_unavailable",
-            Self::SourceTimeout => "source_timeout",
-            Self::SourceError => "source_error",
-        }
+        Self::NAMES
+            .iter()
+            .find(|(kind, _)| *kind == self)
+            .map_or("", |(_, name)| name)
     }
 }
 

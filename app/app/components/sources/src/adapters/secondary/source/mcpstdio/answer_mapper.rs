@@ -28,9 +28,13 @@ fn refusal_text(result: &CallToolResult) -> String {
 }
 
 fn value_of_parts(parts: &[ContentBlock]) -> Value {
+    only_text_of(parts).map_or_else(|| serde_json::json!(parts), value_of_text)
+}
+
+fn only_text_of(parts: &[ContentBlock]) -> Option<&str> {
     match parts {
-        [part] => text_of(part).map_or_else(|| serde_json::json!(parts), value_of_text),
-        _ => serde_json::json!(parts),
+        [part] => text_of(part),
+        _ => None,
     }
 }
 
@@ -38,8 +42,12 @@ fn value_of_parts(parts: &[ContentBlock]) -> Value {
 fn value_of_text(text: &str) -> Value {
     serde_json::from_str(text)
         .ok()
-        .filter(|value: &Value| value.is_object() || value.is_array())
+        .filter(is_object_or_list)
         .unwrap_or_else(|| Value::String(text.to_owned()))
+}
+
+fn is_object_or_list(value: &Value) -> bool {
+    value.is_object() || value.is_array()
 }
 
 fn text_of(part: &ContentBlock) -> Option<&str> {

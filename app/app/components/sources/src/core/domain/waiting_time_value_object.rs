@@ -27,11 +27,11 @@ impl fmt::Display for WaitingTimeValueObject {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         let seconds = self.0.as_secs();
         let tenths = self.0.subsec_millis() / MILLIS_IN_TENTH;
-        match (seconds, tenths) {
-            (1, 0) => formatter.write_str("1 second"),
-            (_, 0) => write!(formatter, "{seconds} seconds"),
-            _ => write!(formatter, "{seconds}.{tenths} seconds"),
+        if tenths > 0 {
+            return write!(formatter, "{seconds}.{tenths} seconds");
         }
+        let unit = if seconds == 1 { "second" } else { "seconds" };
+        write!(formatter, "{seconds} {unit}")
     }
 }
 

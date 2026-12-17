@@ -6,19 +6,23 @@ use crate::core::domain::{
 
 /// Reads one entry of a source's tool list. An entry without a name is no tool.
 pub(super) fn tool_from(entry: &Value) -> Option<ToolValueObject> {
-    let text = |field: &str| entry[field].as_str().map(str::to_owned);
-    let schema = |field: &str| {
-        let schema = entry.get(field).filter(|schema| schema.is_object())?;
-        Some(JsonTextValueObject::from_checked(schema.to_string()))
-    };
     Some(ToolValueObject {
-        name: text("name")?,
-        description: text("description")
-            .or_else(|| text("title"))
+        name: text_of(entry, "name")?,
+        description: text_of(entry, "description")
+            .or_else(|| text_of(entry, "title"))
             .unwrap_or_default(),
-        input_schema: schema("inputSchema"),
-        output_schema: schema("outputSchema"),
+        input_schema: schema_of(entry, "inputSchema"),
+        output_schema: schema_of(entry, "outputSchema"),
     })
+}
+
+fn text_of(entry: &Value, field: &str) -> Option<String> {
+    entry[field].as_str().map(str::to_owned)
+}
+
+fn schema_of(entry: &Value, field: &str) -> Option<JsonTextValueObject> {
+    let schema = entry.get(field).filter(|schema| schema.is_object())?;
+    Some(JsonTextValueObject::from_checked(schema.to_string()))
 }
 
 #[cfg(test)]

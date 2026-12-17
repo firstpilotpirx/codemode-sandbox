@@ -6,3 +6,4 @@ mod source_connection;
 mod source_process;
 mod source_slot;
 mod tool_mapper;
+mod tool_pages;
