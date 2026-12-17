@@ -1,0 +1,71 @@
+//! Short builders of domain values for the tests of `core/`.
+
+use super::domain::error_tail_value_object::ErrorTailValueObject;
+use super::domain::function_catalog_value_object::{
+    FunctionCatalogValueObject, UnavailableSourceValueObject,
+};
+use super::domain::function_id_value_object::FunctionIdValueObject;
+use super::domain::function_value_object::FunctionValueObject;
+use super::domain::printed_output_value_object::PrintedOutputValueObject;
+use super::domain::schema_value_object::SchemaValueObject;
+use super::domain::script_result_value_object::{ScriptEndingEnum, ScriptResultValueObject};
+
+const RESULT_BYTES: usize = 64;
+
+pub(crate) fn ended_with(ending: ScriptEndingEnum) -> ScriptResultValueObject {
+    let mut printed = PrintedOutputValueObject::new(RESULT_BYTES);
+    printed.push(b"17\n");
+    ScriptResultValueObject {
+        ending,
+        printed,
+        error_tail: ErrorTailValueObject::default(),
+    }
+}
+
+pub(crate) fn function(name: &str, description: &str) -> FunctionValueObject {
+    FunctionValueObject {
+        id: FunctionIdValueObject::new("github", name),
+        description: description.to_owned(),
+        parameters: None,
+        answer: None,
+    }
+}
+
+pub(crate) fn two_sources() -> FunctionCatalogValueObject {
+    FunctionCatalogValueObject {
+        functions: vec![
+            function("list_issues", "List issues"),
+            function("search_issues", "Search issues"),
+            FunctionValueObject {
+                id: FunctionIdValueObject::new("tracker", "search_issues"),
+                ..function("", "Search issues")
+            },
+        ],
+        connected: vec!["github".to_owned(), "tracker".to_owned()],
+        unavailable: vec![UnavailableSourceValueObject {
+            name: "jira".to_owned(),
+            reason: "command not found: jira-mcp".to_owned(),
+        }],
+    }
+}
+
+pub(crate) fn text(value: &str) -> SchemaValueObject {
+    SchemaValueObject::Text(value.to_owned())
+}
+
+pub(crate) fn list(items: Vec<SchemaValueObject>) -> SchemaValueObject {
+    SchemaValueObject::List(items)
+}
+
+pub(crate) fn object(members: Vec<(&str, SchemaValueObject)>) -> SchemaValueObject {
+    SchemaValueObject::Object(
+        members
+            .into_iter()
+            .map(|(name, value)| (name.to_owned(), value))
+            .collect(),
+    )
+}
+
+pub(crate) fn of_type(name: &str) -> SchemaValueObject {
+    object(vec![("type", text(name))])
+}

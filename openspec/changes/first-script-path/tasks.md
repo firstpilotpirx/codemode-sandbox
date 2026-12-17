@@ -46,18 +46,18 @@ Needs: 1
 Files: `app/app/components/scripts/src/core/`
 Needs: 1
 
-- [ ] 3.1 Red: unit tests for the search (words, order, at most 20) and for the closest names
-- [ ] 3.2 Green: the search and the closest names (D3)
-- [ ] 3.3 Red: unit tests for the Python signature: required and optional, `enum`, `anyOf`, `$ref` by path and to itself,
+- [x] 3.1 Red: unit tests for the search (words, order, at most 20) and for the closest names
+- [x] 3.2 Green: the search and the closest names (D3)
+- [x] 3.3 Red: unit tests for the Python signature: required and optional, `enum`, `anyOf`, `$ref` by path and to itself,
       no schema, a name Python cannot write
-- [ ] 3.4 Green: `SchemaValueObject` and the signature (D2)
-- [ ] 3.5 Red: unit tests for the result: exit code 0 only, empty, cut at a whole character, the end of the error stream
-- [ ] 3.6 Green: the result types (D4)
-- [ ] 3.7 Red: unit tests of `RunScriptUseCase`, `SearchFunctionsUseCase`, `DescribeFunctionsUseCase`,
+- [x] 3.4 Green: `SchemaValueObject` and the signature (D2)
+- [x] 3.5 Red: unit tests for the result: exit code 0 only, empty, cut at a whole character, the end of the error stream
+- [x] 3.6 Green: the result types (D4)
+- [x] 3.7 Red: unit tests of `RunScriptUseCase`, `SearchFunctionsUseCase`, `DescribeFunctionsUseCase`,
       `PrepareRuntimeUseCase` and `CleanUpSandboxesUseCase` with fakes: the order of steps, every error path, the sandbox
       destroyed after each outcome
-- [ ] 3.8 Green: the ports and the five use cases
-- [ ] 3.9 Commit the group
+- [x] 3.8 Green: the ports and the five use cases
+- [x] 3.9 Commit the group
 
 ## 4. Scripts: the agent's entry
 

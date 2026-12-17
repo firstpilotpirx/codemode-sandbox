@@ -1491,10 +1491,12 @@ name = "scripts"
 version = "0.0.0"
 dependencies = [
  "anyhow",
+ "async-trait",
  "cucumber",
  "mockall",
  "rmcp",
  "tempfile",
+ "thiserror",
  "tokio",
  "wiremock",
 ]

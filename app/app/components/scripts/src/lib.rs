@@ -2,3 +2,58 @@
 
 mod adapters;
 mod core;
+
+pub use crate::core::application::call_handler_service::CallHandlerService;
+pub use crate::core::application::channel_service::ChannelService;
+pub use crate::core::application::clean_up_sandboxes_use_case::CleanUpSandboxesUseCase;
+pub use crate::core::application::clock_service::ClockService;
+pub use crate::core::application::describe_functions_use_case::{
+    DescribeFunctionsError, DescribeFunctionsQuery, DescribeFunctionsUseCase,
+    DescribedFunctionsValueObject, MAX_DESCRIBED, UnknownFunctionValueObject,
+};
+pub use crate::core::application::functions_service::FunctionsService;
+pub use crate::core::application::port_errors::{
+    ChannelError, RuntimeFilesError, SandboxError, SettingsError,
+};
+pub use crate::core::application::preparation_progress_service::PreparationProgressService;
+pub use crate::core::application::prepare_runtime_use_case::{
+    PreparationOutcomeEnum, PrepareRuntimeError, PrepareRuntimeUseCase,
+};
+pub use crate::core::application::run_script_use_case::{
+    RunScriptCommand, RunScriptError, RunScriptUseCase,
+};
+pub use crate::core::application::runtime_service::RuntimeService;
+pub use crate::core::application::sandbox_service::SandboxService;
+pub use crate::core::application::script_value_object::ScriptValueObject;
+pub use crate::core::application::search_functions_use_case::{
+    FunctionMatchesValueObject, SearchFunctionsQuery, SearchFunctionsUseCase,
+};
+pub use crate::core::domain::closest_names_domain_service::{
+    ClosestNamesDomainService, MAX_CLOSEST,
+};
+pub use crate::core::domain::error_tail_value_object::{ERROR_TAIL_BYTES, ErrorTailValueObject};
+pub use crate::core::domain::function_call_value_object::{
+    CallError, CallErrorKindEnum, FunctionCallValueObject,
+};
+pub use crate::core::domain::function_catalog_value_object::{
+    FunctionCatalogValueObject, UnavailableSourceValueObject,
+};
+pub use crate::core::domain::function_description_value_object::{
+    FunctionDescriptionValueObject, ParameterDescriptionValueObject,
+};
+pub use crate::core::domain::function_id_value_object::FunctionIdValueObject;
+pub use crate::core::domain::function_search_domain_service::{
+    FunctionSearchDomainService, MAX_MATCHES,
+};
+pub use crate::core::domain::function_value_object::FunctionValueObject;
+pub use crate::core::domain::limits_value_object::{LimitsValueObject, TimeLimitTooLongError};
+pub use crate::core::domain::preparation_step_enum::{
+    PreparationStepEnum, RuntimeVersionsValueObject,
+};
+pub use crate::core::domain::printed_output_value_object::PrintedOutputValueObject;
+pub use crate::core::domain::python_type_value_object::PythonTypeValueObject;
+pub use crate::core::domain::sandbox_value_object::{SandboxSpecValueObject, SandboxValueObject};
+pub use crate::core::domain::schema_value_object::SchemaValueObject;
+pub use crate::core::domain::script_result_value_object::{
+    ScriptEndingEnum, ScriptResultValueObject,
+};
