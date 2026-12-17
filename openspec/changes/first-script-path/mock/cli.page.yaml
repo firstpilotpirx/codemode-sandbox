@@ -143,4 +143,4 @@ blocks:
           The files for running scripts are missing. Ask the user to run: codemode-sandbox setup
   - kind: alert
     tone: info
-    text: "Colours in a real terminal: ✓ green, ✗ and error red, paths cyan. A spinner runs while a step works. No colour in a pipe or with NO_COLOR."
+    text: "Colours in a real terminal: ✓ green, ✗ and error red, paths cyan. While a step works, its line shows the amount fetched. No colour in a pipe or with NO_COLOR."

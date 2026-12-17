@@ -8,7 +8,8 @@ no component yet. This document is written from [the design notes](assets/design
 
 What binds the approach:
 
-- The owner chose the `microsandbox` library, `=0.8.5`, not the `msb` command (ADR-003).
+- The owner chose the `microsandbox` library, not the `msb` command (ADR-003): `=0.8.5`, `default-features = false`,
+  features `local` and `net` only.
 - `core/` may not use serde, tokio, files or processes: `ast-grep/rules/core-purity.yml` refuses them.
 - A Unix socket path on macOS has at most 104 bytes.
 - Standard output of `serve` carries the MCP protocol only.
@@ -37,7 +38,9 @@ the agent reads from each of the three actions. The owner agreed to it on 2026-1
 | `sources` | `CallFunctionUseCase`, `ListFunctionsUseCase`, `ReadLimitsUseCase`, `CloseSourcesUseCase` | `functions/gateway` | `source/mcpstdio` (MCP client), `settings/filesystem` (TOML) |
 
 - `scripts` reaches `sources` only through `functions/gateway`. `sources` owns the settings file, so its gateway also
-  gives the limits.
+  gives the limits. This replaces "settings" under `access` in AGENTS.md § Layout: `access` does not exist yet, and one
+  strict file has one reader. `call-control` adds its commands and rules to that file's owner or moves it. Task 7.2
+  corrects the line.
 - Rejected: one component. Connected sources have their own data and lifecycle, and `remote-sources` and `call-control`
   change only that side.
 
@@ -112,6 +115,9 @@ tests and for users with a long home path; the program refuses a folder whose so
 2. Start one VM with pull policy "if missing", which fetches the image by its digest, and run a one-line script.
 3. Write `ready.toml` with the hash and the digest, last.
 
+Colors come from `owo-colors`, the matrix's library. While a step works, its line is rewritten with the amount fetched,
+by a carriage return; no spinner library.
+
 Address, hash and digest are in `runtime.toml`, compiled into the program. `ready.toml` with the same values means
 prepared: `setup` then fetches nothing, and `run_script` needs it to start. With a wrong hash nothing is unpacked.
 
@@ -136,6 +142,8 @@ So the line numbers are the agent's own, and a forgotten import costs nothing; `
   Python cannot write is passed as `**{"page-size": 5}`, and `describe_functions` prints that form.
 - `ToolError` has `function`, `kind` and the source's message.
 - The runner removes its own frames from a traceback.
+- The two files are fixed. Only what the agent reads, the signatures, is generated from the source's schemas. AGENTS.md
+  § Parts calls the whole SDK generated; task 7.2 corrects it.
 
 ### D11. Names and answers
 
@@ -167,6 +175,11 @@ clean-up of D6 runs at the start, before the first action is answered. Logs go t
 `skip` for each duplicate crate that the final dependency graph still holds, each with its reason. A finding ADR-003 does
 not list stops the work and goes to the owner.
 
+The scenario runner `cucumber` now tests this workspace too, and brings the unmaintained `humantime`. The owner decided on
+2026-12-17: `app/app/deny.toml` gets `[graph] exclude-dev = true`, so it judges only what users receive, as ADR-002 says,
+and gets no exception for a test library. Rejected: an `ignore` for `humantime`, which would also hide it in the program.
+Task 7.3 records both in ADR-002.
+
 ### D16. Tests
 
 A small MCP server of our own, `components/sources/examples/test_source.rs`, plays the source, over the same stdio as a
@@ -174,12 +187,12 @@ real one: echo, slow answer, error, huge answer, self-referring schema, sudden e
 30 issues. Component tests and E2E scenarios start this one program.
 
 - **Exception to "no mocks in E2E"** (`testing-e2e-rust.md`): the real GitHub needs the owner's key and changes every
-  day. The built program, the VM, the channel and the MCP transport are real; only the service at the far end is ours.
+  day. The owner agreed to it with this design on 2026-12-17; task 7.2 lists it in AGENTS.md. The built program, the VM, the channel and the MCP transport are real; only the service at the far end is ours.
 - **The real GitHub** is checked once before the merge, by the acceptance check below, not by the gate.
 - E2E scenarios with a VM share one folder under `/tmp`, prepared by `setup` once per run, and run one after another.
   This run is the scenario "The first preparation", so the gate needs the network.
 - "A script tries the network" first proves that the same script succeeds in a VM whose network is on. That control lives
-  in the adapter's integration test, which alone can switch the network on.
+  in the adapter's integration test, which builds its own VM with the library. The shipped adapter has no switch.
 
 | Capability | Scenario | Level |
 | --- | --- | --- |
