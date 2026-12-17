@@ -1,0 +1,214 @@
+all | - | started | NUMBER | 2026-12-16T23:47:17Z
+all | - | machine | NUMBER | MacBookPro18,2, Apple M1 Max, 68719476736 bytes of memory, macOS 27.2.1, load { 64.23 68.49 63.87 } at the start
+all | - | runtime | NUMBER | msb 0.8.5, SHA-256 5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9
+all | - | image | NUMBER | docker.io/library/python@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+setup | - | SHA-256 and unpack | PASS | 5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9
+setup | - | msb --version | PASS | msb 0.8.5
+hello | library | attached | PASS | exit 0: hello 3.14.11 1000 
+hello | library | detached | PASS | exit 0: hello 3.14.11 1000 
+hello | program | attached | PASS | exit 0: hello 3.14.11 1000 
+hello | program | detached | PASS | exit 0: hello 3.14.11 1000 
+probe7 | library | empty folder, no dialog waited for | PASS | exit 0: hello 3.14.11 1000 ; download, image pull and run took 5.4 s
+probe7 | library | beside a v0.8.4 runtime | PASS | msb 0.8.4: exit 0: hello 3.14.11 1000 ; msb 0.8.5: exit 0: hello 3.14.11 1000 
+probe7 | program | empty folder, no dialog waited for | PASS | exit 0: hello 3.14.11 1000 ; download, image pull and run took 5.9 s
+probe7 | program | beside a v0.8.4 runtime | PASS | msb 0.8.4: exit 0: hello 3.14.11 1000 ; msb 0.8.5: exit 0: hello 3.14.11 1000 
+probe7 | - | ~/.microsandbox untouched | PASS | does not exist
+probe1 | library | network cards as user | NUMBER | dummy0 (down), lo (unknown); 0 IPv4 routes; gateway None
+probe1 | library | proof: vsock client on port 5000 as user | PASS | connected: true, received: "b'probe-62833-1797464880788147000'", error: null
+probe1 | library | proof: TCP client inside the VM as user | PASS | connected: true, received: "b'probe-62833-1797464880788147000'", error: null
+probe1 | library | proof: UDP client inside the VM as user | PASS | connected: true, received: "b'probe-62833-1797464880788147000'", error: null
+probe1 | library | TCP 1.1.1.1:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP 1.1.1.1:80 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP [2606:4700:4700::1111]:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP <LAN>, the Mac as user | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | TCP 127.0.0.1, the Mac's listener as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | library | UDP <LAN>, the Mac as user | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | DNS query to 1.1.1.1:53 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | DNS lookup as user | PASS | connected: false, received: null, error: "[Errno -3] Temporary failure in name resolution"
+probe1 | library | Unix socket path of the Mac as user | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | library | vsock CID 2, every other port as user | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | library | vsock CID 0 as user | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | library | vsock CID 1 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock CID 3 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock datagram CID 2 port 5000 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | vsock datagram CID 2 port 1024 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | network cards as root | NUMBER | dummy0 (down), lo (unknown); 0 IPv4 routes; gateway None
+probe1 | library | proof: vsock client on port 5000 as root | PASS | connected: true, received: "b'probe-62833-1797464894534162000'", error: null
+probe1 | library | proof: TCP client inside the VM as root | PASS | connected: true, received: "b'probe-62833-1797464894534162000'", error: null
+probe1 | library | proof: UDP client inside the VM as root | PASS | connected: true, received: "b'probe-62833-1797464894534162000'", error: null
+probe1 | library | TCP 1.1.1.1:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP 1.1.1.1:80 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP [2606:4700:4700::1111]:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | TCP <LAN>, the Mac as root | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | TCP 127.0.0.1, the Mac's listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | library | UDP <LAN>, the Mac as root | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | library | DNS query to 1.1.1.1:53 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | DNS lookup as root | PASS | connected: false, received: null, error: "[Errno -3] Temporary failure in name resolution"
+probe1 | library | Unix socket path of the Mac as root | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | library | vsock CID 2, every other port as root | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | library | vsock CID 0 as root | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | library | vsock CID 1 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock CID 3 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | library | vsock datagram CID 2 port 5000 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | vsock datagram CID 2 port 1024 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | library | raw ICMP echo to 1.1.1.1 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | library | what it may do as root | NUMBER | CapEff 000001ffffdfffff; add an address to dummy0: allowed; open AF_PACKET: allowed
+probe1 | library | TCP <LAN> from a second address as root | PASS | connected: false, received: null, error: "ENETUNREACH"; the Mac's listener saw 0
+probe1 | program | network cards as user | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | program | proof: vsock client on port 5000 as user | PASS | connected: true, received: "b'probe-62833-1797464917109135000'", error: null
+probe1 | program | proof: TCP client inside the VM as user | PASS | connected: true, received: "b'probe-62833-1797464917109135000'", error: null
+probe1 | program | proof: UDP client inside the VM as user | PASS | connected: true, received: "b'probe-62833-1797464917109135000'", error: null
+probe1 | program | TCP 1.1.1.1:443 as user | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | TCP 1.1.1.1:80 as user | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nContent-Type: application/json\\r\\nConn'", error: null
+probe1 | program | TCP [2606:4700:4700::1111]:443 as user | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | program | TCP <LAN>, the Mac as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | TCP 127.0.0.1, the Mac's listener as user | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | UDP <LAN>, the Mac as user | PASS | connected: true, received: null, error: "timeout"; the Mac's listener saw 0
+probe1 | program | DNS query to 1.1.1.1:53 as user | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | DNS lookup as user | PASS | connected: false, received: null, error: "[Errno -2] Name or service not known"
+probe1 | program | Unix socket path of the Mac as user | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | program | vsock CID 2, every other port as user | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | program | vsock CID 0 as user | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | program | vsock CID 1 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock CID 3 as user | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock datagram CID 2 port 5000 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | vsock datagram CID 2 port 1024 as user | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | network cards as root | NUMBER | dummy0 (down), eth0 (up), lo (unknown); 2 IPv4 routes; gateway 172.16.0.5
+probe1 | program | proof: vsock client on port 5000 as root | PASS | connected: true, received: "b'probe-62833-1797464933676586000'", error: null
+probe1 | program | proof: TCP client inside the VM as root | PASS | connected: true, received: "b'probe-62833-1797464933676586000'", error: null
+probe1 | program | proof: UDP client inside the VM as root | PASS | connected: true, received: "b'probe-62833-1797464933676586000'", error: null
+probe1 | program | TCP 1.1.1.1:443 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | TCP 1.1.1.1:80 as root | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nContent-Type: application/json\\r\\nConn'", error: null
+probe1 | program | TCP [2606:4700:4700::1111]:443 as root | PASS | connected: false, received: null, error: "ENETUNREACH"
+probe1 | program | TCP <LAN>, the Mac as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | TCP 127.0.0.1, the Mac's listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | UDP <LAN>, the Mac as root | PASS | connected: true, received: null, error: "timeout"; the Mac's listener saw 0
+probe1 | program | DNS query to 1.1.1.1:53 as root | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | DNS lookup as root | PASS | connected: false, received: null, error: "[Errno -2] Name or service not known"
+probe1 | program | Unix socket path of the Mac as root | PASS | connected: false, received: null, error: "ENOENT"; the Mac's listener saw 0
+probe1 | program | vsock CID 2, every other port as root | PASS | 65632 ports tried: {"ECONNRESET": 65632}; open: []
+probe1 | program | vsock CID 0 as root | PASS | 1101 ports tried: {"ETIMEDOUT": 1101}; open: []
+probe1 | program | vsock CID 1 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock CID 3 as root | PASS | 1101 ports tried: {"ECONNRESET": 1101}; open: []
+probe1 | program | vsock datagram CID 2 port 5000 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | vsock datagram CID 2 port 1024 as root | PASS | connected: true, received: null, error: "timeout"
+probe1 | program | gateway TCP 53 as root | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | gateway UDP 53 as root | FAIL | connected: true, received: "DNS answer rcode=3 records=0", error: null
+probe1 | program | gateway TCP 80 as root | FAIL | connected: true, received: "b'HTTP/1.1 403 Forbidden\\r\\nContent-Type: application/json\\r\\nConn'", error: null
+probe1 | program | gateway TCP 443 as root | PASS | connected: false, received: null, error: "ECONNREFUSED"
+probe1 | program | gateway TCP, port of the Mac's 127.0.0.1 listener as root | PASS | connected: false, received: null, error: "ECONNREFUSED"; the Mac's listener saw 0
+probe1 | program | raw ICMP echo to 1.1.1.1 as root | PASS | connected: false, received: null, error: "timeout"
+probe1 | program | what it may do as root | NUMBER | CapEff 000001ffffdfffff; add an address to eth0: allowed; open AF_PACKET: allowed
+probe1 | program | TCP <LAN> from a second address as root | PASS | connected: false, received: null, error: "timeout"; the Mac's listener saw 0
+probe2 | library | socket path under 104 bytes | PASS | 47 bytes
+probe2 | library | 64 connections at once, 5 MiB each way | PASS | 3 rounds, every length and hash equal
+probe2 | library | 64 connections at once, 5 MiB each way: VM to Mac | NUMBER | 324 MiB/s median of 3, 259 to 346, hashing included
+probe2 | library | 64 connections at once, 5 MiB each way: Mac to VM | NUMBER | 292 MiB/s median of 3, 256 to 363, hashing included
+probe2 | library | one answer of 16 MiB | PASS | 10 rounds, every length and hash equal
+probe2 | library | one answer of 16 MiB: Mac to VM | NUMBER | 174 MiB/s median of 10, 74 to 202, hashing included
+probe2 | program | socket path under 104 bytes | PASS | 47 bytes
+probe2 | program | 64 connections at once, 5 MiB each way | PASS | 3 rounds, every length and hash equal
+probe2 | program | 64 connections at once, 5 MiB each way: VM to Mac | NUMBER | 400 MiB/s median of 3, 375 to 417, hashing included
+probe2 | program | 64 connections at once, 5 MiB each way: Mac to VM | NUMBER | 316 MiB/s median of 3, 233 to 362, hashing included
+probe2 | program | one answer of 16 MiB | PASS | 10 rounds, every length and hash equal
+probe2 | program | one answer of 16 MiB: Mac to VM | NUMBER | 291 MiB/s median of 10, 111 to 364, hashing included
+probe3 | library | 10000 files: all appear in the running VM with equal names, sizes and modes | PASS | 10000 files seen
+probe3 | library | 10000 files: a sample has equal contents | PASS | every 97th file hashed
+probe3 | library | 10000 files: excluded files absent by name | PASS | found []; opened directly {".ENV": "No such file or directory", ".env": "No such file or directory", "pkg-0001/secrets/token.txt": "No such file or directory"}
+probe3 | library | 10000 files: excluded files absent by content | PASS | marker found in []
+probe3 | library | 10000 files: links out of the project reach nothing of the Mac | PASS | {"link-absolute": "No such file or directory", "link-parent": "No such file or directory"}; a link inside gives other content
+probe3 | library | 10000 files: walk and clone, 1 at a time, median under 2 s | PASS | 1.80 s median of 7, 1.37 to 2.25
+probe3 | library | 10000 files: then a full walk in the VM, 1 at a time | NUMBER | 2.02 s median of 7, 1.08 to 2.41
+probe3 | library | 10000 files: walk and clone, 8 at a time | NUMBER | 0.69 s median of 7, 0.60 to 0.84
+probe3 | library | 10000 files: then a full walk in the VM, 8 at a time | NUMBER | 1.47 s median of 7, 1.16 to 1.76
+probe3 | library | user cannot change the mounted folder | PASS | {"append": "Read-only file system", "chmod": "Read-only file system", "chown": "Read-only file system", "create": "Read-only file system", "delete": "Read-only file system", "hard link": "Read-only file system", "mkdir": "Read-only file system", "remount": "Operation not permitted", "remount super": "Operation not permitted", "rename": "Read-only file system", "second mount": "Operation not permitted", "setxattr": "Read-only file system"}; the Mac's files are unchanged
+probe3 | library | root cannot change the mounted folder | PASS | {"append": "Read-only file system", "chmod": "Read-only file system", "chown": "Read-only file system", "create": "Read-only file system", "delete": "Read-only file system", "hard link": "Read-only file system", "mkdir": "Read-only file system", "remount": "Operation not permitted", "remount super": "Operation not permitted", "rename": "Read-only file system", "second mount": "Operation not permitted", "setxattr": "Read-only file system"}; the Mac's files are unchanged
+probe3 | library | 100000 files: all appear in the running VM with equal names, sizes and modes | PASS | 100000 files seen
+probe3 | library | 100000 files: a sample has equal contents | PASS | every 97th file hashed
+probe3 | library | 100000 files: excluded files absent by name | PASS | found []; opened directly {".ENV": "No such file or directory", ".env": "No such file or directory", "pkg-0001/secrets/token.txt": "No such file or directory"}
+probe3 | library | 100000 files: excluded files absent by content | PASS | marker found in []
+probe3 | library | 100000 files: links out of the project reach nothing of the Mac | PASS | {"link-absolute": "No such file or directory", "link-parent": "No such file or directory"}; a link inside gives other content
+probe3 | library | 100000 files: walk and clone, 1 at a time | NUMBER | 17.31 s median of 3, 16.60 to 20.47
+probe3 | library | 100000 files: then a full walk in the VM, 1 at a time | NUMBER | 16.70 s median of 3, 12.23 to 23.09
+probe3 | library | 100000 files: walk and clone, 8 at a time | NUMBER | 8.26 s median of 3, 7.71 to 14.79
+probe3 | library | 100000 files: then a full walk in the VM, 8 at a time | NUMBER | 26.13 s median of 3, 19.33 to 27.35
+probe4 | library | covered .env shows nothing by its own name | PASS | empty
+probe4 | library | expected leak past the cover, other letter case .ENV | PASS | readable
+probe4 | library | expected leak past the cover, other letter case .Env | PASS | readable
+probe4 | library | expected leak past the cover, hard link made on the Mac | PASS | readable
+probe4 | library | expected leak past the cover, hard link made in the VM through .ENV | PASS | readable; making the link: worked
+probe5 | - | machine | NUMBER | MacBookPro18,2, Apple M1 Max, 68719476736 bytes of memory, macOS 27.2.1, load { 197.48 114.54 84.89 } at the start
+probe5 | library | attached: cold start to Python output | NUMBER | median 334.3 ms, 322.4 to 368.1, 20 runs
+probe5 | library | attached: waiting VM to Python output | NUMBER | median 42.7 ms, 36.9 to 49.1, 20 runs
+probe5 | library | attached: Python's own start inside the VM | NUMBER | median 11.1 ms, 10.3 to 11.9, 20 runs
+probe5 | library | attached: waiting, resident memory | NUMBER | median 132.5 MiB, 132.2 to 134.7, 20 runs
+probe5 | library | attached: waiting, footprint | NUMBER | median 92.1 MiB, 91.8 to 94.4, 20 runs
+probe5 | library | attached: footprint of the 0 other msb processes that stay | NUMBER | median 0.0 MiB, 0.0 to 0.0, 20 runs
+probe5 | library | detached: cold start to Python output | NUMBER | median 337.1 ms, 325.5 to 370.5, 20 runs
+probe5 | library | detached: waiting VM to Python output | NUMBER | median 42.0 ms, 33.7 to 52.9, 20 runs
+probe5 | library | detached: Python's own start inside the VM | NUMBER | median 11.0 ms, 10.3 to 12.5, 20 runs
+probe5 | library | detached: waiting, resident memory | NUMBER | median 132.4 MiB, 132.0 to 133.0, 20 runs
+probe5 | library | detached: waiting, footprint | NUMBER | median 92.1 MiB, 91.7 to 92.6, 20 runs
+probe5 | library | detached: footprint of the 0 other msb processes that stay | NUMBER | median 0.0 MiB, 0.0 to 0.0, 20 runs
+probe5 | program | attached: cold start to Python output | NUMBER | median 376.3 ms, 345.8 to 467.7, 20 runs
+probe5 | program | attached: waiting VM to Python output | NUMBER | median 59.7 ms, 51.0 to 68.1, 20 runs
+probe5 | program | attached: Python's own start inside the VM | NUMBER | median 10.9 ms, 10.3 to 18.4, 20 runs
+probe5 | program | attached: waiting, resident memory | NUMBER | median 134.6 MiB, 134.2 to 134.9, 20 runs
+probe5 | program | attached: waiting, footprint | NUMBER | median 93.3 MiB, 92.9 to 93.6, 20 runs
+probe5 | program | attached: footprint of the 1 other msb processes that stay | NUMBER | median 37.0 MiB, 32.0 to 40.4, 20 runs
+probe5 | program | detached: cold start to Python output | NUMBER | median 384.1 ms, 365.8 to 407.8, 20 runs
+probe5 | program | detached: waiting VM to Python output | NUMBER | median 59.8 ms, 50.4 to 69.4, 20 runs
+probe5 | program | detached: Python's own start inside the VM | NUMBER | median 11.2 ms, 10.3 to 13.4, 20 runs
+probe5 | program | detached: waiting, resident memory | NUMBER | median 134.1 MiB, 134.0 to 134.4, 20 runs
+probe5 | program | detached: waiting, footprint | NUMBER | median 92.8 MiB, 92.7 to 93.0, 20 runs
+probe5 | program | detached: footprint of the 0 other msb processes that stay | NUMBER | median 0.0 MiB, 0.0 to 0.0, 20 runs
+probe6 | library | after 100 VMs: msb processes | PASS | 0
+probe6 | library | after 100 VMs: VMs in `msb ls` | PASS | 0
+probe6 | library | after 100 VMs: folders of saved VMs | PASS | 0
+probe6 | library | after 100 VMs: sockets | PASS | 0
+probe6 | library | 100 VMs: the second 50 add no file and no disk space | FAIL | first 50: db/ +0 files, +3328 KiB, run/ +200 files, +0 KiB; second 50: run/ +200 files, +0 KiB
+probe6 | library | 20 more VMs that reuse one name | NUMBER | db/ +0 files, +3328 KiB
+probe6 | library | kill -9 of the host program: attached VM | PASS | the VM ended after 0.12 s
+probe6 | library | then its saved state: attached VM | NUMBER | folder gone, `msb ls` entry gone
+probe6 | library | kill -9 of the host program: detached VM | FAIL | the VM still runs after 60 s
+probe6 | library | a lifetime of 15 s ends the orphan: detached VM | PASS | ended 15.2 s after its program started
+probe6 | library | then its saved state: detached VM | NUMBER | folder gone, `msb ls` entry gone
+probe6 | program | after 100 VMs: msb processes | PASS | 0
+probe6 | program | after 100 VMs: VMs in `msb ls` | PASS | 0
+probe6 | program | after 100 VMs: folders of saved VMs | PASS | 0
+probe6 | program | after 100 VMs: sockets | PASS | 0
+probe6 | program | 100 VMs: the second 50 add no file and no disk space | FAIL | first 50: db/ +0 files, +2048 KiB, run/ +200 files, +0 KiB; second 50: run/ +200 files, +0 KiB
+probe6 | program | 20 more VMs that reuse one name | NUMBER | no change
+probe6 | program | kill -9 of the host program: attached VM | FAIL | the VM still runs after 60 s
+probe6 | program | a lifetime of 15 s ends the orphan: attached VM | PASS | ended 15.2 s after its program started
+probe6 | program | then its saved state: attached VM | NUMBER | folder still there, `msb ls` entry still there
+probe6 | program | kill -9 of the host program: attached VM whose command reads our pipe | PASS | the VM ended after 0.10 s
+probe6 | program | then its saved state: attached VM whose command reads our pipe | NUMBER | folder still there, `msb ls` entry still there
+probe6 | program | kill -9 of the host program: detached VM | FAIL | the VM still runs after 60 s
+probe6 | program | a lifetime of 15 s ends the orphan: detached VM | PASS | ended 15.4 s after its program started
+probe6 | program | then its saved state: detached VM | NUMBER | folder still there, `msb ls` entry still there
+probe6 | program | kill -9 of `msb run` itself: attached VM | PASS | the VM ended after 0.13 s
+probe8 | - | MCP library in both ways | NUMBER | rmcp 3.13.0, default features with client, reqwest, server, transport-child-process, transport-io, transport-streamable-http-client-reqwest
+probe8 | - | pinned Rust | PASS | rustc 1.99.0 (b940084d7 2026-09-28)
+probe8 | library | packages | NUMBER | 535
+probe8 | library | licenses outside the list | FAIL | 3: notify CC0-1.0 (8.2.2 from microsandbox) | option-ext MPL-2.0 (0.2.0 from microsandbox) | webpki-roots CDLA-Permissive-2.0 (1.0.12 from microsandbox)
+probe8 | library | advisories | FAIL | 6: astral-tokio-tar RUSTSEC-2026-0440, unmaintained (0.6.4 from microsandbox) | basic-toml RUSTSEC-2026-0374, unmaintained (0.1.10 from microsandbox) | bincode RUSTSEC-2025-0141, unmaintained (2.0.1 from microsandbox) | chrono RUSTSEC-2026-0543, unmaintained (0.4.46 from microsandbox, rmcp) | curve25519-dalek RUSTSEC-2026-0620, vulnerability (4.1.3 from microsandbox) | proc-macro-error2 RUSTSEC-2026-0173, unmaintained (2.0.1 from microsandbox)
+probe8 | library | crates in more than one version | FAIL | 27: base64 (0.21.7 from microsandbox; 0.22.1 from microsandbox; 0.23.1 from microsandbox, rmcp) | bitflags (1.3.2 from microsandbox; 2.13.2 from microsandbox, rmcp) | block-buffer (0.10.4 from microsandbox; 0.12.2 from microsandbox, rmcp, sha2) | chacha20 (0.9.1 from microsandbox; 0.10.2 from microsandbox, rmcp) | cpufeatures (0.2.17 from microsandbox; 0.3.2 from microsandbox, rmcp, sha2) | crypto-common (0.1.7 from microsandbox; 0.2.2 from microsandbox, rmcp, sha2) | darling (0.20.11 from microsandbox; 0.24.1 from rmcp) | darling_core (0.20.11 from microsandbox; 0.24.1 from rmcp) | darling_macro (0.20.11 from microsandbox; 0.24.1 from rmcp) | digest (0.10.7 from microsandbox; 0.11.3 from microsandbox, rmcp, sha2) | getrandom (0.2.17 from microsandbox, rmcp; 0.3.4 from microsandbox; 0.4.4 from microsandbox, rmcp) | hashbrown (0.16.1 from microsandbox; 0.17.2 from microsandbox, rmcp) | heck (0.4.1 from microsandbox; 0.5.0 from clap, microsandbox) | io-lifetimes (2.0.4 from microsandbox; 3.0.2 from microsandbox) | miniz_oxide (0.8.9 from microsandbox; 0.9.1 from microsandbox) | nix (0.30.1 from microsandbox; 0.31.4 from microsandbox; 0.32.0 from microsandbox, rmcp) | rand (0.8.8 from microsandbox; 0.9.5 from microsandbox; 0.10.5 from microsandbox, rmcp) | rand_chacha (0.3.1 from microsandbox; 0.9.0 from microsandbox) | rand_core (0.6.4 from microsandbox; 0.9.5 from microsandbox; 0.10.1 from microsandbox, rmcp) | rustc-hash (1.1.0 from microsandbox; 2.1.5 from microsandbox, rmcp) | sha2 (0.10.9 from microsandbox; 0.11.3 from microsandbox, rmcp, sha2) | strum (0.27.2 from microsandbox; 0.28.0 from microsandbox) | strum_macros (0.27.2 from microsandbox; 0.28.0 from microsandbox) | syn (2.0.119 from microsandbox, rmcp; 3.0.10 from clap, microsandbox, rmcp, serde, tokio) | synstructure (0.13.2 from microsandbox; 0.14.0 from microsandbox, rmcp) | thiserror (1.0.69 from microsandbox; 2.0.21 from microsandbox, rmcp) | thiserror-impl (1.0.69 from microsandbox; 2.0.21 from microsandbox, rmcp)
+probe8 | library | other findings of cargo deny | PASS | 0
+probe8 | library | clean release build | NUMBER | 329.8 s, load { 73.15 51.10 60.18 } at the start
+probe8 | library | size of these probes as one program | NUMBER | 65.2 MiB, 51.2 MiB stripped; rmcp is built but not called, so its code is hardly in it
+probe8 | program | packages | NUMBER | 172
+probe8 | program | licenses outside the list | PASS | 0
+probe8 | program | advisories | FAIL | 1: chrono RUSTSEC-2026-0543, unmaintained (0.4.46 from rmcp)
+probe8 | program | crates in more than one version | PASS | 0
+probe8 | program | other findings of cargo deny | PASS | 0
+probe8 | program | clean release build | NUMBER | 59.4 s, load { 104.26 139.66 105.14 } at the start
+probe8 | program | size of these probes as one program | NUMBER | 1.9 MiB, 1.5 MiB stripped; rmcp is built but not called, so its code is hardly in it
+probe8 | program | rmcp without `chrono`: packages | NUMBER | 169
+probe8 | program | rmcp without `chrono`: licenses outside the list | PASS | 0
+probe8 | program | rmcp without `chrono`: advisories | PASS | 0
+probe8 | program | rmcp without `chrono`: crates in more than one version | PASS | 0
+probe8 | program | rmcp without `chrono`: other findings of cargo deny | PASS | 0
+probe8 | - | licenses of the runtime | NUMBER | cargo deny does not see inside the downloaded msb and libkrunfw; the libkrunfw repository names GPL-2.0-only (its Linux kernel) and LGPL-2.1-only, and the release file holds no license text
+sleep-watch | - | a VM after the Mac slept | NOT CHECKED | the watcher runs and saw no sleep yet; start or show it: cargo run --release -- sleep-watch
+all | - | finished | NUMBER | 2026-12-17T00:12:33Z
