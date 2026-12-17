@@ -141,7 +141,7 @@ So the line numbers are the agent's own, and a forgotten import costs nothing; `
 
 - `sdk.github.search_issues(query="…")`: names are resolved when called, keyword arguments only. A parameter whose name
   Python cannot write is passed as `**{"page-size": 5}`, and `describe_functions` prints that form. A source or a function whose name Python cannot
-  write, such as `import`, is shown as `getattr(sdk.github, "import")(…)`.
+  write, such as the keyword `import`, is shown as `getattr(sdk.github, "import")(…)`.
 - `ToolError` has `function`, `kind` and the source's message.
 - The runner removes its own frames from a traceback.
 - The two files are fixed. Only what the agent reads, the signatures, is generated from the source's schemas. AGENTS.md
@@ -160,8 +160,8 @@ The entries of the design notes, read with `toml_edit` (its errors carry the pla
 fails only the action. A changed source is restarted, a removed one is ended. `env` refuses a name that contains `TOKEN`,
 `KEY`, `SECRET` or `PASSWORD`; an error never repeats a value.
 
-Also refused: two sources with one name; a source name that Python cannot write (it starts with a letter or `_` and
-holds only letters, digits and `_`, all ASCII), because a script writes it after `sdk.`; a limit of 0, in the settings and in the
+Also refused: two sources with one name; a source name that does not start with an ASCII letter or `_`, or holds anything
+but ASCII letters, digits and `_` (a Python keyword is allowed and shown as in D10); a limit of 0, in the settings and in the
 agent's request; `timeout_seconds` above `max_timeout_seconds`. When the settings name only a maximum below 120 seconds,
 the usual limit becomes that maximum.
 
