@@ -13,7 +13,10 @@ needs crates that list refuses. No user receives them: they are built only to te
 
 Each workspace has its own `deny.toml`:
 
-- `app/app/deny.toml` judges what users receive, with no exception.
+- `app/app/deny.toml` judges what users receive, and no test library (`exclude-dev = true`, the owner's decision of
+  2026-12-17). `cucumber` tests that workspace too, and an exception for its unmaintained `humantime` would also hide that
+  crate in the program. The exceptions of this file are those of [ADR-003](ADR-003-sandbox-runtime.md), none for a test
+  library.
 - `app/e2e/deny.toml` is the same list, judges test dependencies too and only for `aarch64-apple-darwin`, and has three
   exceptions, each with its reason beside it:
   - the license `BlueOak-1.0.0`, for `synthez`, `synthez-core` and `synthez-codegen` only;
@@ -27,5 +30,5 @@ Each workspace has its own `deny.toml`:
 
 ## Consequences
 
-- A new exception goes into `app/e2e/deny.toml` only, and only with the owner's yes.
+- A new exception for a test library goes into `app/e2e/deny.toml` only, and only with the owner's yes.
 - When `cucumber` drops one of these crates, its exception goes too.

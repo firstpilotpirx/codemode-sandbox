@@ -134,13 +134,13 @@ Files: `README.md`, `AGENTS.md`, `docs/decisions/ADR-002-test-dependency-license
 `docs/decisions/ADR-003-sandbox-runtime.md`, `app/app/Cargo.toml`, `app/app/Cargo.lock`
 Needs: 1, 2, 3, 4, 5, 6
 
-- [ ] 7.1 README: preparing, an example of the settings with GitHub in its read-only mode, connecting Claude Code
-- [ ] 7.2 AGENTS.md: what the program does now, the lifecycle stage (Prototype), the two components and the owner of the
+- [x] 7.1 README: preparing, an example of the settings with GitHub in its read-only mode, connecting Claude Code
+- [x] 7.2 AGENTS.md: what the program does now, the lifecycle stage (Prototype), the two components and the owner of the
       settings in § Layout, the fixed SDK file with generated signatures in § Parts, the E2E exception of D16
-- [ ] 7.3 ADR-003: the owner's yes of 2026-12-17 to downloading `libkrunfw`, in place of the open point, and to
+- [x] 7.3 ADR-003: the owner's yes of 2026-12-17 to downloading `libkrunfw`, in place of the open point, and to
       `yansi` under `proc-macro2-diagnostics` and to judging Apple Silicon only (D15). ADR-002: test
       libraries of `app/app` are not judged, and ADR-003's exceptions stand in `app/app/deny.toml`
-- [ ] 7.4 Run `kit version-bump first-script-path` (0.1.0)
-- [ ] 7.5 Commit the group
+- [x] 7.4 Run `kit version-bump first-script-path` (0.1.0)
+- [x] 7.5 Commit the group
 
 Manual checks by the user: none. The agent runs the acceptance check of design D17 before the merge.

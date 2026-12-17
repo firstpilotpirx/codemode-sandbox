@@ -26,7 +26,10 @@ through an SDK (loops, conditions, retries) and only the final result goes back 
 keeps intermediate data out of the context, and neither the model nor the script ever sees a key. Second use: run any
 code without the SDK, to check a hypothesis or a library's behavior.
 
-So far the program only prints its version and help; the plan is the backlog (`kit backlog`).
+Today `codemode-sandbox setup` prepares the Mac and `codemode-sandbox serve` is the MCP server: an agent finds functions,
+reads their descriptions and runs a Python script in a microVM of its own, which calls local MCP servers over stdio.
+Access rules, the call log, key storage, project files, other languages, waiting VMs and HTTP sources are not there yet;
+the plan is the backlog (`kit backlog`).
 
 ### Decided by the owner
 
@@ -55,7 +58,7 @@ Do not reopen these without the owner.
 | --- | --- |
 | MCP server | the agent's entry: find SDK functions, show their description, run a script |
 | VM pool | keeps 1–2 clean VMs; a VM is deleted after its script and a new one starts in the background |
-| SDK | a stub in the sandbox that passes each call to the host; generated from the MCP tools' JSON Schema |
+| SDK | a fixed file in the sandbox that passes each call to the host and finds a function when it is called; only the signatures the agent reads are generated, from the MCP tools' JSON Schema |
 | Access rules | checks every call before it leaves the host |
 | MCP client | connects to the sources, adds the key, makes the real call |
 | Keys | keys and OAuth tokens |
@@ -66,7 +69,7 @@ A call goes: script → SDK → host channel → access rules → MCP client →
 script is never reported as successful, and every microsandbox call stays behind this project's own port, because the
 library is a beta with breaking changes and must be replaceable (pin its exact version).
 
-**Product lifecycle stage:** Idea.
+**Product lifecycle stage:** Prototype.
 
 ### Layout
 
@@ -74,7 +77,9 @@ library is a beta with breaking changes and must be replaceable (pin its exact v
 | --- | --- |
 | `app/app/` | the Cargo workspace; `version` in `[workspace.package]` of its `Cargo.toml` is the version file |
 | `app/app/apps/codemode-sandbox/` | the binary: argument parsing and wiring only |
-| `app/app/components/` | not there yet; later changes create `scripts` (the agent's entry, running scripts, the sandbox), `sources` (connected MCP servers, function catalog, keys) and `access` (rules, call log, settings) |
+| `app/app/components/scripts/` | the agent's entry, running scripts, the sandbox and its channel, the Python SDK, `setup`; reaches `sources` only through its gateway |
+| `app/app/components/sources/` | connected MCP servers, their functions, and the settings file with its limits, which only this component reads |
+| `app/app/components/access/` | not there yet; a later change creates it for the rules and the call log |
 | `app/e2e/` | its own workspace: end-to-end scenarios on the built binary |
 | `justfile`, `scripts/`, `ast-grep/`, `metrics/` | the check and release commands, their rules and recorded figures |
 | `tests/gate_fixtures/` | the proof that each check script can fail |
@@ -86,6 +91,9 @@ Project decisions that differ from the kit's rules:
 - Git hooks check only secrets and the commit message: [ADR-001](docs/decisions/ADR-001-git-hooks.md).
 - The end-to-end tests have their own license and dependency exceptions:
   [ADR-002](docs/decisions/ADR-002-test-dependency-licenses.md).
+- The end-to-end tests use this project's own small MCP server
+  (`app/app/components/sources/examples/test_source.rs`) as the source, an exception to "E2E without mocks": the real
+  GitHub needs the owner's key and changes every day. The program, the VM, the channel and the MCP transport are real.
 - The program uses the `microsandbox` crate, never the `msb` command, to run VMs; the crate brings three
   approved licenses, plus advisory and duplicate-version exceptions with written reasons:
   [ADR-003](docs/decisions/ADR-003-sandbox-runtime.md).
