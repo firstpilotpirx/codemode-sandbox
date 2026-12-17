@@ -9,7 +9,8 @@ loading the whole set into its context.
 
 ### Requirement: Finding functions
 
-The program SHALL let the agent search the functions of all connected sources by words and SHALL answer with names and one-line descriptions only, best match first, at most 20.
+The program SHALL let the agent search the functions of all connected sources by words and SHALL answer with names and
+one-line descriptions only, best match first, at most 20.
 
 #### Scenario: The agent searches by words
 
@@ -33,7 +34,9 @@ The program SHALL let the agent search the functions of all connected sources by
 
 ### Requirement: Reading descriptions
 
-The program SHALL show the full description of the functions the agent names: how to call them in the script's language, each parameter with type, meaning and whether it is required, and the shape of the answer when the source states it.
+The program SHALL show the full description of the functions the agent names: how to call them in the script's
+language, each parameter with type, meaning and whether it is required, and the shape of the answer when the source
+states it.
 
 #### Scenario: The agent reads two functions
 

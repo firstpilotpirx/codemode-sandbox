@@ -9,7 +9,8 @@ script to them.
 
 ### Requirement: Connecting a local source
 
-The program SHALL start each local source named in the settings as its own process, SHALL give it its key and SHALL end it when the program ends. A source SHALL get only the key meant for it.
+The program SHALL start each local source named in the settings as its own process, SHALL give it its key and SHALL
+end it when the program ends. A source SHALL get only the key meant for it.
 
 #### Scenario: A script calls a source
 
@@ -37,7 +38,8 @@ The program SHALL start each local source named in the settings as its own proce
 
 ### Requirement: Settings
 
-The program SHALL read its sources and limits from one settings file and SHALL name the file, the line and the problem when it cannot use it. It SHALL start without sources and say how to add one.
+The program SHALL read its sources and limits from one settings file and SHALL name the file, the line and the problem
+when it cannot use it. It SHALL start without sources and say how to add one.
 
 #### Scenario: The settings hold a mistake
 
