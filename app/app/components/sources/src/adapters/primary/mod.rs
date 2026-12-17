@@ -1,3 +1,3 @@
-//! What other parts of the program call.
+//! Who asks this component for something.
 
-mod functions;
+pub(crate) mod functions;

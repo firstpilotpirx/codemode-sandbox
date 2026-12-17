@@ -1,3 +1,3 @@
-//! Listing and calling the functions of the sources.
+//! Listing and calling functions.
 
-mod gateway;
+pub(crate) mod gateway;

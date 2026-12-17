@@ -1,4 +1,4 @@
 //! The rules, free of files, processes and networks.
 
-mod application;
-mod domain;
+pub(crate) mod application;
+pub(crate) mod domain;

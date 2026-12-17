@@ -1,3 +1,3 @@
-//! The settings of the user.
+//! The user's settings.
 
-mod filesystem;
+pub(crate) mod filesystem;

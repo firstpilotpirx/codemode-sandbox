@@ -27,19 +27,19 @@ Files: `app/app/components/sources/src/core/`, `app/app/components/sources/src/a
 `app/app/components/sources/examples/`
 Needs: 1
 
-- [ ] 2.1 Write the test source of D16 (`examples/test_source.rs`)
-- [ ] 2.2 Red: unit tests for function ids (characters, two equal names) and for the choice of the answer's form (D11)
-- [ ] 2.3 Green: the domain types of `sources` and the answer mapper
-- [ ] 2.4 Red: slice "The settings hold a mistake" and "A key stands in the settings"; integration test of the settings
+- [x] 2.1 Write the test source of D16 (`examples/test_source.rs`)
+- [x] 2.2 Red: unit tests for function ids (characters, two equal names) and for the choice of the answer's form (D11)
+- [x] 2.3 Green: the domain types of `sources` and the answer mapper
+- [x] 2.4 Red: slice "The settings hold a mistake" and "A key stands in the settings"; integration test of the settings
       file
-- [ ] 2.5 Green: `TomlSettingsRepository` (D12); no error repeats a value
-- [ ] 2.6 Red: integration test of the MCP client against the test source; component "A script calls a source"
-- [ ] 2.7 Green: the MCP client over stdio, `CallFunctionUseCase`, `ListFunctionsUseCase` and the gateway
-- [ ] 2.8 Red: component "A source ends unexpectedly" and "A source does not answer"
-- [ ] 2.9 Green: one new start per call, the waiting time of a call (D13)
-- [ ] 2.10 Red: component "A source is not available", a changed and a removed source, and the environment a source gets
-- [ ] 2.11 Green: start at first need, restart after a change, the chosen environment, the process group
-- [ ] 2.12 Commit the group
+- [x] 2.5 Green: `TomlSettingsRepository` (D12); no error repeats a value
+- [x] 2.6 Red: integration test of the MCP client against the test source; component "A script calls a source"
+- [x] 2.7 Green: the MCP client over stdio, `CallFunctionUseCase`, `ListFunctionsUseCase` and the gateway
+- [x] 2.8 Red: component "A source ends unexpectedly" and "A source does not answer"
+- [x] 2.9 Green: one new start per call, the waiting time of a call (D13)
+- [x] 2.10 Red: component "A source is not available", a changed and a removed source, and the environment a source gets
+- [x] 2.11 Green: start at first need, restart after a change, the chosen environment, the process group
+- [x] 2.12 Commit the group
 
 ## 3. Scripts: the rules in `core/`
 

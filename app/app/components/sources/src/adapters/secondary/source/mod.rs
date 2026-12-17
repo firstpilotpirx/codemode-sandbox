@@ -1,3 +1,3 @@
-//! The connected sources.
+//! The sources themselves.
 
-mod mcpstdio;
+pub(crate) mod mcpstdio;

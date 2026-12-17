@@ -1,4 +1,4 @@
 //! What the use cases reach through their ports.
 
-mod settings;
-mod source;
+pub(crate) mod settings;
+pub(crate) mod source;
