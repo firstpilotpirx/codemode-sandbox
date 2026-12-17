@@ -3,8 +3,8 @@ use std::time::Duration;
 
 use super::ScriptCallHandler;
 use crate::core::application::call_handler_service::CallHandlerService;
-use crate::core::application::mod_test::{FakeHost, call, run_now};
 use crate::core::domain::function_call_value_object::CallErrorKindEnum;
+use crate::lib_test::fake_host_test::{FakeHost, call, run_now};
 
 const LIMIT: Duration = Duration::from_secs(10);
 

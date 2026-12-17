@@ -4,9 +4,9 @@ use serde_json::json;
 
 use super::super::mod_test::{arguments, texts};
 use super::{AgentTool, SearchFunctionsTool, SearchFunctionsUseCase, ToolRefusal};
-use crate::core::application::mod_test::FakeHost;
 use crate::core::application::port_errors::SettingsError;
-use crate::core::mod_test::two_sources;
+use crate::lib_test::fake_host_test::FakeHost;
+use crate::lib_test::two_sources;
 
 fn tool(host: FakeHost) -> SearchFunctionsTool {
     SearchFunctionsTool {

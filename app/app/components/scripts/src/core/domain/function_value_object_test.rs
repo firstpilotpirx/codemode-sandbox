@@ -1,4 +1,4 @@
-use crate::core::mod_test::function;
+use crate::lib_test::function;
 
 #[test]
 fn the_summary_is_the_first_line_that_says_something() {

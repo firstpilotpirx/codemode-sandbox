@@ -22,9 +22,11 @@ fn an_error_is_marked_and_the_settings_file_is_painted() {
 
     assert!(text.contains("31merror:"), "{text:?}");
     assert!(
-        text.contains("36m~/.codemode-sandbox/settings.toml\u{1b}["),
+        text.contains("36m~/.codemode-sandbox/settings.toml"),
         "{text:?}"
     );
+    // WHY: the color ends right after the path, so something stands between the path and the comma.
+    assert!(!text.contains("settings.toml, line 2"), "{text:?}");
     assert!(text.ends_with(", line 2: wrong value\n"), "{text:?}");
 }
 

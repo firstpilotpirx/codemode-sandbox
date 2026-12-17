@@ -1,7 +1,7 @@
 use std::time::Duration;
 
 use super::ScriptEndingEnum;
-use crate::core::mod_test::ended_with;
+use crate::lib_test::ended_with;
 
 #[test]
 fn only_exit_code_zero_is_a_success() {

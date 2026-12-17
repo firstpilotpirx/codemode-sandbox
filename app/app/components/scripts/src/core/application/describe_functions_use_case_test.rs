@@ -4,9 +4,9 @@ use super::{
     DescribeFunctionsError, DescribeFunctionsQuery, DescribeFunctionsUseCase,
     DescribedFunctionsValueObject, MAX_DESCRIBED,
 };
-use crate::core::application::mod_test::{FakeHost, run_now};
 use crate::core::application::port_errors::SettingsError;
-use crate::core::mod_test::two_sources;
+use crate::lib_test::fake_host_test::{FakeHost, run_now};
+use crate::lib_test::two_sources;
 
 fn describe(
     host: FakeHost,

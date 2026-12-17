@@ -3,8 +3,8 @@ use std::sync::Arc;
 use super::super::mod_test::Paper;
 use super::super::terminal_style::TerminalStyle;
 use super::{PrepareRuntimeUseCase, SetupCommand, SetupScreen};
-use crate::core::application::mod_test::{FakeHost, run_now};
 use crate::core::application::port_errors::SandboxError;
+use crate::lib_test::fake_host_test::{FakeHost, run_now};
 
 fn run(host: FakeHost) -> (bool, String) {
     let host = Arc::new(host);

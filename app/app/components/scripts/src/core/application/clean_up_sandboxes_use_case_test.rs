@@ -1,8 +1,8 @@
 use std::sync::Arc;
 
 use super::CleanUpSandboxesUseCase;
-use crate::core::application::mod_test::{FakeHost, run_now};
 use crate::core::application::port_errors::SandboxError;
+use crate::lib_test::fake_host_test::{FakeHost, run_now};
 
 #[test]
 fn the_start_removes_what_was_left() {

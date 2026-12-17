@@ -1,9 +1,9 @@
 //! The slots of the sandboxes and what a killed program leaves in them.
 
 use std::io::{BufRead, BufReader};
-use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 
+use super::built_example::built_example;
 use crate::vm::{PreparedMac, script, spec};
 use anyhow::{Context, Result};
 use microsandbox::{Context as _, LocalContext};
@@ -17,7 +17,7 @@ struct Holder {
 
 impl Holder {
     fn start(mac: &PreparedMac) -> Result<Self> {
-        let mut process = Command::new(holder_program()?)
+        let mut process = Command::new(built_example("scripts", "sandbox_holder")?)
             .arg(mac.folder.root())
             .stdout(Stdio::piped())
             .spawn()?;
@@ -39,13 +39,6 @@ impl Drop for Holder {
     fn drop(&mut self) {
         let _ = self.kill();
     }
-}
-
-/// The example `sandbox_holder`, which cargo builds beside the tests.
-fn holder_program() -> Result<PathBuf> {
-    let test = std::env::current_exe()?;
-    let profile = test.ancestors().nth(2).context("no target folder")?;
-    Ok(profile.join("examples/sandbox_holder"))
 }
 
 #[tokio::test]

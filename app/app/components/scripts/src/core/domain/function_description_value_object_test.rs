@@ -1,8 +1,7 @@
 use super::FunctionDescriptionValueObject;
 use crate::core::domain::function_value_object::FunctionValueObject;
 use crate::core::domain::schema_value_object::SchemaValueObject as Schema;
-use crate::core::mod_test::function;
-use crate::core::mod_test::{list, object, of_type, text};
+use crate::lib_test::{function, list, object, of_type, text};
 
 fn describe(parameters: Option<Schema>) -> FunctionDescriptionValueObject {
     FunctionDescriptionValueObject::of(&FunctionValueObject {

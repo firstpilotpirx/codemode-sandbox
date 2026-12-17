@@ -1,5 +1,7 @@
 //! A Mac made ready once for all tests with a real VM, by the program's own adapters.
 
+#[path = "../../../sources/tests/support/built_example.rs"]
+mod built_example;
 mod python_sdk;
 mod sandbox_slots;
 

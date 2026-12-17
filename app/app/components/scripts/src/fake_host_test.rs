@@ -7,22 +7,24 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 
-use super::call_handler_service::CallHandlerService;
-use super::channel_service::ChannelService;
-use super::clock_service::ClockService;
-use super::functions_service::FunctionsService;
-use super::port_errors::{ChannelError, RuntimeFilesError, SandboxError, SettingsError};
-use super::preparation_progress_service::PreparationProgressService;
-use super::runtime_service::RuntimeService;
-use super::sandbox_service::SandboxService;
-use super::script_value_object::ScriptValueObject;
+use super::ended_with;
+use crate::core::application::{
+    call_handler_service::CallHandlerService,
+    channel_service::ChannelService,
+    clock_service::ClockService,
+    functions_service::FunctionsService,
+    port_errors::{ChannelError, RuntimeFilesError, SandboxError, SettingsError},
+    preparation_progress_service::PreparationProgressService,
+    runtime_service::RuntimeService,
+    sandbox_service::SandboxService,
+    script_value_object::ScriptValueObject,
+};
 use crate::core::domain::function_call_value_object::{CallError, FunctionCallValueObject};
 use crate::core::domain::function_catalog_value_object::FunctionCatalogValueObject;
 use crate::core::domain::limits_value_object::LimitsValueObject;
 use crate::core::domain::preparation_step_enum::{PreparationStepEnum, RuntimeVersionsValueObject};
 use crate::core::domain::sandbox_value_object::{SandboxSpecValueObject, SandboxValueObject};
 use crate::core::domain::script_result_value_object::{ScriptEndingEnum, ScriptResultValueObject};
-use crate::core::mod_test::ended_with;
 
 const TIME_LIMIT: Duration = Duration::from_secs(120);
 const MAX_TIME_LIMIT: Duration = Duration::from_mins(10);

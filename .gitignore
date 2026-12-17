@@ -4,6 +4,9 @@ target/
 # Records of the last `just check`
 /.qa
 
+# Coverage data of a source the tests start without the variables of the test run
+*.profraw
+
 # Release builds
 /dist
 

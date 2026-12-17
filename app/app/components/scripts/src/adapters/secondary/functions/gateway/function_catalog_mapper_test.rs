@@ -1,5 +1,5 @@
 use super::{FunctionListResponse, FunctionResponse, UnavailableSourceResponse, catalog_from};
-use crate::core::mod_test::{object, of_type, text, two_sources};
+use crate::lib_test::{object, of_type, text, two_sources};
 
 #[test]
 fn keeps_names_texts_schemas_and_missing_sources() {

@@ -1,6 +1,6 @@
 use super::matches_text;
 use crate::core::application::search_functions_use_case::FunctionMatchesValueObject;
-use crate::core::mod_test::{function, two_sources};
+use crate::lib_test::{function, two_sources};
 
 fn matches() -> FunctionMatchesValueObject {
     FunctionMatchesValueObject {

@@ -15,7 +15,3 @@ pub(crate) mod sandbox_service;
 pub(crate) mod script_call_handler;
 pub(crate) mod script_value_object;
 pub(crate) mod search_functions_use_case;
-
-#[cfg(test)]
-#[path = "mod_test.rs"]
-pub(crate) mod mod_test;

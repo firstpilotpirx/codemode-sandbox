@@ -1,6 +1,6 @@
 use super::PythonTypeValueObject;
 use crate::core::domain::schema_value_object::SchemaValueObject as Schema;
-use crate::core::mod_test::{list, object, of_type, text};
+use crate::lib_test::{list, object, of_type, text};
 
 fn read(schema: &Schema) -> PythonTypeValueObject {
     PythonTypeValueObject::from_schema(schema, schema)

@@ -1,14 +1,16 @@
-//! Short builders of domain values for the tests of `core/`.
+//! What the unit tests of several layers share: short builders of domain values and one fake host.
 
-use super::domain::error_tail_value_object::ErrorTailValueObject;
-use super::domain::function_catalog_value_object::{
+pub(crate) mod fake_host_test;
+
+use crate::core::domain::error_tail_value_object::ErrorTailValueObject;
+use crate::core::domain::function_catalog_value_object::{
     FunctionCatalogValueObject, UnavailableSourceValueObject,
 };
-use super::domain::function_id_value_object::FunctionIdValueObject;
-use super::domain::function_value_object::FunctionValueObject;
-use super::domain::printed_output_value_object::PrintedOutputValueObject;
-use super::domain::schema_value_object::SchemaValueObject;
-use super::domain::script_result_value_object::{ScriptEndingEnum, ScriptResultValueObject};
+use crate::core::domain::function_id_value_object::FunctionIdValueObject;
+use crate::core::domain::function_value_object::FunctionValueObject;
+use crate::core::domain::printed_output_value_object::PrintedOutputValueObject;
+use crate::core::domain::schema_value_object::SchemaValueObject;
+use crate::core::domain::script_result_value_object::{ScriptEndingEnum, ScriptResultValueObject};
 
 const RESULT_BYTES: usize = 64;
 

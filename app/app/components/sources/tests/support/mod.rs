@@ -1,41 +1,20 @@
 //! What the tests with a real source share.
 
+mod built_example;
+
 use std::{
     collections::BTreeMap,
     env, fs,
     path::{Path, PathBuf},
-    process::Command,
 };
 
-use anyhow::{Context, ensure};
+use built_example::built_example;
 use sources::{SourcesConfig, SourcesGateway};
 use tempfile::TempDir;
 
 /// Builds the test source of `examples/test_source.rs` and returns its path.
 pub(crate) fn test_source() -> anyhow::Result<PathBuf> {
-    let test = env::current_exe()?;
-    let profile = test
-        .parent()
-        .and_then(Path::parent)
-        .context("the test runs outside a target folder")?;
-    let target = profile
-        .parent()
-        .context("the profile has no target folder")?;
-    let built = Command::new(env!("CARGO"))
-        .args([
-            "build",
-            "--quiet",
-            "--locked",
-            "--offline",
-            "--package",
-            "sources",
-        ])
-        .args(["--example", "test_source", "--target-dir"])
-        .arg(target)
-        .current_dir(env!("CARGO_MANIFEST_DIR"))
-        .status()?;
-    ensure!(built.success(), "the test source does not build");
-    Ok(profile.join("examples").join("test_source"))
+    built_example("sources", "test_source")
 }
 
 /// One entry of the settings that starts `program`.

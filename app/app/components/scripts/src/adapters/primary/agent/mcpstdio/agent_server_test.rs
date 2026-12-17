@@ -7,7 +7,7 @@ use super::{
     AgentServer, CleanUpSandboxesUseCase, DescribeFunctionsUseCase, RunScriptUseCase,
     SearchFunctionsUseCase,
 };
-use crate::core::application::mod_test::FakeHost;
+use crate::lib_test::fake_host_test::FakeHost;
 
 fn server(host: &Arc<FakeHost>) -> AgentServer {
     AgentServer::new(

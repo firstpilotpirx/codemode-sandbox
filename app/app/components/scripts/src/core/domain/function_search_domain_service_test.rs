@@ -1,6 +1,6 @@
 use super::{FunctionSearchDomainService, MAX_MATCHES};
 use crate::core::domain::function_value_object::FunctionValueObject;
-use crate::core::mod_test::function;
+use crate::lib_test::function;
 
 fn found<'a>(functions: &'a [FunctionValueObject], query: &str) -> Vec<&'a str> {
     FunctionSearchDomainService::search(functions, query)

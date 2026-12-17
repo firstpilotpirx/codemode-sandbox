@@ -6,7 +6,7 @@ use crate::core::domain::function_description_value_object::{
     FunctionDescriptionValueObject, ParameterDescriptionValueObject,
 };
 use crate::core::domain::function_id_value_object::FunctionIdValueObject;
-use crate::core::mod_test::two_sources;
+use crate::lib_test::two_sources;
 
 fn parameter(name: &str, is_required: bool, meaning: &str) -> ParameterDescriptionValueObject {
     ParameterDescriptionValueObject {

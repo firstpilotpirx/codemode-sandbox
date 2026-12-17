@@ -5,7 +5,7 @@ use tokio_util::task::TaskTracker;
 
 use super::super::mod_test::{arguments, texts};
 use super::{AgentTool, RunScriptTool, RunScriptUseCase};
-use crate::core::application::mod_test::FakeHost;
+use crate::lib_test::fake_host_test::FakeHost;
 
 fn tool(host: &Arc<FakeHost>) -> RunScriptTool {
     let use_case = RunScriptUseCase::new(

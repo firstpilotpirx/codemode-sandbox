@@ -1,5 +1,5 @@
 use super::{SchemaValueObject, schema_from};
-use crate::core::mod_test::{list, object, text};
+use crate::lib_test::{list, object, text};
 
 #[test]
 fn keeps_every_kind_of_node_and_the_order_of_members() {

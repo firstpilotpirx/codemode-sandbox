@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
 use super::{FunctionMatchesValueObject, SearchFunctionsQuery, SearchFunctionsUseCase};
-use crate::core::application::mod_test::{FakeHost, run_now};
 use crate::core::application::port_errors::SettingsError;
 use crate::core::domain::function_catalog_value_object::FunctionCatalogValueObject;
-use crate::core::mod_test::two_sources;
+use crate::lib_test::fake_host_test::{FakeHost, run_now};
+use crate::lib_test::two_sources;
 
 fn search(
     catalog: Result<FunctionCatalogValueObject, SettingsError>,

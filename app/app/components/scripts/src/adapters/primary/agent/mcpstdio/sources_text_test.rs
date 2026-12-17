@@ -1,5 +1,5 @@
 use super::{no_sources_text, unavailable_text};
-use crate::core::mod_test::two_sources;
+use crate::lib_test::two_sources;
 
 #[test]
 fn without_sources_the_text_shows_the_file_and_an_entry() {

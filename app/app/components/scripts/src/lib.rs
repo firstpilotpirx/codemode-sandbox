@@ -70,3 +70,7 @@ pub use crate::core::domain::script_result_value_object::{
     ScriptEndingEnum, ScriptResultValueObject,
 };
 pub use crate::scripts_config::{ScriptsConfig, ScriptsConfigError};
+
+#[cfg(test)]
+#[path = "lib_test.rs"]
+mod lib_test;

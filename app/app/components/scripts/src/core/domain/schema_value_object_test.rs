@@ -1,5 +1,5 @@
 use super::{SchemaValueObject as Schema, quoted};
-use crate::core::mod_test::{list, object, text};
+use crate::lib_test::{list, object, text};
 
 #[test]
 fn a_reference_is_followed_by_its_path() {
