@@ -45,6 +45,9 @@ None that blocks. Settled in the design notes; the owner may overrule:
 - Until `call-control` lands, GitHub runs in its own read-only mode.
 - All files live in `~/.codemode-sandbox/`.
 
+Decided by the owner on 2026-12-17: `setup` may download `libkrunfw` (GPL-2.0-only and LGPL-2.1-only parts) from the
+microsandbox release; the program neither ships nor hosts it.
+
 ## Kept apart
 
 - `call-control`, `project-folder-access`, `sdk-languages-and-vm-pool`, `remote-sources`: each widens this path in one direction; this change stays thin so a wrong fit shows early.
