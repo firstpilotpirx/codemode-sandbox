@@ -9,7 +9,9 @@ is prepared for it.
 
 ### Requirement: One script, one result
 
-The program SHALL run a script that the agent sends and SHALL return what the script printed to its standard output as the one result; the program MAY add short notes of its own, kept apart from it. Nothing a source answered SHALL reach the agent unless the script printed it.
+The program SHALL run a script that the agent sends and SHALL return what the script printed to its standard output as
+the one result; the program MAY add short notes of its own, kept apart from it. Nothing a source answered SHALL reach
+the agent unless the script printed it.
 
 #### Scenario: A script returns a short result
 
@@ -34,7 +36,9 @@ The program SHALL run a script that the agent sends and SHALL return what the sc
 
 ### Requirement: A failed script is a failure
 
-The program SHALL report a script as failed whenever it did not end by itself with a success code: an error in the script, a stop by the time limit, a lost sandbox. It SHALL NOT report a failed script as a success, even when the script printed something before.
+The program SHALL report a script as failed whenever it did not end by itself with a success code: an error in the
+script, a stop by the time limit, a lost sandbox. It SHALL NOT report a failed script as a success, even when the
+script printed something before.
 
 #### Scenario: A script has an error
 
@@ -65,7 +69,9 @@ The program SHALL report a script as failed whenever it did not end by itself wi
 
 ### Requirement: Time limit
 
-The program SHALL stop a script that runs longer than its time limit. The limit of a script with the SDK SHALL be 120 seconds unless the settings or the agent's request set another one; the agent's request SHALL NOT exceed the maximum in the settings.
+The program SHALL stop a script that runs longer than its time limit. The limit of a script with the SDK SHALL be 120
+seconds unless the settings or the agent's request set another one; the agent's request SHALL NOT exceed the maximum
+in the settings.
 
 #### Scenario: A script never ends
 
@@ -83,7 +89,8 @@ The program SHALL stop a script that runs longer than its time limit. The limit 
 
 ### Requirement: Isolation
 
-A script SHALL have no network and SHALL see neither keys nor any file of the Mac that the user did not allow. Each script SHALL get a fresh sandbox that is deleted afterwards.
+A script SHALL have no network and SHALL see neither keys nor any file of the Mac that the user did not allow. Each
+script SHALL get a fresh sandbox that is deleted afterwards.
 
 #### Scenario: A script tries the network
 
@@ -112,7 +119,9 @@ A script SHALL have no network and SHALL see neither keys nor any file of the Ma
 
 ### Requirement: No leftovers
 
-The program SHALL leave no sandbox behind: not after a success, a failure or a time limit, and not after its own end. At start it SHALL remove sandboxes left by a program that was killed, and SHALL NOT touch those of another running program.
+The program SHALL leave no sandbox behind: not after a success, a failure or a time limit, and not after its own end.
+At start it SHALL remove sandboxes left by a program that was killed, and SHALL NOT touch those of another running
+program.
 
 #### Scenario: The agent disconnects in the middle of a script
 
@@ -130,7 +139,8 @@ The program SHALL leave no sandbox behind: not after a success, a failure or a t
 
 ### Requirement: Getting ready to run
 
-The program SHALL fetch what it needs to run scripts by one command, SHALL use a fetched file only when its hash is the known one, and SHALL NOT fetch anything while a script waits.
+The program SHALL fetch what it needs to run scripts by one command, SHALL use a fetched file only when its hash is
+the known one, and SHALL NOT fetch anything while a script waits.
 
 #### Scenario: The first preparation
 
