@@ -4,7 +4,7 @@
 
 See proposal.md for the motivation. The program today only parses arguments (`app/app/apps/codemode-sandbox`); there is
 no component yet. This document is written from [the design notes](assets/design-notes.md) and
-[ADR-003](../../../docs/decisions/ADR-003-sandbox-runtime.md). Where they differ, this document says so and wins.
+[ADR-003](../../../../docs/decisions/ADR-003-sandbox-runtime.md). Where they differ, this document says so and wins.
 
 What binds the approach:
 
