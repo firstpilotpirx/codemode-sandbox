@@ -19,7 +19,7 @@ impl ClosestNamesDomainService {
         let wanted = wanted.to_lowercase();
         let mut ranked: Vec<_> = known
             .into_iter()
-            .filter_map(|id| Some((distance_to(id, &wanted)?, id)))
+            .filter_map(|id| ranked_by_distance(id, &wanted))
             .collect();
         ranked.sort();
         ranked
@@ -28,6 +28,13 @@ impl ClosestNamesDomainService {
             .map(|(_, id)| id.clone())
             .collect()
     }
+}
+
+fn ranked_by_distance<'a>(
+    id: &'a FunctionIdValueObject,
+    wanted: &str,
+) -> Option<(usize, &'a FunctionIdValueObject)> {
+    distance_to(id, wanted).map(|distance| (distance, id))
 }
 
 /// The letters to change, with or without the source; `None` when that is more than half of them.

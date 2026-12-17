@@ -1,7 +1,5 @@
 //! A script's call of a function.
 
-use std::fmt::{self, Display, Formatter};
-
 /// What a script asks for; nothing in it is trusted.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FunctionCallValueObject {
@@ -11,36 +9,29 @@ pub struct FunctionCallValueObject {
     pub arguments: String,
 }
 
-/// What kind of trouble a call met.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// What kind of trouble a call met, printed as the word a script reads.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum CallErrorKindEnum {
     /// The source answered with an error.
+    #[error("refused")]
     Refused,
     /// The source did not answer in time.
+    #[error("no_answer")]
     NoAnswer,
     /// The source could not be started or ended.
+    #[error("source_unavailable")]
     SourceUnavailable,
+    #[error("unknown_function")]
     UnknownFunction,
     /// The call itself could not be read.
+    #[error("bad_request")]
     BadRequest,
     /// The call passed one of the program's limits.
+    #[error("limit_passed")]
     LimitPassed,
     /// The settings hold a mistake.
+    #[error("settings")]
     Settings,
-}
-
-impl Display for CallErrorKindEnum {
-    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
-        formatter.write_str(match self {
-            Self::Refused => "refused",
-            Self::NoAnswer => "no_answer",
-            Self::SourceUnavailable => "source_unavailable",
-            Self::UnknownFunction => "unknown_function",
-            Self::BadRequest => "bad_request",
-            Self::LimitPassed => "limit_passed",
-            Self::Settings => "settings",
-        })
-    }
 }
 
 /// A call that gave no answer.

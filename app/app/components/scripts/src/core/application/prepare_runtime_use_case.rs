@@ -9,7 +9,8 @@ use crate::core::application::runtime_service::RuntimeService;
 use crate::core::application::sandbox_service::SandboxService;
 use crate::core::application::script_value_object::ScriptValueObject;
 use crate::core::domain::preparation_step_enum::PreparationStepEnum;
-use crate::core::domain::sandbox_value_object::SandboxSpecValueObject;
+use crate::core::domain::sandbox_value_object::{SandboxSpecValueObject, SandboxValueObject};
+use crate::core::domain::script_result_value_object::ScriptResultValueObject;
 
 /// How a preparation went well.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -59,33 +60,60 @@ impl PrepareRuntimeUseCase {
         if self.runtime.is_ready().await {
             return Ok(PreparationOutcomeEnum::AlreadyReady);
         }
-        let progress = self.progress.as_ref();
-        self.step(PreparationStepEnum::VmRuntime, async {
-            Ok(self.runtime.install(progress).await?)
-        })
-        .await?;
+        self.prepare()
+            .await
+            .map(|()| PreparationOutcomeEnum::Prepared)
+    }
 
+    /// Does every step in its order.
+    async fn prepare(&self) -> Result<(), PrepareRuntimeError> {
+        self.step(PreparationStepEnum::VmRuntime, self.install())
+            .await?;
         let script = ScriptValueObject::test_script();
+        let sandbox = self
+            .step(PreparationStepEnum::PythonImage, self.fetch_image(&script))
+            .await?;
+        self.step(
+            PreparationStepEnum::TestScript,
+            self.prove(&sandbox, &script),
+        )
+        .await
+    }
+
+    async fn install(&self) -> Result<(), PrepareRuntimeError> {
+        Ok(self.runtime.install(self.progress.as_ref()).await?)
+    }
+
+    /// Fetches the image and gives the sandbox that was made from it.
+    async fn fetch_image(
+        &self,
+        script: &ScriptValueObject,
+    ) -> Result<SandboxValueObject, PrepareRuntimeError> {
         let spec = SandboxSpecValueObject {
             time_limit: script.time_limit,
         };
-        let sandbox = self
-            .step(PreparationStepEnum::PythonImage, async {
-                Ok(self.sandboxes.create_with_fetch(spec, progress).await?)
-            })
-            .await?;
+        let progress = self.progress.as_ref();
+        Ok(self.sandboxes.create_with_fetch(spec, progress).await?)
+    }
 
-        self.step(PreparationStepEnum::TestScript, async {
-            let result = self.sandboxes.run(&sandbox, &script).await;
-            self.sandboxes.destroy(&sandbox).await;
-            let result = result?;
-            if !result.is_success() {
-                return Err(PrepareRuntimeError::TestScript(result.error_tail.text()));
-            }
-            Ok(self.runtime.mark_ready().await?)
-        })
-        .await?;
-        Ok(PreparationOutcomeEnum::Prepared)
+    /// Records the runtime as ready once the test script ran.
+    async fn prove(
+        &self,
+        sandbox: &SandboxValueObject,
+        script: &ScriptValueObject,
+    ) -> Result<(), PrepareRuntimeError> {
+        self.run_test(sandbox, script).await?;
+        Ok(self.runtime.mark_ready().await?)
+    }
+
+    async fn run_test(
+        &self,
+        sandbox: &SandboxValueObject,
+        script: &ScriptValueObject,
+    ) -> Result<(), PrepareRuntimeError> {
+        let result = self.sandboxes.run(sandbox, script).await;
+        self.sandboxes.destroy(sandbox).await;
+        require_success(&result?)
     }
 
     /// Does one step and reports its start and its end.
@@ -103,6 +131,14 @@ impl PrepareRuntimeUseCase {
             self.progress.failed(step);
         }
         outcome
+    }
+}
+
+fn require_success(result: &ScriptResultValueObject) -> Result<(), PrepareRuntimeError> {
+    if result.is_success() {
+        Ok(())
+    } else {
+        Err(PrepareRuntimeError::TestScript(result.error_tail.text()))
     }
 }
 

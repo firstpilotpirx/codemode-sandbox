@@ -21,11 +21,12 @@ impl RuntimeVersionsValueObject {
     /// What a step brings, when it brings something.
     #[must_use]
     pub fn of(&self, step: PreparationStepEnum) -> Option<&str> {
-        match step {
-            PreparationStepEnum::VmRuntime => Some(&self.runtime),
-            PreparationStepEnum::PythonImage => Some(&self.image),
-            PreparationStepEnum::TestScript => None,
-        }
+        [
+            (PreparationStepEnum::VmRuntime, &self.runtime),
+            (PreparationStepEnum::PythonImage, &self.image),
+        ]
+        .into_iter()
+        .find_map(|(brought_by, version)| (brought_by == step).then_some(version.as_str()))
     }
 }
 

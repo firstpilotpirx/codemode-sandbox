@@ -27,14 +27,15 @@ impl LimitsValueObject {
         &self,
         asked: Option<Duration>,
     ) -> Result<Duration, TimeLimitTooLongError> {
-        match asked {
-            Some(asked) if asked > self.max_time_limit => Err(TimeLimitTooLongError {
-                asked,
-                maximum: self.max_time_limit,
-            }),
-            Some(asked) => Ok(asked),
-            None => Ok(self.time_limit),
+        asked.map_or(Ok(self.time_limit), |asked| self.allowed(asked))
+    }
+
+    fn allowed(&self, asked: Duration) -> Result<Duration, TimeLimitTooLongError> {
+        let maximum = self.max_time_limit;
+        if asked > maximum {
+            return Err(TimeLimitTooLongError { asked, maximum });
         }
+        Ok(asked)
     }
 }
 

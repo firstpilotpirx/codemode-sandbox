@@ -74,21 +74,37 @@ impl RunScriptUseCase {
         &self,
         command: RunScriptCommand,
     ) -> Result<ScriptResultValueObject, RunScriptError> {
-        let limits = self.functions.read_limits().await?;
-        let time_limit = limits.time_limit_for(command.time_limit)?;
-        if !self.runtime.is_ready().await {
-            return Err(RunScriptError::NotPrepared);
-        }
-        let script = ScriptValueObject {
-            code: command.code,
-            time_limit,
-            result_bytes: limits.result_bytes,
-        };
-        let spec = SandboxSpecValueObject { time_limit };
-        let sandbox = self.sandboxes.create(spec).await?;
+        let script = self.script_of(command).await?;
+        let sandbox = self.create_sandbox(&script).await?;
         let outcome = self.run_in(&sandbox, &script).await;
         self.sandboxes.destroy(&sandbox).await;
         outcome
+    }
+
+    /// The script with the limits the settings give it at this moment.
+    async fn script_of(
+        &self,
+        command: RunScriptCommand,
+    ) -> Result<ScriptValueObject, RunScriptError> {
+        let limits = self.functions.read_limits().await?;
+        Ok(ScriptValueObject {
+            code: command.code,
+            time_limit: limits.time_limit_for(command.time_limit)?,
+            result_bytes: limits.result_bytes,
+        })
+    }
+
+    async fn create_sandbox(
+        &self,
+        script: &ScriptValueObject,
+    ) -> Result<SandboxValueObject, RunScriptError> {
+        if !self.runtime.is_ready().await {
+            return Err(RunScriptError::NotPrepared);
+        }
+        let spec = SandboxSpecValueObject {
+            time_limit: script.time_limit,
+        };
+        Ok(self.sandboxes.create(spec).await?)
     }
 
     async fn run_in(

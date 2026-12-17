@@ -6,9 +6,12 @@ use std::sync::Arc;
 use crate::core::application::functions_service::FunctionsService;
 use crate::core::application::port_errors::SettingsError;
 use crate::core::domain::closest_names_domain_service::ClosestNamesDomainService;
-use crate::core::domain::function_catalog_value_object::UnavailableSourceValueObject;
+use crate::core::domain::function_catalog_value_object::{
+    FunctionCatalogValueObject, UnavailableSourceValueObject,
+};
 use crate::core::domain::function_description_value_object::FunctionDescriptionValueObject;
 use crate::core::domain::function_id_value_object::FunctionIdValueObject;
+use crate::core::domain::function_value_object::FunctionValueObject;
 
 /// The most functions described at once.
 pub const MAX_DESCRIBED: usize = 20;
@@ -64,30 +67,52 @@ impl DescribeFunctionsUseCase {
         &self,
         query: DescribeFunctionsQuery,
     ) -> Result<DescribedFunctionsValueObject, DescribeFunctionsError> {
-        if !(1..=MAX_DESCRIBED).contains(&query.names.len()) {
-            return Err(DescribeFunctionsError::WrongCount(query.names.len()));
-        }
+        let names = counted(query.names)?;
         let catalog = self.functions.list().await?;
-        let mut described = DescribedFunctionsValueObject {
-            found: Vec::new(),
-            unknown: Vec::new(),
-            has_no_sources: catalog.has_no_sources(),
-            unavailable: catalog.unavailable,
-        };
-        for name in query.names {
-            let mut functions = catalog.functions.iter();
-            if let Some(function) = functions.find(|function| function.id.as_str() == name) {
-                let description = FunctionDescriptionValueObject::of(function);
-                described.found.push(description);
-            } else {
-                let known = catalog.functions.iter().map(|function| &function.id);
-                let closest = ClosestNamesDomainService::closest(known, &name);
-                let unknown = UnknownFunctionValueObject { name, closest };
-                described.unknown.push(unknown);
-            }
-        }
-        Ok(described)
+        Ok(described(catalog, names))
     }
+}
+
+/// The names, when there are neither none nor too many.
+fn counted(names: Vec<String>) -> Result<Vec<String>, DescribeFunctionsError> {
+    if (1..=MAX_DESCRIBED).contains(&names.len()) {
+        Ok(names)
+    } else {
+        Err(DescribeFunctionsError::WrongCount(names.len()))
+    }
+}
+
+fn described(
+    catalog: FunctionCatalogValueObject,
+    names: Vec<String>,
+) -> DescribedFunctionsValueObject {
+    let (found, unknown): (Vec<_>, Vec<_>) = names
+        .into_iter()
+        .map(|name| describe_one(&catalog.functions, name))
+        .partition(Result::is_ok);
+    DescribedFunctionsValueObject {
+        found: found.into_iter().flatten().collect(),
+        unknown: unknown.into_iter().filter_map(Result::err).collect(),
+        has_no_sources: catalog.has_no_sources(),
+        unavailable: catalog.unavailable,
+    }
+}
+
+fn describe_one(
+    functions: &[FunctionValueObject],
+    name: String,
+) -> Result<FunctionDescriptionValueObject, UnknownFunctionValueObject> {
+    functions
+        .iter()
+        .find(|function| function.id.as_str() == name)
+        .map(FunctionDescriptionValueObject::of)
+        .ok_or_else(|| unknown(functions, name))
+}
+
+fn unknown(functions: &[FunctionValueObject], name: String) -> UnknownFunctionValueObject {
+    let known = functions.iter().map(|function| &function.id);
+    let closest = ClosestNamesDomainService::closest(known, &name);
+    UnknownFunctionValueObject { name, closest }
 }
 
 impl Debug for DescribeFunctionsUseCase {

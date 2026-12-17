@@ -55,12 +55,20 @@ impl FunctionIdValueObject {
 
 /// Whether Python accepts the text as a name.
 pub(crate) fn is_python_name(text: &str) -> bool {
-    !text.starts_with(|first: char| first.is_ascii_digit())
-        && !text.is_empty()
-        && text
-            .chars()
-            .all(|character| character.is_ascii_alphanumeric() || character == '_')
-        && !PYTHON_KEYWORDS.contains(&text)
+    has_name_letters(text) && !PYTHON_KEYWORDS.contains(&text)
+}
+
+fn has_name_letters(text: &str) -> bool {
+    let begins_well = text.chars().next().is_some_and(may_begin_name);
+    begins_well && text.chars().all(may_stand_in_name)
+}
+
+const fn may_begin_name(character: char) -> bool {
+    character.is_ascii_alphabetic() || character == '_'
+}
+
+const fn may_stand_in_name(character: char) -> bool {
+    character.is_ascii_alphanumeric() || character == '_'
 }
 
 #[cfg(test)]

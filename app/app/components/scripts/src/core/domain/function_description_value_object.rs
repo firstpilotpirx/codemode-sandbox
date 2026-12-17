@@ -7,6 +7,12 @@ use crate::core::domain::schema_value_object::{SchemaValueObject, quoted};
 
 const ANY_PARAMETERS: &str = "**parameters: Any";
 
+/// The entries that take a schema's members from other schemas.
+const COMBINATIONS: [&str; 4] = ["$ref", "anyOf", "oneOf", "allOf"];
+
+/// A value to show for each simple type.
+const EXAMPLES: [(&str, &str); 3] = [("int", "5"), ("str", "\"text\""), ("bool", "True")];
+
 /// How many references may stand between a function and its parameters.
 const MAX_REFERENCES: usize = 8;
 
@@ -39,28 +45,53 @@ pub struct FunctionDescriptionValueObject {
 impl FunctionDescriptionValueObject {
     #[must_use]
     pub fn of(function: &FunctionValueObject) -> Self {
-        let root = function.parameters.as_ref();
-        let named = root.map(resolved).filter(|schema| has_known_names(schema));
-        let parameters = match (root, named) {
-            (Some(root), Some(schema)) => parameters_of(schema, root),
-            (Some(_) | None, _) => Vec::new(),
-        };
-        let takes = if named.is_some() {
-            parameter_list(&parameters)
-        } else {
-            ANY_PARAMETERS.to_owned()
-        };
-        let answer = function
+        let takes = TakenParameters::of(function.parameters.as_ref());
+        let gives = function
             .answer
             .as_ref()
-            .map(|schema| PythonTypeValueObject::from_schema(schema, schema));
-        let gives = answer.as_ref().map_or("Any", |answer| answer.text.as_str());
+            .map_or_else(PythonTypeValueObject::any, PythonTypeValueObject::from_root);
+        let path = function.id.python_path();
         Self {
-            signature: format!("{}({takes}) -> {gives}", function.id.python_path()),
+            signature: format!("{path}({}) -> {}", takes.text, gives.text),
             text: function.description.trim().to_owned(),
-            parameters_original: root.filter(|_| named.is_none()).map(ToString::to_string),
-            answer_original: answer.and_then(|answer| answer.original),
-            parameters,
+            parameters: takes.listed,
+            parameters_original: takes.original,
+            answer_original: gives.original,
+        }
+    }
+}
+
+/// What stands between the brackets of a signature, and what is behind it.
+struct TakenParameters {
+    text: String,
+    listed: Vec<ParameterDescriptionValueObject>,
+    /// The source's own text when its parameters have no names to list.
+    original: Option<String>,
+}
+
+impl TakenParameters {
+    fn of(root: Option<&SchemaValueObject>) -> Self {
+        root.and_then(Self::named)
+            .unwrap_or_else(|| Self::unnamed(root))
+    }
+
+    fn named(root: &SchemaValueObject) -> Option<Self> {
+        let schema = resolved(root);
+        has_known_names(schema).then(|| {
+            let listed = parameters_of(schema, root);
+            Self {
+                text: parameter_list(&listed),
+                listed,
+                original: None,
+            }
+        })
+    }
+
+    fn unnamed(root: Option<&SchemaValueObject>) -> Self {
+        Self {
+            text: ANY_PARAMETERS.to_owned(),
+            listed: Vec::new(),
+            original: root.map(ToString::to_string),
         }
     }
 }
@@ -103,10 +134,14 @@ fn resolved(root: &SchemaValueObject) -> &SchemaValueObject {
 /// Whether the schema lists its parameters, be it none.
 fn has_known_names(schema: &SchemaValueObject) -> bool {
     let is_object = schema.member("type").and_then(SchemaValueObject::text) == Some("object");
-    let is_open = ["$ref", "anyOf", "oneOf", "allOf"]
+    schema.member("properties").is_some() || is_object && !is_open(schema)
+}
+
+/// Whether the schema takes its members from other schemas.
+fn is_open(schema: &SchemaValueObject) -> bool {
+    COMBINATIONS
         .iter()
-        .any(|other| schema.member(other).is_some());
-    schema.member("properties").is_some() || is_object && !is_open
+        .any(|other| schema.member(other).is_some())
 }
 
 /// Those Python can name first; in both parts the required ones first.
@@ -139,30 +174,33 @@ fn parameter_list(parameters: &[ParameterDescriptionValueObject]) -> String {
     let (mapped, named): (Vec<_>, Vec<_>) = parameters
         .iter()
         .partition(|parameter| parameter.call_form.is_some());
-    let mut parts: Vec<String> = named
-        .iter()
-        .map(|parameter| {
-            let default = if parameter.is_required { "" } else { " = ..." };
-            format!("{}: {}{default}", parameter.name, parameter.type_text)
-        })
+    let parts: Vec<String> = named
+        .into_iter()
+        .map(named_text)
+        .chain(mapped_text(&mapped))
         .collect();
-    if !mapped.is_empty() {
-        let members: Vec<_> = mapped
-            .iter()
-            .map(|parameter| format!("{}: {}", quoted(&parameter.name), parameter.type_text))
-            .collect();
-        parts.push(format!("**{{{}}}", members.join(", ")));
-    }
     parts.join(", ")
 }
 
+fn named_text(parameter: &ParameterDescriptionValueObject) -> String {
+    let default = if parameter.is_required { "" } else { " = ..." };
+    format!("{}: {}{default}", parameter.name, parameter.type_text)
+}
+
+/// The parameters Python cannot name, as one map.
+fn mapped_text(parameters: &[&ParameterDescriptionValueObject]) -> Option<String> {
+    let members: Vec<_> = parameters
+        .iter()
+        .map(|parameter| format!("{}: {}", quoted(&parameter.name), parameter.type_text))
+        .collect();
+    (!members.is_empty()).then(|| format!("**{{{}}}", members.join(", ")))
+}
+
 fn example_of(type_text: &str) -> &str {
-    match type_text {
-        "int" => "5",
-        "str" => "\"text\"",
-        "bool" => "True",
-        _ => "...",
-    }
+    EXAMPLES
+        .iter()
+        .find(|(name, _)| *name == type_text)
+        .map_or("...", |(_, example)| example)
 }
 
 #[cfg(test)]

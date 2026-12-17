@@ -47,10 +47,11 @@ impl SearchFunctionsUseCase {
         query: SearchFunctionsQuery,
     ) -> Result<FunctionMatchesValueObject, SettingsError> {
         let catalog = self.functions.list().await?;
-        let searched = catalog.functions.iter().filter(|function| {
-            let source = query.source.as_deref();
-            source.is_none_or(|source| function.id.source() == source)
-        });
+        let source = query.source.as_deref();
+        let searched = catalog
+            .functions
+            .iter()
+            .filter(|function| is_from(function, source));
         let functions = FunctionSearchDomainService::search(searched, &query.words)
             .into_iter()
             .cloned()
@@ -62,6 +63,11 @@ impl SearchFunctionsUseCase {
             unavailable: catalog.unavailable,
         })
     }
+}
+
+/// Whether the function belongs to the named source, or no source is named.
+fn is_from(function: &FunctionValueObject, source: Option<&str>) -> bool {
+    source.is_none_or(|source| function.id.source() == source)
 }
 
 impl Debug for SearchFunctionsUseCase {

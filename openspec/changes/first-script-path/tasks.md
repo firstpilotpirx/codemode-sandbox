@@ -59,7 +59,7 @@ Needs: 1
       destroyed after each outcome
 - [x] 3.8 Green: the ports and the five use cases
 - [x] 3.9 Commit the group
-- [ ] 3.10 Split the functions of `scripts` to at most 3 branches (D16, R-136), the tests staying green; commit
+- [x] 3.10 Split the functions of `scripts` to at most 3 branches (D16, R-136), the tests staying green; commit
 
 ## 4. Scripts: the agent's entry
 

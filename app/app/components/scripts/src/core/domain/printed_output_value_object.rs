@@ -63,8 +63,15 @@ fn split_end(bytes: &[u8]) -> usize {
         .utf8_chunks()
         .last()
         .map_or(&[][..], |chunk| chunk.invalid());
-    let only_begins = std::str::from_utf8(end).is_err_and(|error| error.error_len().is_none());
-    if only_begins { end.len() } else { 0 }
+    if only_begins_character(end) {
+        end.len()
+    } else {
+        0
+    }
+}
+
+fn only_begins_character(bytes: &[u8]) -> bool {
+    std::str::from_utf8(bytes).is_err_and(|error| error.error_len().is_none())
 }
 
 #[cfg(test)]
