@@ -10,7 +10,7 @@ fn error_kind(arguments: &[&str]) -> ErrorKind {
 }
 
 #[test]
-fn lists_the_version_and_help_commands() {
+fn lists_its_commands_in_the_order_a_user_needs_them() {
     let definition = definition();
 
     let names: Vec<_> = definition
@@ -18,7 +18,7 @@ fn lists_the_version_and_help_commands() {
         .map(clap::Command::get_name)
         .collect();
 
-    assert_eq!(names, ["version", "help"]);
+    assert_eq!(names, ["setup", "serve", "version", "help"]);
 }
 
 #[test]

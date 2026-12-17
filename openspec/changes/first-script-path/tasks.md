@@ -110,23 +110,23 @@ Files: `app/app/apps/codemode-sandbox/`, `app/app/components/scripts/src/scripts
 `scripts/run-e2e.sh`, `scripts/file-types.tsv`
 Needs: 4, 5
 
-- [ ] 6.1 Red: the help text of the mock and its two new commands
-- [ ] 6.2 Green: `serve` and `setup` wired in the program; the line "cannot run scripts yet" is gone
-- [ ] 6.3 Red: component "The sandbox dies during a script", "Two scripts at the same time", "The program was killed
+- [x] 6.1 Red: the help text of the mock and its two new commands
+- [x] 6.2 Green: `serve` and `setup` wired in the program; the line "cannot run scripts yet" is gone
+- [x] 6.3 Red: component "The sandbox dies during a script", "Two scripts at the same time", "The program was killed
       before", "A fetched file is not the known one" and "Preparing again"
-- [ ] 6.4 Green: make them pass
-- [ ] 6.5 Red: E2E "The first preparation", "A script before the preparation" and "There are no settings yet"; the shared
+- [x] 6.4 Green: make them pass
+- [x] 6.5 Red: E2E "The first preparation", "A script before the preparation" and "There are no settings yet"; the shared
       folder and the test source of D16 in `scripts/run-e2e.sh`
-- [ ] 6.6 Green: make them pass
-- [ ] 6.7 Red: E2E "A script returns a short result", "A script has an error" and "A script never ends"
-- [ ] 6.8 Green: make them pass
-- [ ] 6.9 Red: E2E "A script tries the network", "A script looks for the key", "Nothing stays for the next script" and "Two
+- [x] 6.6 Green: make them pass
+- [x] 6.7 Red: E2E "A script returns a short result", "A script has an error" and "A script never ends"
+- [x] 6.8 Green: make them pass
+- [x] 6.9 Red: E2E "A script tries the network", "A script looks for the key", "Nothing stays for the next script" and "Two
       scripts at the same time"
-- [ ] 6.10 Green: make them pass
-- [ ] 6.11 Red: E2E "The agent disconnects in the middle of a script", "The program was killed before" and "The program
+- [x] 6.10 Green: make them pass
+- [x] 6.11 Red: E2E "The agent disconnects in the middle of a script", "The program was killed before" and "The program
       ends"
-- [ ] 6.12 Green: the one way to end of D14
-- [ ] 6.13 Commit the group
+- [x] 6.12 Green: the one way to end of D14
+- [x] 6.13 Commit the group
 
 ## 7. Documents and version
 

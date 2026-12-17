@@ -1,5 +1,6 @@
 //! Runs the slice and component scenarios of `tests/features/`.
 
+mod release;
 #[path = "../../sources/tests/support/mod.rs"]
 mod sources_support;
 mod steps;

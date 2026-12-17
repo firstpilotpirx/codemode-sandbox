@@ -5,17 +5,19 @@ use std::{io, process::Command};
 const HELP: &str = concat!(
     "Run one script that calls many MCP tools, inside an isolated microVM\n",
     "\n",
-    "Early stage: this version cannot run scripts yet.\n",
-    "\n",
     "Usage: codemode-sandbox <COMMAND>\n",
     "\n",
     "Commands:\n",
+    "  setup    Download what is needed to run scripts (once, about 100 MB)\n",
+    "  serve    Run as an MCP server; an AI agent starts this, not you\n",
     "  version  Print the program's name and version\n",
     "  help     Print this list, or the help of one command\n",
     "\n",
     "Options:\n",
     "  -h, --help     Print help\n",
     "  -V, --version  Print version\n",
+    "\n",
+    "Files: ~/.codemode-sandbox (change with CODEMODE_SANDBOX_HOME)\n",
 );
 
 const UNKNOWN_COMMAND: &str = "\

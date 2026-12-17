@@ -1,18 +1,13 @@
-use std::fs::File;
-use std::sync::Arc;
-
 use anyhow::{Context, ensure};
 use cucumber::{given, then, when};
-use scripts::{PrepareRuntimeUseCase, RuntimeFilesError, SetupCommand, SetupScreen, TerminalStyle};
 use serde_json::json;
 
 use super::ScriptsWorld;
-use crate::support::{FakeHost, FakeScript, locked};
+use crate::support::FakeScript;
 
 const RESULT_LIMIT: usize = 65_536;
 const LONG_RESULT: usize = 5_242_880;
 const ONE_HOUR: u64 = 3600;
-const CHANGED_FILE: &str = "microsandbox-darwin-aarch64.tar.gz";
 
 #[given("a script that ends well and prints nothing")]
 async fn silent_script(world: &mut ScriptsWorld) -> anyhow::Result<()> {
@@ -38,27 +33,6 @@ async fn refusing_source(world: &mut ScriptsWorld) -> anyhow::Result<()> {
 #[given("the settings allow at most 10 minutes")]
 async fn ten_minutes(world: &mut ScriptsWorld) -> anyhow::Result<()> {
     world.start("[limits]\nmax_timeout_seconds = 600\n").await
-}
-
-#[given("a Mac without the files the program needs")]
-fn bare_mac(world: &mut ScriptsWorld) {
-    world.host = Arc::new(FakeHost::default());
-}
-
-#[given("a server that delivers a changed file")]
-fn changed_file(world: &mut ScriptsWorld) {
-    let error = RuntimeFilesError::UnknownFile {
-        file: CHANGED_FILE.to_owned(),
-        expected: "5dc0644162ea".to_owned(),
-        got: "91be0c77d2f3".to_owned(),
-    };
-    world.host = Arc::new(FakeHost::default());
-    *locked(&world.host.changed_file) = Some(error);
-}
-
-#[given("everything is already there")]
-fn ready_mac(world: &mut ScriptsWorld) {
-    world.host = Arc::new(FakeHost::that_is_ready());
 }
 
 #[when("the agent runs the script")]
@@ -93,23 +67,6 @@ async fn run_with_handled_error(world: &mut ScriptsWorld) -> anyhow::Result<()> 
 async fn run_for_an_hour(world: &mut ScriptsWorld) -> anyhow::Result<()> {
     let arguments = json!({ "language": "python", "code": "pass", "timeout_seconds": ONE_HOUR });
     world.ask("run_script", arguments).await
-}
-
-#[when("the user runs the preparation command")]
-async fn prepare(world: &mut ScriptsWorld) -> anyhow::Result<()> {
-    let folder = tempfile::tempdir()?;
-    let path = folder.path().join("output");
-    let style = TerminalStyle {
-        is_colored: false,
-        is_live: false,
-    };
-    let screen = Arc::new(SetupScreen::new(Box::new(File::create(&path)?), style));
-    let host = world.host.clone();
-    let use_case = PrepareRuntimeUseCase::new(host.clone(), host, screen.clone());
-    let command = SetupCommand::new(use_case, screen, "settings.toml".to_owned());
-    let is_ready = command.execute().await;
-    world.setup = Some((is_ready, std::fs::read_to_string(path)?));
-    Ok(())
 }
 
 #[then("the agent gets a success that says the script printed nothing")]
@@ -180,46 +137,5 @@ fn maximum_is_named(world: &mut ScriptsWorld) -> anyhow::Result<()> {
 fn script_does_not_start(world: &mut ScriptsWorld) -> anyhow::Result<()> {
     let events = world.host.events();
     ensure!(events == ["remove left over"], "{events:?}");
-    Ok(())
-}
-
-#[then("it ends well and fetches nothing")]
-fn nothing_is_fetched(world: &mut ScriptsWorld) -> anyhow::Result<()> {
-    let (is_ready, text) = world.setup.as_ref().context("nobody prepared")?;
-    ensure!(*is_ready && text.contains("nothing downloaded"), "{text}");
-    let events = world.host.events();
-    ensure!(events.is_empty(), "{events:?}");
-    Ok(())
-}
-
-#[then("it ends well and a script can run")]
-async fn script_can_run(world: &mut ScriptsWorld) -> anyhow::Result<()> {
-    let (is_ready, text) = world.setup.as_ref().context("nobody prepared")?;
-    ensure!(*is_ready && text.contains("\nReady. Next:\n"), "{text}");
-    world.connect("").await?;
-    world.run_script().await?;
-    world.success()?;
-    Ok(())
-}
-
-#[then("it fails with a message that names the file")]
-fn changed_file_is_named(world: &mut ScriptsWorld) -> anyhow::Result<()> {
-    let (is_ready, text) = world.setup.as_ref().context("nobody prepared")?;
-    ensure!(!is_ready, "the preparation ended well");
-    ensure!(
-        text.contains(&format!("{CHANGED_FILE} is not the known file")),
-        "{text}"
-    );
-    Ok(())
-}
-
-#[then("the file is not used")]
-async fn file_is_not_used(world: &mut ScriptsWorld) -> anyhow::Result<()> {
-    world.connect("").await?;
-    world.run_script().await?;
-    let texts = world.failure()?;
-    let expected = "The files for running scripts are missing. \
-                    Ask the user to run: codemode-sandbox setup";
-    ensure!(texts == [expected], "{texts:?}");
     Ok(())
 }

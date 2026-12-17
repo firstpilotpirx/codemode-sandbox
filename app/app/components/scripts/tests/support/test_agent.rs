@@ -30,7 +30,7 @@ pub(crate) struct ToolAnswer {
 }
 
 impl ToolAnswer {
-    fn of(result: &CallToolResult) -> anyhow::Result<Self> {
+    pub(crate) fn of(result: &CallToolResult) -> anyhow::Result<Self> {
         let texts = result
             .content
             .iter()

@@ -41,14 +41,3 @@ Feature: Running scripts
       Given a Mac without the files the program needs
       When the user runs the preparation command
       Then it ends well and a script can run
-
-    Scenario: A fetched file is not the known one
-      Given a server that delivers a changed file
-      When the user runs the preparation command
-      Then it fails with a message that names the file
-      And the file is not used
-
-    Scenario: Preparing again
-      Given everything is already there
-      When the user runs the preparation command
-      Then it ends well and fetches nothing

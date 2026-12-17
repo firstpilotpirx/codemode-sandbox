@@ -29,11 +29,15 @@ impl TerminalStyle {
         self.painted(text, AnsiColors::Green)
     }
 
-    pub(super) fn bad(self, text: &str) -> String {
+    /// The text as the mark of a failure.
+    #[must_use]
+    pub fn bad(self, text: &str) -> String {
         self.painted(text, AnsiColors::Red)
     }
 
-    pub(super) fn path(self, text: &str) -> String {
+    /// The text as the place of a file.
+    #[must_use]
+    pub fn path(self, text: &str) -> String {
         self.painted(text, AnsiColors::Cyan)
     }
 

@@ -2,6 +2,7 @@
 
 mod adapters;
 mod core;
+mod scripts_config;
 
 pub use crate::adapters::primary::agent::mcpstdio::agent_server::{AgentServer, AgentServerError};
 pub use crate::adapters::primary::preparation::cli::setup_command::SetupCommand;
@@ -68,3 +69,4 @@ pub use crate::core::domain::schema_value_object::SchemaValueObject;
 pub use crate::core::domain::script_result_value_object::{
     ScriptEndingEnum, ScriptResultValueObject,
 };
+pub use crate::scripts_config::{ScriptsConfig, ScriptsConfigError};

@@ -1,5 +1,6 @@
-//! A Mac without VMs: its sandbox does what a script would do.
+//! A program's view of a Mac without VMs: its sandbox does what a script would do.
 
+use std::collections::BTreeMap;
 use std::fmt::{self, Debug, Formatter};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
@@ -12,7 +13,10 @@ use scripts::{
     SandboxError, SandboxService, SandboxSpecValueObject, SandboxValueObject, ScriptEndingEnum,
     ScriptResultValueObject, ScriptValueObject,
 };
+use tokio::sync::Barrier;
 use tokio_util::sync::CancellationToken;
+
+use super::fake_mac::FakeMac;
 
 const MIB: u64 = 1024 * 1024;
 
@@ -27,19 +31,25 @@ pub(crate) struct FakeScript {
     /// The functions it calls, with the arguments as JSON text. It prints each answer.
     pub(crate) calls: Vec<(&'static str, &'static str)>,
     pub(crate) catches_errors: bool,
+    /// It leaves a file named as its code, waits for the other scripts that meet here and prints
+    /// the names of the files it sees.
+    pub(crate) meets: Option<Arc<Barrier>>,
     pub(crate) prints: String,
-    /// It then runs until its sandbox is lost.
+    /// It then runs until its sandbox is lost or [`FakeHost::finished`] is set.
     pub(crate) never_ends: bool,
 }
 
 /// The fake behind every port but the one to the functions.
 #[derive(Default)]
 pub(crate) struct FakeHost {
+    pub(crate) mac: Arc<FakeMac>,
     pub(crate) script: Mutex<FakeScript>,
     pub(crate) is_ready: Mutex<bool>,
-    /// What the server delivers in place of the known file.
-    pub(crate) changed_file: Mutex<Option<RuntimeFilesError>>,
-    handler: Mutex<Option<Arc<dyn CallHandlerService>>>,
+    /// Takes the place of the fake runtime.
+    pub(crate) runtime: Option<Arc<dyn RuntimeService>>,
+    /// Lets a script that never ends come to a good end.
+    pub(crate) finished: CancellationToken,
+    handlers: Mutex<BTreeMap<u32, Arc<dyn CallHandlerService>>>,
     events: Mutex<Vec<&'static str>>,
     closed: CancellationToken,
 }
@@ -60,16 +70,39 @@ impl FakeHost {
         locked(&self.events).push(event);
     }
 
-    async fn play(&self, script: FakeScript, result: &mut ScriptResultValueObject) {
-        let handler = locked(&self.handler).clone();
+    async fn play(&self, slot: u32, code: &str, result: &mut ScriptResultValueObject) {
+        let script = locked(&self.script).clone();
+        if !self.make_calls(slot, &script, result).await {
+            return;
+        }
+        if let Some(meeting) = &script.meets {
+            self.mac.write_file(slot, code);
+            meeting.wait().await;
+            let seen = self.mac.files(slot).join("\n");
+            result.printed.push(seen.as_bytes());
+        }
+        result.printed.push(script.prints.as_bytes());
+        if script.never_ends {
+            result.ending = self.wait_for_an_end(slot).await;
+        }
+    }
+
+    /// Whether the script goes on after its calls.
+    async fn make_calls(
+        &self,
+        slot: u32,
+        script: &FakeScript,
+        result: &mut ScriptResultValueObject,
+    ) -> bool {
+        let handler = locked(&self.handlers).get(&slot).cloned();
         let Some(handler) = handler else {
             result.ending = ScriptEndingEnum::SandboxLost;
-            return;
+            return false;
         };
-        for (function, arguments) in script.calls {
+        for (function, arguments) in &script.calls {
             let call = FunctionCallValueObject {
-                function: function.to_owned(),
-                arguments: arguments.to_owned(),
+                function: (*function).to_owned(),
+                arguments: (*arguments).to_owned(),
             };
             match handler.handle(call).await {
                 Ok(answer) => result.printed.push(format!("{answer}\n").as_bytes()),
@@ -78,14 +111,19 @@ impl FakeHost {
                     let text = format!("ToolError: {error}\n");
                     result.error_tail.push(text.as_bytes());
                     result.ending = ScriptEndingEnum::Ended { exit_code: 1 };
-                    return;
+                    return false;
                 }
             }
         }
-        result.printed.push(script.prints.as_bytes());
-        if script.never_ends {
-            self.closed.cancelled().await;
-            result.ending = ScriptEndingEnum::SandboxLost;
+        true
+    }
+
+    async fn wait_for_an_end(&self, slot: u32) -> ScriptEndingEnum {
+        let lost = self.mac.lost(slot);
+        tokio::select! {
+            () = self.finished.cancelled() => ScriptEndingEnum::Ended { exit_code: 0 },
+            () = lost.cancelled() => ScriptEndingEnum::SandboxLost,
+            () = self.closed.cancelled() => ScriptEndingEnum::SandboxLost,
         }
     }
 }
@@ -103,9 +141,10 @@ impl SandboxService for FakeHost {
         _spec: SandboxSpecValueObject,
     ) -> Result<SandboxValueObject, SandboxError> {
         self.note("create");
+        let slot = self.mac.add();
         Ok(SandboxValueObject {
-            slot: 1,
-            socket_path: "run/1/s".to_owned(),
+            slot,
+            socket_path: format!("run/{slot}/s"),
         })
     }
 
@@ -120,7 +159,7 @@ impl SandboxService for FakeHost {
 
     async fn run(
         &self,
-        _sandbox: &SandboxValueObject,
+        sandbox: &SandboxValueObject,
         script: &ScriptValueObject,
     ) -> Result<ScriptResultValueObject, SandboxError> {
         self.note("run");
@@ -131,18 +170,19 @@ impl SandboxService for FakeHost {
         };
         let is_test_script = script == &ScriptValueObject::test_script();
         if !is_test_script {
-            let script = locked(&self.script).clone();
-            self.play(script, &mut result).await;
+            self.play(sandbox.slot, &script.code, &mut result).await;
         }
         Ok(result)
     }
 
-    async fn destroy(&self, _sandbox: &SandboxValueObject) {
+    async fn destroy(&self, sandbox: &SandboxValueObject) {
         self.note("destroy");
+        self.mac.remove(sandbox.slot);
     }
 
     async fn remove_left_over(&self) -> Result<(), SandboxError> {
         self.note("remove left over");
+        self.mac.remove_abandoned();
         Ok(())
     }
 
@@ -156,22 +196,25 @@ impl SandboxService for FakeHost {
 impl ChannelService for FakeHost {
     async fn open(
         &self,
-        _sandbox: &SandboxValueObject,
+        sandbox: &SandboxValueObject,
         handler: Arc<dyn CallHandlerService>,
     ) -> Result<(), ChannelError> {
-        *locked(&self.handler) = Some(handler);
+        locked(&self.handlers).insert(sandbox.slot, handler);
         Ok(())
     }
 
-    async fn close(&self, _sandbox: &SandboxValueObject) {
-        *locked(&self.handler) = None;
+    async fn close(&self, sandbox: &SandboxValueObject) {
+        locked(&self.handlers).remove(&sandbox.slot);
     }
 }
 
 #[async_trait]
 impl RuntimeService for FakeHost {
     async fn is_ready(&self) -> bool {
-        *locked(&self.is_ready)
+        match &self.runtime {
+            Some(runtime) => runtime.is_ready().await,
+            None => *locked(&self.is_ready),
+        }
     }
 
     fn versions(&self) -> RuntimeVersionsValueObject {
@@ -186,11 +229,17 @@ impl RuntimeService for FakeHost {
         progress: &dyn PreparationProgressService,
     ) -> Result<(), RuntimeFilesError> {
         self.note("download");
+        if let Some(runtime) = &self.runtime {
+            return runtime.install(progress).await;
+        }
         progress.fetched(PreparationStepEnum::VmRuntime, MIB, Some(2 * MIB));
-        locked(&self.changed_file).clone().map_or(Ok(()), Err)
+        Ok(())
     }
 
     async fn mark_ready(&self) -> Result<(), RuntimeFilesError> {
+        if let Some(runtime) = &self.runtime {
+            return runtime.mark_ready().await;
+        }
         *locked(&self.is_ready) = true;
         Ok(())
     }
