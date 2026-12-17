@@ -4,7 +4,7 @@ The whole design rests on facts about microsandbox and macOS that nobody has che
 
 Checked on 2026-12-16 by reading, not by running: microsandbox v0.8.5 (2026-12-11), Apache-2.0, Rust, about 9,500 stars, a beta with breaking changes. `design.md` lists what its documents and source say; part of the first guesses was wrong (a separate program starts the VM, files cannot be hidden in a mount).
 
-Also found on 2026-12-16: the Rust library `microsandbox` with `rmcp` pulls in about 600 packages and breaks our dependency rules: 3 licenses outside our list, 6 advisories, 24 packages in two or three versions. The ready program `msb` has the same functions as commands, so our program may not need the library at all.
+Also found on 2026-12-16: the Rust library `microsandbox` with `rmcp` pulls in about 600 packages and breaks our dependency rules: 3 licenses outside our list, 6 advisories, 24 packages in two or three versions (measured by probe 8: 535 packages, 27 of them in two or three versions). The ready program `msb` has the same functions as commands, so our program may not need the library at all.
 
 ## What Changes
 
@@ -35,7 +35,7 @@ None: experiments and a decision record, no product behavior.
 
 ## Impact
 
-- New: a `spikes/` folder kept out of the product workspace and its checks; a decision record under `docs/decisions/`.
+- New: a `spikes/` folder kept out of the product workspace and its checks; a decision record, `docs/decisions/ADR-003-sandbox-runtime.md`.
 - `AGENTS.md` § What this project is, when a probe changes a fact stated there.
 
 ## Open points

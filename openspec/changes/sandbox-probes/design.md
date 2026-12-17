@@ -20,13 +20,26 @@ Read from microsandbox v0.8.5 (docs, source, issues) on 2026-12-16. **Read, not 
 
 v0.9.0 is a release candidate: use the newest stable, 0.8.5.
 
+**Measured** on 2026-12-16 and 2026-12-17 (`docs/decisions/ADR-003-sandbox-runtime.md`), where the runs disprove or narrow the table above:
+
+| Read | Measured |
+| --- | --- |
+| `kill -9` should end an attached VM | Library: yes, after 0.12 s. Program: no, `msb run` lives on and keeps the VM; it ends only when the VM's command reads a pipe our program holds. |
+| `ephemeral(true)` deletes the saved state | Library: yes. `msb create` has no such flag: the state stays until `msb rm`. |
+| `msb --no-net` denies all traffic | The VM reaches nothing outside, as far as tried, but the network stack in the `msb` process itself answers DNS ("no such name") and port 80 (`403 Forbidden`). |
+| A VM leaves nothing when it ends | Four empty files stay in `run/` for each new VM name, both ways. |
+| — | Under `restricted`, root in the VM lacks only `CAP_SYS_ADMIN`, so it cannot mount anything over a file. |
+| — | `msb exec` starts a dead VM again and answers from the new one. |
+
 Run on 2026-12-16 with `cargo deny` 0.20.2 on a scratch manifest (`microsandbox` 0.8.5, features `local` and `net`, with `rmcp` 3.13.0, target `aarch64-apple-darwin`, the allow-list of `tech-matrix-rust.md`):
 
 | Finding | Count | Which |
 | --- | --- | --- |
 | License outside the list | 3 | `notify` (CC0-1.0), `option-ext` (MPL-2.0), `webpki-roots` (CDLA-Permissive-2.0) |
 | Advisory | 6 | 5 unmaintained (`astral-tokio-tar`, `basic-toml`, `bincode`, `chrono`, `proc-macro-error2`); 1 bug in `curve25519-dalek` that needs AVX-512, which no Apple processor has |
-| Crate in two or three versions | 24 | `rand`, `base64`, `nix` and others |
+| Crate in two or three versions | 24; **measured by probe 8: 27** | `rand`, `base64`, `nix` and others |
+
+Probe 8 also measured: 535 packages with the library and 172 without it. The way without it has 1 advisory, `chrono`, brought by a default feature of `rmcp`.
 
 ## Decisions
 
@@ -34,7 +47,7 @@ Run on 2026-12-16 with `cargo deny` 0.20.2 on a scratch manifest (`microsandbox`
 
 The runtime comes from the release file `microsandbox-darwin-aarch64.tar.gz` of v0.8.5, SHA-256 `5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9` (equal in `checksums.sha256` and in the GitHub release data). A wrong hash stops the setup before anything is unpacked.
 
-**D2. The VM of every probe is built the way the product will build it**: image `docker.io/library/python:3.14.11-slim` pinned by digest `sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e`, network off, user `1000:1000`, security profile restricted, 1 CPU, 512 MiB, one vsock route on port 5000, ephemeral, a `max_duration`.
+**D2. The VM of every probe is built the way the product will build it**: image `docker.io/library/python:3.14.11-slim` pinned by digest `sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e`, network off, user `1000:1000`, security profile restricted, 1 CPU, 512 MiB, one vsock route on port 5000, ephemeral (library way only: `msb create` has no such flag), a `max_duration`.
 
 **D3. Two ways behind one small interface.** A probe asks for a VM (start, run a command, stop) and does not know which way serves it. `--way library|program|both` picks; the default is `both`, and each result line names its way.
 
@@ -62,13 +75,15 @@ Probes 3 and 4 test the mount and the Mac's disk, which are the same `msb` proce
 
 **D6. Measurements** run alone on the machine, under the machine lock, because other sessions build at the same time; each record of a number names the Mac model and the macOS version.
 
-**D7. The result** is `docs/decisions/001-sandbox-runtime.md` (`project-foundation` keeps decision records as Markdown in that folder): one row per probe and way (result, number, command to rerun), the pinned versions and SHA-256, the way the owner chose, and "use this" for the channel, folders, waiting VMs and clean-up.
+**D7. The result** is `docs/decisions/ADR-003-sandbox-runtime.md` (`project-foundation` keeps decision records as Markdown in that folder): one row per probe and way (result, number, command to rerun), the pinned versions and SHA-256, the way the owner chose, and "use this" for the channel, folders, waiting VMs and clean-up.
 
 **The owner chooses the way after seeing the results** (owner's words of 2026-12-16: this is research, the decision comes after it). The run stops with the results and a recommendation, made in this order:
 
 1. A way that fails probe 1 is never recommended. When only the program passes, it needs the owner's yes to a network card with all traffic denied; without it no way is chosen.
 2. Both pass: recommend the program when probes 2, 6 and 7 pass its way and its cold start is at most 300 ms slower, because it keeps about 600 packages and the license exceptions out of our program. The question names its price: the owner decided that the sandbox has no network of its own, and a network card with denied traffic is not that.
 3. Otherwise recommend the library. Its price: the 3 licenses need the owner's yes, each duplicate crate no upstream release can remove becomes a `[bans] skip`, and each advisory an `ignore`, all with a written reason.
+
+**The owner chose the library on 2026-12-17**, with the 3 licenses, and gave a reason of his own: the product needs more control over the VM from its own code. Only the program way fails probe 1, so point 3 applied.
 
 **D8. When a probe fails**
 
