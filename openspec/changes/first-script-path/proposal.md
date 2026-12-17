@@ -48,6 +48,12 @@ None that blocks. Settled in the design notes; the owner may overrule:
 Decided by the owner on 2026-12-17: `setup` may download `libkrunfw` (GPL-2.0-only and LGPL-2.1-only parts) from the
 microsandbox release; the program neither ships nor hosts it.
 
+Approved by the owner on 2026-12-17, with the design: the end-to-end tests use the project's own small MCP server as the
+source, an exception to the rule "E2E without mocks" (design D16).
+
+Decided by the owner on 2026-12-17: the one-color-library check (R-112) lets `yansi` pass, only while microsandbox's
+dependencies alone bring it (design D15).
+
 ## Kept apart
 
 - `call-control`, `project-folder-access`, `sdk-languages-and-vm-pool`, `remote-sources`: each widens this path in one direction; this change stays thin so a wrong fit shows early.
