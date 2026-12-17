@@ -1,0 +1,2 @@
+# cargo-sort: the two-space indent taplo writes, so both accept a wrapped feature list
+indent_count = 2

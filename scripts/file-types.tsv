@@ -9,6 +9,7 @@
 .lock	deny
 .md	docs
 .sh	recipes
+.py	unit tests
 .tsv	architecture rules
 .yml	ast-grep
 .yaml	editorconfig

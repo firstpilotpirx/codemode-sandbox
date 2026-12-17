@@ -6,27 +6,40 @@
 # crate (crate, count). A crate above its record fails, a crate with no record
 # has a record of zero, and a lower count must be written back.
 #
+# cargo-geiger wipes the build folder it uses, so it gets its own: in the shared
+# one every later stage would build all dependencies again. Its report holds the
+# crates the judged one depends on too; a crate an earlier report holds is read
+# from there.
+#
 # Usage: scripts/count-unsafe.sh [--write]
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 readonly RECORD="metrics/unsafe.tsv"
 
-count_of() {
-  local name="$1" manifest="$2" output report
-  output="$(cargo geiger --quiet --locked --output-format Json --manifest-path "${manifest}" 2>&1)" || {
+report_of() {
+  local manifest="$1" output
+  output="$(CARGO_TARGET_DIR="app/app/target/geiger" cargo geiger --quiet --locked --output-format Json --manifest-path "${manifest}" 2>&1)" || {
     printf '%s\n' "${output}" >&2
     return 1
   }
-  report="$(grep '^{"packages"' <<<"${output}")"
-  jq -er --arg name "${name}" '
-    .packages[] | select(.package.id.name == $name)
-    | [.unsafety.used, .unsafety.unused | .[].unsafe_] | add' <<<"${report}"
+  grep '^{"packages"' <<<"${output}"
+}
+
+count_in() {
+  local name="$1" reports="$2"
+  jq -ers --arg name "${name}" '
+    [.[].packages[] | select(.package.id.name == $name)
+    | [.unsafety.used, .unsafety.unused | .[].unsafe_] | add][0]' <<<"${reports}"
 }
 
 measured=""
+reports=""
 while IFS=$'\t' read -r name manifest; do
-  count="$(count_of "${name}" "${manifest}")"
+  if ! count="$(count_in "${name}" "${reports}")"; then
+    reports="${reports}$(report_of "${manifest}")"$'\n'
+    count="$(count_in "${name}" "${reports}")"
+  fi
   measured="${measured}${name}"$'\t'"${count}"$'\n'
 done < <(cargo metadata --locked --no-deps --format-version 1 --manifest-path app/app/Cargo.toml \
   | jq -r '.packages[] | [.name, .manifest_path] | @tsv' | LC_ALL=C sort)

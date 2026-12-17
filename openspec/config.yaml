@@ -3,9 +3,9 @@ schema: spec-driven
 context: |
   codemode-sandbox: local code mode for AI agents on macOS (Apple Silicon), in Rust. The agent sends one script over MCP; it runs in a microVM with no network and no keys, calls many MCP tools through an SDK, and only the result returns to the model.
   Owner decisions and the parts of the system: AGENTS.md § What this project is. Do not reopen a decision without the owner.
-  Product stage: Idea.
+  Product stage: Prototype.
   Workflow: AGENTS.md § Workflow. No code before the user approved the proposal.
-  Layout: AGENTS.md § Layout. The Cargo workspace is app/app/ (apps/codemode-sandbox, later components/scripts, components/sources, components/access); the end-to-end tests are their own workspace, app/e2e/; decision records are in docs/decisions/.
+  Layout: AGENTS.md § Layout. The Cargo workspace is app/app/ (apps/codemode-sandbox, components/scripts, components/sources, later components/access); the end-to-end tests are their own workspace, app/e2e/; decision records are in docs/decisions/.
   Tests: AGENTS.md § TDD and § Gherkin. Unit tests sit beside the code as *_test.rs, integration tests in the crate's tests/, end-to-end scenarios in app/e2e/tests/features/. One test by name - just test-one <name>; unit and integration - just test; end-to-end - just e2e.
   Checks: AGENTS.md § How to verify a change; the whole gate is just check, run once per change. There is no CI.
   Versioning: AGENTS.md § Release; the version file is app/app/Cargo.toml, the release command just release. A behavior change bumps the version and ends in a tag and a release.

@@ -1,0 +1,30 @@
+[package]
+name = "sources"
+description = "The MCP servers the settings name: starting them, listing their functions, calling them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+nix.workspace = true
+rmcp = { workspace = true, features = ["client", "transport-child-process"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml_edit.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+cucumber.workspace = true
+mockall.workspace = true
+tempfile.workspace = true
+
+[[test]]
+name = "cucumber_integration"
+harness = false
+
+[lints]
+workspace = true

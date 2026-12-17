@@ -1,7 +1,7 @@
 # Security policy
 
-This project is meant to be a security boundary: it will run scripts written by an AI agent and keep your keys
-away from them. Reports about a way through that boundary are welcome.
+This project is a security boundary: it runs scripts written by an AI agent and keeps your keys away from them.
+Reports about a way through that boundary are welcome.
 
 ## Report a vulnerability
 
@@ -20,4 +20,4 @@ Say in the report:
 
 ## Supported versions
 
-There is no release yet. Until the first one, only the latest commit on `main` gets fixes.
+Only the latest release gets fixes.

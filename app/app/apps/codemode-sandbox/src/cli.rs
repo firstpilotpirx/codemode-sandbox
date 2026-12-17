@@ -2,15 +2,12 @@
 
 use clap::{Command, CommandFactory, Parser, Subcommand};
 
-const ABOUT: &str = "\
-Run one script that calls many MCP tools, inside an isolated microVM
-
-Early stage: this version cannot run scripts yet.";
-
+const ABOUT: &str = "Run one script that calls many MCP tools, inside an isolated microVM";
+const FILES: &str = "Files: ~/.codemode-sandbox (change with CODEMODE_SANDBOX_HOME)";
 const HELP_COMMAND_ABOUT: &str = "Print this list, or the help of one command";
 
 #[derive(Debug, Parser)]
-#[command(version, about = ABOUT)]
+#[command(version, about = ABOUT, after_help = FILES)]
 pub(crate) struct Cli {
     #[command(subcommand)]
     pub(crate) command: CliCommand,
@@ -18,6 +15,10 @@ pub(crate) struct Cli {
 
 #[derive(Debug, Subcommand)]
 pub(crate) enum CliCommand {
+    /// Download what is needed to run scripts (once, about 100 MB)
+    Setup,
+    /// Run as an MCP server; an AI agent starts this, not you
+    Serve,
     /// Print the program's name and version
     Version,
 }

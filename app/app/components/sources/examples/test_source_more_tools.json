@@ -1,0 +1,392 @@
+[
+  {
+    "name": "list_repositories",
+    "description": "List repositories of one owner",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_repository",
+    "description": "Get one repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "create_repository",
+    "description": "Create a repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "fork_repository",
+    "description": "Fork a repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "list_branches",
+    "description": "List branches of one repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "create_branch",
+    "description": "Create a branch",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "list_commits",
+    "description": "List commits of one branch",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_commit",
+    "description": "Get one commit with its changes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_file_contents",
+    "description": "Get the contents of a file or folder",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "create_or_update_file",
+    "description": "Create or update one file",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "delete_file",
+    "description": "Delete one file",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "push_files",
+    "description": "Push several files in one commit",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "list_pull_requests",
+    "description": "List pull requests of one repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_pull_request",
+    "description": "Get one pull request",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "create_pull_request",
+    "description": "Create a pull request",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "merge_pull_request",
+    "description": "Merge a pull request",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "search_pull_requests",
+    "description": "Search pull requests",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "search_code",
+    "description": "Search code in repositories",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "search_repositories",
+    "description": "Search repositories by name or topic",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "search_users",
+    "description": "Search users",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "create_issue",
+    "description": "Create an issue",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "update_issue",
+    "description": "Update an issue",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "add_issue_comment",
+    "description": "Add a comment to an issue",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "list_tags",
+    "description": "List tags of one repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "list_releases",
+    "description": "List releases of one repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_latest_release",
+    "description": "Get the latest release",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      }
+    }
+  }
+]

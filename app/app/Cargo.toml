@@ -1,15 +1,59 @@
 [workspace]
-members = ["apps/*"]
+members = ["apps/*", "components/*"]
 resolver = "2"
 
 [workspace.package]
-version = "0.0.0"
+version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
 
 [workspace.dependencies]
+anyhow = "=1.0.105"
+async-trait = "=0.1.92"
 clap = { version = "=4.6.10", features = ["derive"] }
+cucumber = { version = "=0.23.0", features = ["output-json", "output-junit"] }
+# WHY: its default time stamps bring a second version of `jiff` beside the one of `rmcp`
+env_logger = { version = "=0.11.13", default-features = false }
+flate2 = "=1.1.11"
+futures = "=0.3.34"
+hex = "=0.4.3"
+log = "=0.4.35"
+microsandbox = { version = "=0.8.5", default-features = false, features = [
+  "local",
+  "net",
+] }
+mockall = "=0.15.0"
+nix = { version = "=0.32.0", features = ["process", "signal"] }
+owo-colors = "=4.4.2"
+reqwest = { version = "=0.13.5", default-features = false, features = [
+  "rustls",
+] }
+rmcp = { version = "=3.13.0", default-features = false }
+scripts = { path = "components/scripts" }
+serde = { version = "=1.0.230", features = ["derive"] }
+# WHY: a function's parameters are shown in the order its source gives them
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
+sha2 = "=0.11.3"
+sources = { path = "components/sources" }
+tar = "=0.4.47"
+tempfile = "=3.27.0"
+thiserror = "=2.0.21"
+tokio = { version = "=1.54.2", features = [
+  "fs",
+  "io-std",
+  "io-util",
+  "macros",
+  "net",
+  "process",
+  "rt-multi-thread",
+  "signal",
+  "sync",
+  "time",
+] }
+tokio-util = "=0.7.20"
+toml_edit = { version = "=0.25.21", features = ["serde"] }
+wiremock = "=0.6.5"
 
 [workspace.lints.clippy]
 pedantic = { level = "deny", priority = -1 }

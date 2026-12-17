@@ -124,6 +124,15 @@ The change that adds the library to the product writes these exceptions into `ap
 - A `skip` for each of the 27 duplicate crates that no upstream release can remove. The output lists them with their
   versions.
 
+The owner decided two more on 2026-12-17, with the change that adds the library:
+
+- The check for one color library (`scripts/check-one-color-library.sh`) lets `yansi` pass, only while
+  `proc-macro2-diagnostics` is its one dependent in `Cargo.lock`. `microsandbox` brings it through `sea-orm`, `ouroboros`
+  and `ouroboros_macro`; it works only while the program is built and colors nothing the user sees.
+- `app/app/deny.toml` judges the libraries for `aarch64-apple-darwin` only, the platform measured here. Other platforms
+  bring two more licenses and ten more duplicates, in crates the program for the Mac never holds. A build for another
+  platform must widen this line first.
+
 ### Use this
 
 | For | Use |
@@ -154,9 +163,12 @@ The change that adds the library to the product writes these exceptions into `ap
 ## Consequences
 
 - Every call to microsandbox stays behind the project's own port, and its version stays exact.
-- The program grows by tens of MiB, and a clean build takes minutes.
-- **Open, not approved by anyone:** the GPL-2.0-only and LGPL-2.1-only parts of `libkrunfw`. The change that ships or
-  downloads the runtime has to put this to the owner.
+- The program grows by tens of MiB, and a clean build takes minutes. With version 0.1.0 it has 71 MiB.
+- The product's 50 runs on 2026-12-17 (10 with GitHub calls, 10 failures, 10 time limits) left no VM, source process or
+  socket. The runtime folder grew by 2,364 KiB in them; why is still open.
+- The owner allowed on 2026-12-17 that `codemode-sandbox setup` downloads `libkrunfw`, with its GPL-2.0-only and
+  LGPL-2.1-only parts, from the microsandbox release. This project neither ships nor hosts it, and `setup` names the
+  licenses and the origin. Shipping or hosting it would need a new decision.
 
 ### Not checked
 

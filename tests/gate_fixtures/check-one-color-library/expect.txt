@@ -1,1 +1,3 @@
 R-112
+banned color crate 'yansi' present in Cargo.lock
+raw ANSI CSI literal

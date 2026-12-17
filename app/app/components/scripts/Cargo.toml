@@ -1,0 +1,41 @@
+[package]
+name = "scripts"
+description = "The agent's entry: finding functions, running a script in its own microVM, preparing the runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+flate2.workspace = true
+hex.workspace = true
+log.workspace = true
+microsandbox.workspace = true
+owo-colors.workspace = true
+reqwest.workspace = true
+rmcp = { workspace = true, features = ["server"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sources.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util = { workspace = true, features = ["rt"] }
+toml_edit.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+cucumber.workspace = true
+mockall.workspace = true
+rmcp = { workspace = true, features = ["client", "transport-child-process"] }
+tempfile.workspace = true
+wiremock.workspace = true
+
+[[test]]
+name = "cucumber_integration"
+harness = false
+
+[lints]
+workspace = true

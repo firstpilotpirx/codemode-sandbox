@@ -1,0 +1,197 @@
+[
+  {
+    "name": "search_issues",
+    "description": "Search issues in repositories",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search words"
+        },
+        "per_page": {
+          "type": "integer",
+          "description": "Results per page"
+        },
+        "order": {
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": "Sort order"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "list_issues",
+    "description": "List issues of one repository",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_issue",
+    "description": "Get one issue with its text",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
+    "name": "get-issue",
+    "description": "Get one issue by its older name",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
+    "name": "echo",
+    "description": "Answer with the same text",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "page",
+    "description": "Take a parameter Python cannot write",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "page-size": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
+    "name": "slow",
+    "description": "Answer after some seconds",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
+    "name": "fail",
+    "description": "Refuse every call",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "huge",
+    "description": "Answer with much text",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
+    "name": "end",
+    "description": "End the source without an answer",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "environment",
+    "description": "Tell the names of the variables",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "processes",
+    "description": "Start a child process",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "tree",
+    "description": "Count the nodes of a tree",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "$ref": "#/$defs/node"
+        },
+        "paths": {
+          "$ref": "#/$defs/paths"
+        }
+      },
+      "$defs": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paths"
+          }
+        },
+        "node": {
+          "type": "object",
+          "properties": {
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "no_schema",
+    "description": "Take anything"
+  }
+]
