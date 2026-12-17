@@ -5,4 +5,4 @@ pub(crate) mod domain;
 
 #[cfg(test)]
 #[path = "mod_test.rs"]
-mod mod_test;
+pub(crate) mod mod_test;

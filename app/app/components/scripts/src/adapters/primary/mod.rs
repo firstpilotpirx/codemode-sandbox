@@ -1,4 +1,4 @@
 //! What the agent and the user call.
 
-mod agent;
-mod preparation;
+pub(crate) mod agent;
+pub(crate) mod preparation;

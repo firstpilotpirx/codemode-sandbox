@@ -68,18 +68,18 @@ Files: `app/app/components/scripts/src/adapters/primary/`,
 `app/app/components/scripts/tests/features/slice/`, `app/app/components/scripts/tests/steps/`
 Needs: 2, 3
 
-- [ ] 4.1 Red: integration test of the MCP server with a real MCP client; only the protocol on standard output
-- [ ] 4.2 Green: the MCP server with the three tools and their descriptions (D3)
-- [ ] 4.3 Red: slice "The agent searches by words", "Nothing matches", "The agent reads two functions", "The agent names a
+- [x] 4.1 Red: integration test of the MCP server with a real MCP client; only the protocol on standard output
+- [x] 4.2 Green: the MCP server with the three tools and their descriptions (D3)
+- [x] 4.3 Red: slice "The agent searches by words", "Nothing matches", "The agent reads two functions", "The agent names a
       function that does not exist" and "A function has parameters the program cannot express"
-- [ ] 4.4 Green: `search_functions` and `describe_functions` over the gateway
-- [ ] 4.5 Red: slice "A script prints nothing", "A very long result is cut", "The agent asks for more time than allowed",
+- [x] 4.4 Green: `search_functions` and `describe_functions` over the gateway
+- [x] 4.5 Red: slice "A script prints nothing", "A very long result is cut", "The agent asks for more time than allowed",
       "A source refuses a call and the script does not handle it", "A script handles a source error" and "A mistake while
       the program runs"
-- [ ] 4.6 Green: `run_script` and its answers, word for word as in the mock
-- [ ] 4.7 Red: integration test and slice of the `setup` texts of the mock, colored and plain
-- [ ] 4.8 Green: the command-line adapter of `setup`
-- [ ] 4.9 Commit the group
+- [x] 4.6 Green: `run_script` and its answers, word for word as in the mock
+- [x] 4.7 Red: integration test and slice of the `setup` texts of the mock, colored and plain
+- [x] 4.8 Green: the command-line adapter of `setup`
+- [x] 4.9 Commit the group
 
 ## 5. Scripts: the sandbox, the channel and the runtime
 

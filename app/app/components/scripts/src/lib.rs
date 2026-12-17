@@ -3,6 +3,11 @@
 mod adapters;
 mod core;
 
+pub use crate::adapters::primary::agent::mcpstdio::agent_server::{AgentServer, AgentServerError};
+pub use crate::adapters::primary::preparation::cli::setup_command::SetupCommand;
+pub use crate::adapters::primary::preparation::cli::setup_screen::SetupScreen;
+pub use crate::adapters::primary::preparation::cli::terminal_style::TerminalStyle;
+pub use crate::adapters::secondary::functions::gateway::functions_gateway_client::FunctionsGatewayClient;
 pub use crate::core::application::call_handler_service::CallHandlerService;
 pub use crate::core::application::channel_service::ChannelService;
 pub use crate::core::application::clean_up_sandboxes_use_case::CleanUpSandboxesUseCase;

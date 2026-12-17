@@ -1,3 +1,3 @@
 //! The entry of the agent.
 
-mod mcpstdio;
+pub(crate) mod mcpstdio;

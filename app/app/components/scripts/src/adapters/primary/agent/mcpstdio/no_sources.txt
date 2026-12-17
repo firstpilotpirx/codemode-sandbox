@@ -1,0 +1,6 @@
+No source is connected. To add one, ask the user to write it into {settings}, for example:
+
+[[sources]]
+name = "github"
+command = ["github-mcp-server", "stdio", "--read-only"]
+env_from = { GITHUB_PERSONAL_ACCESS_TOKEN = "GITHUB_PERSONAL_ACCESS_TOKEN" }

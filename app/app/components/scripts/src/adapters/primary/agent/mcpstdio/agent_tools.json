@@ -1,0 +1,64 @@
+[
+  {
+    "name": "search_functions",
+    "description": "Find functions of the connected sources by words. Use it first, when you do not know which functions exist. The answer holds names and one line each, the best match first, at most 20; read the parameters with describe_functions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Words for what the function does, such as \"issue search\""
+        },
+        "source": {
+          "type": "string",
+          "description": "Search only the source of this name"
+        }
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "describe_functions",
+    "description": "Read how to call functions from a script: the Python signature and each parameter. Use it before run_script, only for the functions the script calls.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "names": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "maxItems": 20,
+          "description": "Names that search_functions gave, such as \"github.search_issues\""
+        }
+      },
+      "required": ["names"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "run_script",
+    "description": "Run one script in a fresh sandbox without a network. The script calls functions through `sdk`, with keyword arguments only. Only what it prints comes back, so let it loop, filter and count, and print a short result. A refused call raises ToolError. `sdk` and `ToolError` are there without an import. Example:\n\nopen_issues = 0\nfor page in range(1, 4):\n    answer = sdk.github.list_issues(page=page, per_page=10)\n    for issue in answer[\"issues\"]:\n        open_issues += issue[\"state\"] == \"open\"\nprint(open_issues)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["python"],
+          "description": "The language of the script"
+        },
+        "code": {
+          "type": "string",
+          "description": "The whole script"
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Stop the script after this time; leave it out for the limit of the settings"
+        }
+      },
+      "required": ["language", "code"],
+      "additionalProperties": false
+    }
+  }
+]

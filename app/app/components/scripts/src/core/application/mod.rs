@@ -18,4 +18,4 @@ pub(crate) mod search_functions_use_case;
 
 #[cfg(test)]
 #[path = "mod_test.rs"]
-mod mod_test;
+pub(crate) mod mod_test;

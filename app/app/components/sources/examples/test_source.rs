@@ -1,6 +1,7 @@
 //! A small MCP server for the tests. It plays a source over standard input and output.
 //!
 //! It offers 30 issues, 17 of them open, and one function for each kind of trouble a source can make.
+//! Started with the argument `many`, it offers 40 functions, as a real source does.
 
 use std::{env, process, sync::Arc};
 
@@ -12,6 +13,8 @@ use tokio::{
 };
 
 const TOOLS: &str = include_str!("test_source_tools.json");
+const MORE_TOOLS: &str = include_str!("test_source_more_tools.json");
+const ASKS_FOR_MANY: &str = "many";
 const PROTOCOL_VERSION: &str = "2025-06-18";
 const ISSUES: u64 = 30;
 const OPEN_ISSUES: u64 = 17;
@@ -24,7 +27,7 @@ async fn main() -> anyhow::Result<()> {
     let (answers, waiting) = mpsc::unbounded_channel::<Value>();
     let writer = tokio::spawn(write(waiting));
 
-    let tools: Arc<Value> = Arc::new(serde_json::from_str(TOOLS)?);
+    let tools = Arc::new(tools(env::args().any(|word| word == ASKS_FOR_MANY))?);
     let mut lines = BufReader::new(stdin()).lines();
     while let Some(line) = lines.next_line().await? {
         let request: Value = serde_json::from_str(&line)?;
@@ -34,6 +37,14 @@ async fn main() -> anyhow::Result<()> {
     }
     drop(answers);
     writer.await?
+}
+
+fn tools(are_many: bool) -> anyhow::Result<Value> {
+    let mut tools: Vec<Value> = serde_json::from_str(TOOLS)?;
+    if are_many {
+        tools.extend(serde_json::from_str::<Vec<Value>>(MORE_TOOLS)?);
+    }
+    Ok(Value::Array(tools))
 }
 
 async fn write(mut waiting: mpsc::UnboundedReceiver<Value>) -> anyhow::Result<()> {

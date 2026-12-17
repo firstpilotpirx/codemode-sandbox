@@ -1,3 +1,3 @@
 //! The functions a script can call.
 
-mod gateway;
+pub(crate) mod gateway;
