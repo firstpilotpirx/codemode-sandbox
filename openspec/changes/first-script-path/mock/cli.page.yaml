@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=/.kit-app/page.schema.json
+title: "codemode-sandbox 0.1.0: terminal and agent"
+blocks:
+  - kind: card
+    title: 1. Help
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox --help
+          Run one script that calls many MCP tools, inside an isolated microVM
+
+          Usage: codemode-sandbox <COMMAND>
+
+          Commands:
+            setup    Download what is needed to run scripts (once, about 100 MB)
+            serve    Run as an MCP server; an AI agent starts this, not you
+            version  Print the program's name and version
+            help     Print this list, or the help of one command
+
+          Options:
+            -h, --help     Print help
+            -V, --version  Print version
+
+          Files: ~/.codemode-sandbox (change with CODEMODE_SANDBOX_HOME)
+  - kind: card
+    title: 2. First preparation
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox setup
+          ✓ VM runtime     microsandbox 0.8.5, hash checked
+          ✓ Python image   Python 3.14.11
+          ✓ Test script    ran in a sandbox
+
+          Ready. Next:
+            1. Name your sources in ~/.codemode-sandbox/settings.toml
+            2. Add the program to your agent, for Claude Code:
+               claude mcp add codemode-sandbox -- codemode-sandbox serve
+
+          The VM runtime holds a Linux kernel (GPL-2.0) and libkrunfw (LGPL-2.1),
+          downloaded from github.com/superradcompany/microsandbox.
+  - kind: card
+    title: 3. Preparing again
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox setup
+          ✓ Everything is already there, nothing downloaded
+  - kind: card
+    title: 4. A fetched file is not the known one
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox setup
+          ✗ VM runtime     microsandbox-darwin-aarch64.tar.gz is not the known file
+            expected SHA-256 5dc0644162ea…
+            got              91be0c77d2f3…
+          Nothing was installed. Try again; if it repeats, do not use this network.
+
+          $ echo $?
+          1
+  - kind: card
+    title: 5. A mistake in the settings, at the start of serve
+    blocks:
+      - kind: code-block
+        lang: bash
+        code: |
+          $ codemode-sandbox serve
+          error: ~/.codemode-sandbox/settings.toml, line 2: unknown entry `timeout_secs`
+            known here: timeout_seconds, max_timeout_seconds, result_bytes
+
+          $ codemode-sandbox serve
+          error: ~/.codemode-sandbox/settings.toml, line 8: `GITHUB_TOKEN` looks like a key
+            Keys do not belong in this file. Name the variable that holds it:
+            env_from = { GITHUB_TOKEN = "GITHUB_TOKEN" }
+  - kind: card
+    title: 6. What the agent sees when it searches
+    blocks:
+      - kind: code-block
+        lang: markdown
+        code: |
+          search_functions  query: "issue search"
+
+          github.search_issues   Search issues in repositories
+          github.list_issues     List issues of one repository
+          github.get_issue       Get one issue with its text
+
+          Not available: source "jira" did not start: command not found: jira-mcp
+  - kind: card
+    title: 7. What the agent sees when it reads a description
+    blocks:
+      - kind: code-block
+        lang: markdown
+        code: |
+          describe_functions  names: ["github.search_issues"]
+
+          sdk.github.search_issues(query: str, per_page: int = ..., order: Literal["asc", "desc"] = ...) -> Any
+            Search issues in repositories
+            query     required  Search words in GitHub's syntax
+            per_page  optional  Results per page, at most 100
+            order     optional  Sort order
+  - kind: card
+    title: 8. What the agent sees when a script ends
+    blocks:
+      - kind: code-block
+        lang: markdown
+        code: |
+          SUCCESS
+          17
+
+          SUCCESS, nothing printed
+          [The script ended well and printed nothing.]
+
+          SUCCESS, cut
+          <the first 64 KiB>
+          [Cut: the script printed 5242880 bytes, the limit is 65536. Print less.]
+
+          FAILURE, the script has an error
+          The script failed (exit code 1).
+          Traceback (most recent call last):
+            File "script.py", line 3, in <module>
+              print(isues["total"])
+          NameError: name 'isues' is not defined. Did you mean: 'issues'?
+          Printed before the failure:
+          reading page 1
+
+          FAILURE, a source refused a call
+          The script failed (exit code 1).
+            File "script.py", line 2, in <module>
+          ToolError: github.search_issues: Validation Failed: query is empty
+
+          FAILURE, time limit
+          The script was stopped: it ran longer than its limit of 120 seconds.
+
+          FAILURE, the sandbox died
+          The sandbox was lost while the script ran. This is not a mistake in the script; run it again.
+
+          FAILURE, not prepared
+          The files for running scripts are missing. Ask the user to run: codemode-sandbox setup
+  - kind: alert
+    tone: info
+    text: "Colours in a real terminal: ✓ green, ✗ and error red, paths cyan. A spinner runs while a step works. No colour in a pipe or with NO_COLOR."
