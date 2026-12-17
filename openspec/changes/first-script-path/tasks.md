@@ -40,6 +40,7 @@ Needs: 1
 - [x] 2.10 Red: component "A source is not available", a changed and a removed source, and the environment a source gets
 - [x] 2.11 Green: start at first need, restart after a change, the chosen environment, the process group
 - [x] 2.12 Commit the group
+- [ ] 2.13 Split the functions of `sources` to at most 3 branches (D16, R-136), the tests staying green; commit
 
 ## 3. Scripts: the rules in `core/`
 
@@ -58,6 +59,7 @@ Needs: 1
       destroyed after each outcome
 - [x] 3.8 Green: the ports and the five use cases
 - [x] 3.9 Commit the group
+- [ ] 3.10 Split the functions of `scripts` to at most 3 branches (D16, R-136), the tests staying green; commit
 
 ## 4. Scripts: the agent's entry
 

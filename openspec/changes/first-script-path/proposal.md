@@ -56,6 +56,9 @@ dependencies alone bring it (design D15).
 
 Decided by the owner on 2026-12-17: `cargo deny` judges the program's libraries for Apple Silicon only (design D15).
 
+Decided by the owner on 2026-12-17: the complexity record (R-136) is not raised; every function is split to at most 3
+branches (design D16).
+
 ## Kept apart
 
 - `call-control`, `project-folder-access`, `sdk-languages-and-vm-pool`, `remote-sources`: each widens this path in one direction; this change stays thin so a wrong fit shows early.

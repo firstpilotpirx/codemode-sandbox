@@ -243,6 +243,11 @@ real one: echo, slow answer, error, huge answer, self-referring schema, sudden e
 | `source-connection` | A key stands in the settings | slice |
 | `source-connection` | A mistake while the program runs | slice |
 
+Function size: `scripts/check-complexity-ratchet.sh` (R-136) holds each new function to the record's highest value, 3, and
+each `?`, closure, loop and condition counts. The owner decided on 2026-12-17 to split the functions. Rejected: writing
+the record anew from this code, which would raise the limit to 11. Split by meaning (a named step, a lookup, a combinator
+in place of a branch), not by line count; a step that needs several values gets its own type.
+
 ### D17. Acceptance check before the merge
 
 The agent runs it, on this Mac, with the built program:

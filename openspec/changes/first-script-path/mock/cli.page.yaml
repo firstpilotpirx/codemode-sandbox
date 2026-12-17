@@ -37,7 +37,7 @@ blocks:
           Ready. Next:
             1. Name your sources in ~/.codemode-sandbox/settings.toml
             2. Add the program to your agent, for Claude Code:
-               claude mcp add codemode-sandbox -- codemode-sandbox serve
+                claude mcp add codemode-sandbox -- codemode-sandbox serve
 
           The VM runtime holds a Linux kernel (GPL-2.0) and libkrunfw (LGPL-2.1),
           downloaded from github.com/superradcompany/microsandbox.
