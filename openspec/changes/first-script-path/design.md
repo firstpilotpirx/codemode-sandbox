@@ -23,7 +23,7 @@ commands: the user edits the file.
 ## Interface mock
 
 [The terminal output and the agent's answers](mock/cli.page.yaml): `setup`, the errors of `serve`, the help, and what
-the agent reads from each of the three actions.
+the agent reads from each of the three actions. The owner agreed to it on 2026-12-17, with this design.
 
 ## Decisions
 
@@ -43,11 +43,12 @@ the agent reads from each of the three actions.
 
 ### D2. JSON stays text in `core/`
 
-The arguments and the answer of a call pass through `core/` as checked JSON text (`JsonTextValueObject`). Only a tool's
-input schema is taken apart: the MCP adapter maps it to `SchemaValueObject`, our own small tree, and `core/domain` turns
-that tree into a Python signature. It handles `$ref` (by path and to itself), `anyOf`, `enum`, a missing schema and
-optional parameters. What it cannot express becomes `Any` with the original text beside it, and never stops the other
-functions of the source.
+The arguments and the answer of a call, and a tool's input schema, pass through `sources` and its gateway as checked
+JSON text (`JsonTextValueObject`). Only `scripts` takes a schema apart: its adapter `functions/gateway` maps the text to
+`SchemaValueObject`, our own small tree, and `scripts/core/domain` turns that tree into a Python signature. So the
+printers for other languages (`sdk-languages-and-vm-pool`) find their place beside it, and the tree exists once. It
+handles `$ref` (by path and to itself), `anyOf`, `enum`, a missing schema and optional parameters. What it cannot express
+becomes `Any` with the original text beside it, and never stops the other functions of the source.
 
 - Rejected: `serde_json` in `core/`. The purity rule refuses it, and the rule is worth more than one mapper.
 
