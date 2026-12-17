@@ -8,7 +8,7 @@ Files: `app/app/Cargo.toml`, `app/app/Cargo.lock`, `app/app/deny.toml`, `app/app
 Needs: none
 
 - [ ] 1.1 Add the crates `scripts` and `sources` with the folders of design D1, one module file per layer, and every
-      dependency of D3, D8, D12 and D16 at an exact version
+      dependency of D3, D8, D12 and D16 at an exact version; `microsandbox` as in design § Context
 - [ ] 1.2 Write the exceptions of D15 into `deny.toml`, each with its reason; `cargo deny check` passes. A finding
       ADR-003 does not list is a blocker for the owner
 - [ ] 1.3 Leave the cucumber targets out of nextest (`default-filter`)
@@ -98,7 +98,7 @@ Needs: 3
 ## 6. The program, component and end-to-end scenarios
 
 Files: `app/app/apps/codemode-sandbox/`, `app/app/components/scripts/src/scripts_config.rs`,
-`app/app/components/scripts/tests/features/component/`, `app/app/components/scripts/tests/component_steps/`, `app/e2e/`,
+`app/app/components/scripts/tests/features/component/`, `app/app/components/scripts/tests/steps/`, `app/e2e/`,
 `scripts/run-e2e.sh`, `scripts/file-types.tsv`
 Needs: 4, 5
 
@@ -126,7 +126,8 @@ Files: `README.md`, `AGENTS.md`, `docs/decisions/ADR-003-sandbox-runtime.md`, `a
 Needs: 1, 2, 3, 4, 5, 6
 
 - [ ] 7.1 README: preparing, an example of the settings with GitHub in its read-only mode, connecting Claude Code
-- [ ] 7.2 AGENTS.md: what the program does now, the two components in § Layout
+- [ ] 7.2 AGENTS.md: what the program does now, the lifecycle stage (Prototype), the two components and the owner of the
+      settings in § Layout, the fixed SDK file with generated signatures in § Parts, the E2E exception of D16
 - [ ] 7.3 ADR-003: the owner's yes of 2026-12-17 to downloading `libkrunfw`, in place of the open point
 - [ ] 7.4 Run `kit version-bump first-script-path` (0.1.0)
 - [ ] 7.5 Commit the group
