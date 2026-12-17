@@ -163,7 +163,9 @@ The owner decided two more on 2026-12-17, with the change that adds the library:
 ## Consequences
 
 - Every call to microsandbox stays behind the project's own port, and its version stays exact.
-- The program grows by tens of MiB, and a clean build takes minutes.
+- The program grows by tens of MiB, and a clean build takes minutes. With version 0.1.0 it has 71 MiB.
+- The product's 50 runs on 2026-12-17 (10 with GitHub calls, 10 failures, 10 time limits) left no VM, source process or
+  socket. The runtime folder grew by 2,364 KiB in them; why is still open.
 - The owner allowed on 2026-12-17 that `codemode-sandbox setup` downloads `libkrunfw`, with its GPL-2.0-only and
   LGPL-2.1-only parts, from the microsandbox release. This project neither ships nor hosts it, and `setup` names the
   licenses and the origin. Shipping or hosting it would need a new decision.
